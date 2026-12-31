@@ -21,7 +21,7 @@ For an outward survey start at **Wick on summer 41** with twenty days aboard. Th
 
 ## The pilots’ square
 
-North at the top. A line is a sounded passage between two approaches. Numbers on the drawing are kilometres. The southern point is almost three and a quarter degrees below Wick. The distances sideways are dead reckoning rounded by people who get paid on arrival.
+Give the crew [the Wick pilot](../../world/pilot.md). North at the top. A line is a sounded passage between two approaches. Numbers on the drawing are kilometres. The southern point is almost three and a quarter degrees below Wick. The distances sideways are dead reckoning rounded by people who get paid on arrival.
 
 ~~~text
                        SILE
@@ -61,6 +61,8 @@ A brown stripe runs down from Hem on either side of a patch of rising cold water
 1. **At breakfast** name the shelter you intend to reach and count the marks required to get home. One mark is food and water for six for one day. *Apron* carries twenty, in separate daily pairs of a jar and a bag. Each holds 24 litres or six portions of ship bread, oily fish, sour peel and dried beans. Account in sixths when the company changes. A day on the beach or hove to costs a mark too.
 2. **Take a day off the leg** in ordinary water. In a hard blow use the day for shelter or ride it out at sea without progress. To force a day through, choose what goes over the side when she takes green water. Two pairs of stores lash together at the bow. The dinghy trails astern. Save one load. If the dinghy has gone, lose the two marks. With fewer than two marks left and no dinghy, ride it out. In fog a crew can make distance but must wait a further day if due to enter an unfamiliar opening. An inbound sounding made on a previous clear passage or a resident pilot gets them in.
 3. **At dusk** land, or set a watch and mark the distance made. Give the crew the first sign from [the passing show](#the-passing-show) when they have open water ahead. For an unexpected turn back retrace the fraction sailed at the return rate, rounding up. A crew a day out from Pearl towards Tine needs two days to regain Pearl.
+
+**Taking freight.** Every paired space cleared by leaving a mark behind takes one small lashed chest up to thirty kilos, including its case. Keep a spare pair of empty spaces opposite one another for wet gear if taking tall cases. On summer 45 the four used pairs on *Apron* are free. Bring four low boxes of shell north in that space or two high ones with wet gear. Once the water runs out a hold full of saleable goods is a poor comfort.
 
 **At anchor** a full day buys a survey of one approach or exploration of a site. A second crew can work ashore while the first sounds. A drawing made from the deck gives bearing and width. For depth and ground, lower a greased lead from the dinghy at low water and sketch what comes up. Without the dinghy, take a shore bearing and hire a boat for eight wakes at Tine or Pearl. A depth taken at high tide needs the fall measured against a fixed face before anyone will use it.
 

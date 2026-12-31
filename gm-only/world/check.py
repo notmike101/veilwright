@@ -38,14 +38,16 @@ def check(root):
     pages = {}
     anchors = {}
     for shelf, names in (
-        (players, "README atlas devotions far history index people rainward roads trade wonders"),
+        (players, "README aloa atlas bluff devotions doors far history index people pilot rainward roads trade wonders"),
         (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes "
-                   "index islands namar north rainward soundings uplands wilds year"),
+                   "index islands namar north orra rainward soundings uplands wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
         for page in sorted(expected):
             body = page.read_text(encoding="utf-8")
+            if shelf == players and page.stem in {"doors", "aloa", "bluff", "pilot"}:
+                assert "](" not in body and "https:" not in body, page
             pages[page] = body
             count = 0
             for number, line in enumerate(body.splitlines(), 1):

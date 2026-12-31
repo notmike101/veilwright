@@ -20,10 +20,11 @@
 | Food, beds, clothing, passage, wages | [Bell Sand prices](trade.md#summer-prices-at-bell-sand) |
 | Free ports, Bell Sand, Venn, White Spit | [Nine governments](atlas.md#the-nine-hands-of-white-spit) · [Treaty](history.md#year-279--white-spit) |
 | Grain, measures, rent, freight and population | [Who feeds the towns](trade.md#whose-dinner-is-on-that-boat) |
+| Historical journeys, Twelve Doors, Aloa, Hesh | [Before the tables](doors.md) · [Year 306](aloa.md) · [Year 384](bluff.md) |
 | Hadran, hill houses, mirror gardens, succession | [Road families](people.md#a-house-on-each-hill) · [Fold Charter](history.md#year-46--the-last-open-choosing) |
 | Issel, workshops and apprentices | [Learning](people.md#school-and-workshop) · [Early glass](history.md#years-146177--the-workshops-in-the-mountain) |
 | Lamps, war fleets, clamps | [The lifting wars](history.md#years-208250--the-lifting-wars) · [Arms and supply](trade.md#who-can-make-a-threat-good) |
-| Leth, Reed Parliament, ice | [North through the reeds](roads.md#north-through-the-reeds) · [Bank works](history.md#years-346373--the-long-bank) |
+| Leth, Orra, Reed Parliament, ice | [North through the reeds](roads.md#north-through-the-reeds) · [Bank works](history.md#years-346373--the-long-bank) |
 | Letters, printing, shutters, photography | [News with wet feet](trade.md#news-with-wet-feet) |
 | Names and pronunciation, *mara, mede, velo, tahu* | [Market speech](people.md#making-yourself-understood) · [Households and backgrounds](people.md#a-life-to-bring-with-you) |
 | Namar, Doura, Keel, Sut, Oru, Veh, Koro, Yaret, sill, sky rites | [River and mountain](far.md#the-long-afternoon-in-namar) · [Sign and kin](far.md#a-grammar-for-the-hands) · [Night of Mending](far.md#the-bowls-of-the-sky) |
@@ -31,6 +32,6 @@
 | Pela, Thall and Usk, Sair inheritance | [Three ports](roads.md#a-little-circuit-of-the-deep-mouth) · [Trades](people.md#three-ways-to-make-a-living) |
 | Passage east, Latch, Thumb, distances at sea | [Sailing loops](far.md#out-of-sight-of-a-chimney) · [World chart](wide.svg) |
 | Poru, Ossul, Ulu, Rainward, Toran, Ilaun, Bride | [Reed crossing](rainward.md#where-the-river-unravels) · [Theatres](rainward.md#the-theatres-of-ilaun) · [Baths](rainward.md#a-living-at-the-baths) · [Root towns](rainward.md#the-root-towns) |
-| Sile, Wick, Hem, Pearl, Hollow, Tine | [Four reefs](far.md#after-the-last-light) |
+| Sile, Wick, Hem, Pearl, Hollow, Tine | [Four reefs](far.md#after-the-last-light) · [Wick pilot](pilot.md) |
 | Thall, Wide Sleeve, temple sign, Tol, mourning and baths | [A holy drama](devotions.md#the-wide-sleeve) · [Pilgrimage](devotions.md#the-long-drink-at-tol) · [Vaia](devotions.md#half-an-ocean-at-the-bath) |
 | Plumwood, salt springs and the old valley | [The drowned orchards](history.md#before-the-green-star) |

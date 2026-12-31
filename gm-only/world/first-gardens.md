@@ -6,7 +6,7 @@ In the graveyard at Aloa there are six little trees in travelling pots. Each has
 
 ## At the gate
 
-Give the company the passage below. For a game that stays on the island, start at [the Back Eight](#keeping-a-bed). A person can be one of the gardeners, a working hand aboard *Clatter*, a relative who intends to keep the stall at home or a guest at the feast. For a northern start use [the landing](#the-northern-landing) on summer 36. For a whole life here begin with a pot.
+Pass around [the Aloa sheet](../../world/aloa.md) or give the company the passage below. For a game that stays on the island, start at [the Back Eight](#keeping-a-bed). A person can be one of the gardeners, a working hand aboard *Clatter*, a relative who intends to keep the stall at home or a guest at the feast. For a northern start use [the landing](#the-northern-landing) on summer 36. For a whole life here begin with a pot.
 
 > **Aloa, summer 10, 306.** Tonight everyone on Vaia gets to hit a barrel. At dawn the next day the gardeners are taking their trees down to the ship. You have until the following dawn to decide what goes with them.
 >

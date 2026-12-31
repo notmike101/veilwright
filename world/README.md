@@ -26,6 +26,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 | Choose a name, a trade, a debt or a family | [People and speech](people.md) |
 | Go to the theatre, take a pilgrim cup or visit the dead | [A coat big enough for two](devotions.md) |
 | Play someone with a faith, a craft or an unusual gift | [Hands and wonders](wonders.md) |
+| Visit another time with only what a traveller knew then | [Twelve Doors](doors.md) · [Aloa](aloa.md) · [The Hesh](bluff.md) |
 | Find a public custom or a place by name | [The pocket index](index.md) |
 
 ## A world in five journeys

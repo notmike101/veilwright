@@ -10,6 +10,7 @@ You can start in the middle of an ordinary day. Pick the place where you would l
 
 | Where to settle | First working day | Where to be next year |
 | --- | --- | --- |
+| [Orra, in Leth](orra.md#getting-a-door-open) | [Hire a grader or a reader](orra.md#hire-a-stranger) for a late tavern on runners | [Move with the timber trade](orra.md#the-next-bad-week) or buy a winter floor |
 | [Bell Sand](house.md#open-tonight) | [Rent the room under the stair](house.md#the-offer) and put on a show | [Keep the bar through winter](house.md#who-comes-when) or take a seat in government |
 | [Ink hills of Namar](namar.md#the-brown-company) | [Live on a robbery](namar.md#a-fortnight-outside-the-law) or join the market guard | [Make peace or leave](namar.md#the-blood-wind) · [Marry on the river](namar.md#a-bed-on-the-water) |
 | [Peth Mill, Elef, Low Shoe](incomes.md#start-with-a-trade) | [Carry a load](incomes.md#the-deer-caravan), [buy a press](incomes.md#a-press-at-elef) or [make a barrel](incomes.md#the-barrel-loft) | Found a school, go in with a winter partner or take an apprentice |
@@ -24,6 +25,7 @@ You can start in the middle of an ordinary day. Pick the place where you would l
 | --- | --- | --- |
 | [Four reefs](soundings.md#the-pilots-square) | [Tine](soundings.md#twenty-kitchens), [Hollow](soundings.md#the-mountain-from-below), [Pearl](soundings.md#a-noise-at-pearl) and [Hem](soundings.md#the-loose-end) | [Sea stores](soundings.md#a-days-passage), a floating community and the price of a chart |
 | [Thall](company.md#thall) | [A holy stage](devotions.md#the-other-side-of-the-mirror) and [a working household](company.md#the-tuning-loft) | A performance that crosses three generations and a night in the company of the Lamps |
+| [Yaret](yaret.md#the-three-gardens) | [Bare Walk](yaret.md#the-bare-walk) and [Long Well](yaret.md#down-the-long-well) | [A country in 214](yaret.md#begin-in-214), [the high wet](yaret.md#the-year-without-ships) and [the room of borrowed skins](yaret.md#the-room-of-borrowed-skins) |
 | [Namar](namar.md) | [Doura](namar.md#the-three-teeth), [Veh](namar.md#a-bed-on-the-water) and [Koro](namar.md#the-houses-that-outlive-a-tree) | An election in paint, a broken river and a moving house. [Chronicle](namar.md#when-the-ovens-were-young) |
 | [Aun in 306](first-gardens.md#at-the-gate) | [Early Aloa](first-gardens.md#a-street-still-standing) and [the Vael](first-gardens.md#the-northern-landing) | An orchard to keep or carry, an inheritance measured in mouthfuls and the first night out of sight of home |
 | [Hesh in 384 or 410](hesh.md#start-here) | [Seff to Colt Fair](hesh.md#the-spear-villages) · [map in 410](../../world/crossing.svg) | A timber war, a veteran's garden and a winter on the open range |

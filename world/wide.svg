@@ -36,10 +36,10 @@
 <path fill="url(#woods)" d="M1200 581 1324 612 1410 595 1409 670 1356 692 1274 672 1215 644Z"/>
 <path class="river" d="M1212 451Q1262 477 1290 562T1351 646L1306 721M1406 497Q1326 527 1290 562M1403 571L1339 619"/>
 <path class="foot" d="M1152 448 1182 444 1212 451M1152 448 1182 392"/>
-<path class="shore" d="M913 394l8-8 2 12z m110 19 9-14 3 14-8 5z M1272 846 1302 831 1362 853 1353 868 1366 905 1336 928 1280 906 1235 935 1197 889 1256 872Z m63-110 5 8-7 5z m-9 48 7 12-9-2z"/>
-<path class="sail" d="M720 400 715 446 693 458 667 468 630 485 604 495 598 504 598 530M823 405 918 393 1028 412 1152 448M1306 721 1335 750 1329 787 1302 831M282 419Q219 345 265 277"/>
+<path class="shore" d="M913 394l8-8 2 12z m110 19 9-14 3 14-8 5z M1272 846 1290 838 1289 861 1302 880 1320 847 1362 853 1353 868 1366 905 1336 928 1280 906 1235 935 1197 889 1256 872Z m63-110 5 8-7 5z m-9 48 7 12-9-2z"/>
+<path class="sail" d="M720 400 715 446 693 458 667 468 630 485 604 495 598 504 598 530M823 405 918 393 1028 412 1152 448M1306 721 1335 750 1329 787 1302 841 1302 880M282 419Q219 345 265 277"/>
 <path stroke="#94bab4" stroke-width="2" stroke-dasharray="3 7" fill="none" d="M1198 260Q1325 154 1491 196M1491 196Q1545 520 1422 710M1197 889Q1220 964 1336 928"/>
-<g text-anchor="middle"><text class="region" x="696" y="224">TAIR</text><text class="region" x="1350" y="315">NAMAR</text><text class="region" x="635" y="306">LETH</text><text class="region" x="605" y="414" style="font-size:16px">HADRAN</text><text class="region" x="550" y="325" style="font-size:16px">ISSEL</text><text class="region" transform="translate(323 377)rotate(-70)" style="font-size:16px">RAINWARD</text><text class="region" x="1299" y="891">YARET</text></g>
+<g text-anchor="middle"><text class="region" x="696" y="224">TAIR</text><text class="region" x="1350" y="315">NAMAR</text><text class="region" x="635" y="306">LETH</text><text class="region" x="605" y="414" style="font-size:16px">HADRAN</text><text class="region" x="550" y="325" style="font-size:16px">ISSEL</text><text class="region" transform="translate(323 377)rotate(-70)" style="font-size:16px">RAINWARD</text><text class="region" x="1248" y="899" style="font-size:15px">YARET</text></g>
 <g class="sea"><text class="sea" x="129" y="517">Ulu</text><text class="sea" x="799" y="558">The Mere</text><text class="sea" x="500" y="707" style="font-size:24px">Southern soundings</text></g>
 <g text-anchor="end">
 <text x="248" y="280">White Steps</text><text x="234" y="310">Toran</text><text x="226" y="345">Ossul</text><text x="250" y="388">Ilaun</text><text x="268" y="431">Poru</text>

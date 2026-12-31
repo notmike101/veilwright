@@ -144,7 +144,7 @@ For the next meal at any of these places use [the summer books](year.md#five-str
 
 **Play about 280 years before the tables.** At the south edge of the low valley, four kilometres out from the ridge where Bell Sand will stand. The clay lip over the island spring is a sandy shoulder on a long wooded hill. Behind it lies the open Mere. In front of it you can see all the way down the valley to an untidy silver line. A person walking towards that line used to have to stop at three villages to ask which road to take. The last of the villages has a ferry now.
 
-Read this much to anyone coming in by the high road.
+Hand out [the high road](../../world/doors.md) or read this much to anyone coming in by it.
 
 > The stranger who shows you in has a pig under one arm. On the other are the marks of a great many little teeth. She asks your name and whether you want to keep it. There is a price for taking the name of a door. If you can get the door to stand up, she will see about lending you the pig.
 >
