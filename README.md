@@ -4,7 +4,9 @@ An experimental local Game Master for two people playing **Divinity: Original Si
 
 **Live GM test passed with one adventurer.** In two local DOS2 windows, a player opened a chest placed by the GM. The host's [Osiris rule](story/VeilwrightProbe.txt) immediately displayed a matching notification on the player client. No duplicate appeared on reuse or when opening a different chest after a synchronized save reload. [Test procedure, evidence and limits](docs/live.md#live-test-record).
 
-The game handled that fixed response locally. The external decision service, custom audio and a second adventurer still need in-game testing. No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory is reserved for spoilers.
+A separate [live bridge test](docs/bridge.md#live-test-record) sent an adventurer's action to a local CPU model. The model picked one of two authored responses and the player saw the corresponding notification in the same session. No paid API or microphone was involved. Host reload worked, but the game rejected a mid-session rejoin over mod settings. Two adventurers, live generated dialogue and player audio still need verification.
+
+No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory contains spoilers.
 
 ## Try it in under a minute
 
@@ -35,7 +37,7 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 | Prepare and reload a GM scene | Verified on DE 3.6.117.3735 with a stock level and the [detached file probe](docs/probe.md) |
 | Package and compile a native event rule | [Verified in Prepare Campaign](docs/live.md#verify-native-compilation). Also verified at live startup |
 | Respond to a live player action and reload a native save | [One controlled adventurer, two local instances](docs/live.md#live-test-record) |
-| Choose a cue in a separate CPU process | [Tested with simulated DOS2 bindings](docs/bridge.md). The game has yet to load this add-on |
+| Choose a cue in a separate CPU process | [One live exchange](docs/bridge.md#live-test-record) with extender 60. Reconnect failed |
 | Run automated encounters and deliver player audio | Integration work remains |
 
 ## Read next

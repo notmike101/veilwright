@@ -125,4 +125,4 @@ The run above covered a connected reload with one adventurer. Separate disconnec
 | Interrupt delivery | Record any lost or duplicate notification. Never retry an unacknowledged consequence blindly |
 | Exit | Close both clients, compare backups, archive the new fixtures and restore temporary profile settings. No real saves or unrelated programs should change |
 
-Only after this passes should an external bridge carry one event to the local decision service. Use a save-generation ID and per-event sequence, a fixed recipient, a bounded timeout and an explicit client receipt. Keep the existing [offline scene staging](probe.md) out of the live loop.
+The [external bridge](bridge.md#live-test-record) separately tested one disposable notification. Before using it for persistent outcomes, verify this matrix and add a save-generation ID, per-event sequence, fixed recipient, bounded timeout and explicit client receipt. Keep [offline scene staging](probe.md) out of the live loop.

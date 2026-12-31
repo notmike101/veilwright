@@ -10,7 +10,7 @@ Veilwright aims to take that host role so both humans can play characters. Budge
 
 No player setup is required for the rehearsal. It uses fictional input and a standalone database. It will never appear in the game's Mods list. You can leave your game closed. The test commands are for the person building the campaign.
 
-A separate host test successfully changed the weather in a saved test room. There is no player build yet. One local adventurer also received an automatic response from the host. The next multiplayer test needs two disposable adventurers to verify who sees each response.
+There is no player build yet. One local adventurer received a response picked by a local model during play. The host could reload the save. The adventurer could not rejoin a running session because DOS2 reported a mod mismatch. We need to resolve rejoining and verify who sees each response with two disposable adventurers before inviting players. Leave your regular mods and profiles alone.
 
 ## Planned session flow
 

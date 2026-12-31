@@ -1,6 +1,7 @@
 """Run the packaged server script's source against fake DOS2 bindings and a real worker."""
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -25,7 +26,7 @@ def host(box):
     def load(name):
         try:
             return path(name).read_text()
-        except FileNotFoundError:
+        except (FileNotFoundError, PermissionError):
             return None
 
     def save(name, data):
@@ -121,12 +122,15 @@ def exchange(root, box, kind, mock):
     with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as child:
         try:
             deadline = time.monotonic() + 12
-            while (box / "arm.txt").read_text() == "-":
+            while game.loadFile("Veilwright/arm.txt") in (None, "-"):
                 assert child.poll() is None and time.monotonic() < deadline
                 time.sleep(0.015)
             if mock:
                 other = subprocess.run(command, capture_output=True, text=True, timeout=3)
                 assert other.returncode and "Mailbox busy" in other.stderr
+                if sys.platform == "win32":
+                    (box / "busy").chmod(stat.S_IREAD)
+                    assert (box / "busy").stat().st_file_attributes & stat.FILE_ATTRIBUTE_READONLY
                 (box / "request.txt").write_text("VW1 lab ../")
                 time.sleep(0.08)
                 assert child.poll() is None and not (box / "reply.txt").exists()
@@ -142,6 +146,7 @@ def exchange(root, box, kind, mock):
             elapsed = game.now
             output, _ = child.communicate(timeout=6)
             assert child.returncode == 0 and "Host dispatched" in output
+            assert not (box / "busy").exists() and (box / "arm.txt").read_bytes() == b"-"
             game.SessionLoading()
             game.GameModeStarted("GameMaster", 0)
             (box / "arm.txt").write_text("f" * 32)

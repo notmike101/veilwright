@@ -4,6 +4,7 @@ import hashlib
 import math
 from pathlib import Path
 import secrets
+import stat
 import time
 
 ROOT = Path(__file__).resolve().parent / ".local" / "bridge"
@@ -126,4 +127,10 @@ if __name__ == "__main__":
         serve(narrator)
     finally:
         publish("arm.txt", "-")
+        # Windows can mark a directory read-only while the game accesses its parent.
+        attrs = getattr(lock.lstat(), "st_file_attributes", 0)
+        if attrs & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise RuntimeError("Unexpected lock link")
+        if attrs & stat.FILE_ATTRIBUTE_READONLY:
+            lock.chmod(stat.S_IWRITE)
         lock.rmdir()

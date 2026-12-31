@@ -1,6 +1,29 @@
 # One external decision for a disposable GM session
 
-**Tested in a rehearsal with simulated DOS2 bindings.** The real server Lua source and a separate Python process exchanged files and selected a subtitle. A private three-file GM package passed readback. Neither test establishes that DOS2 loaded this package, that a player saw its response or that multiplayer persistence works. The earlier [live native test](live.md#live-test-record) exercised a separate Osiris goal.
+**One live CPU decision reached a local adventurer.** The host reloaded the save, but the client could not rejoin the running game. The earlier [live native test](live.md#live-test-record) exercised a separate Osiris goal.
+
+## Live test record
+
+Two DOS2 DE 3.6.117.3735 processes ran on one Windows machine under an approved, time-limited inbound block specific to the DE executable. Online visibility was Nobody. Direct connection was explicitly unchecked in the host UI. No invitation or external participant was used. The extender ran in both instances. This leaves the requirements of a separate player machine unresolved.
+
+1. With both games closed, stage only a new three-file bridge package, a disposable campaign copy with its own ID and bridge dependency, and dedicated campaign and mailbox junctions into the private project area. The earlier Osiris probe was absent. Verify the physical targets before use.
+2. In the trial the GM placed two ordinary chests. The separate CPU worker started in 1.640 seconds. A local adventurer used the first chest. The on-screen notification showed **VW-E002 / VW-R002A**. No manual GM input, save or restart intervened. The host request had kind 1. The reply extended it with A and the dispatch matched the reply exactly. All three files matched through both sides of the junction.
+3. The worker measured **140 ms** for its decision. Request and dispatch file write timestamps differed by **about 200 ms**. This single sample excludes input-to-request and final display delay. It says nothing about full dialogue or speech speed.
+4. A fresh native save contained one occurrence of `VW_E002` in decoded globals. After disconnect the game rejected the client twice with a mod-settings mismatch, including a retry after explicitly enabling the package on the disposable client. The host reloaded the slot with the adventurer and both objects present. The request, reply and dispatch retained their hashes and timestamps while another worker was armed. This tests reload without new input. It does **not** verify subsequent use, resumed script execution or reconnect deduplication.
+5. The game showed cloud sync for the synthetic slot. Preserve a private verified copy, then remove only that new slot through the native menu. The list returned to empty and the displayed cloud usage to zero. Close both processes before rolling back isolation. In this trial the temporary rule was absent from both stores, the original inbound rules matched, all 18 inventoried game files and 11 profile/settings files matched their original hashes, and 178 original campaign files matched by count, size and modification time. Both temporary links, the package, the updater and its two configuration files were removed. Private archives stay outside Git.
+
+**Reconnect lead.** In the same archived slot, `gmactivecampaignsession/meta.lsf` names the bridge dependency, but the outer `meta.lsf` lists only GameMaster, Shared and Character_Creation_Pack. The load menu's campaign metadata panel showed the bridge unchecked. This discrepancy is reproducible from the private save. Its cause is unconfirmed. For the next approved test, enable the add-on in the native host campaign UI before the first join, compare both lists in a fresh save, then rejoin with the same client. Confirm a fresh eligible action on a separate clean actor works before interpreting silence as deduplication. Never patch a saved mod list to force a join.
+
+**Version record.** The [upstream updater v5](https://github.com/Norbyte/ositools/releases/tag/updater_v5) archive measured 524,046 bytes. No independent published archive checksum was available and the loader was unsigned. These local SHA-256 observations identify the tested bytes, without authenticating a future download. The updater's built-in validation was left enabled. The host loaded the version 60 module from the project cache. Both menus reported v60.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Updater archive | `4fc709ff3474e28349d0696f9524fa59c203531364ff14c42b205694e365223f` |
+| Temporary DXGI.dll | `a7602ea8a5b3e8a0c7e1d14179b0e32fd7dfc50da440440d0b2bed8e7f1e176b` |
+| Loaded OsiExtenderEoCApp.dll 60.0.0.0 | `31d73b543edb155692a02707c6b597b4cb848180431bf88541e92ec8201a3151` |
+| Trial package | `2b582e29c640aabca0924696b1b367bba062946d1b43ed036b23e6aef8e9b027` |
+
+The rearmed worker timed out with no new event. It disarmed, then Windows denied removal of its read-only empty lock. After verifying shutdown, the isolated mailbox was archived. The worker now clears that attribute on its own physical lock and refuses reparse points. The Windows rehearsal reproduces a read-only lock and checks removal and disarming. This fix has passed offline testing only.
 
 ## What crosses the boundary
 
@@ -77,7 +100,7 @@ The script still regression-checks the earlier native Osiris goal and its negati
 
 The integration targets Norbyte's **DOS2** extender version 60. The [upstream setup](https://github.com/Norbyte/ositools/blob/209744eb6262255ba34640551b79f3b33aa7de3e/Docs/LuaAPIDocs.md), [Osiris listener implementation](https://github.com/Norbyte/ositools/blob/209744eb6262255ba34640551b79f3b33aa7de3e/ScriptExtender/Lua/Libs/ServerOsiris.inl), [tick implementation](https://github.com/Norbyte/ositools/blob/209744eb6262255ba34640551b79f3b33aa7de3e/ScriptExtender/Lua/Shared/LuaBinding.cpp), [file API](https://github.com/Norbyte/ositools/blob/209744eb6262255ba34640551b79f3b33aa7de3e/ScriptExtender/Lua/Libs/IO.inl) and [storage path handling](https://github.com/Norbyte/ositools/blob/209744eb6262255ba34640551b79f3b33aa7de3e/ScriptExtender/ScriptHelpers.cpp) informed this design. A source review does not establish binary compatibility. The [updater](https://github.com/Norbyte/ositools/releases/tag/updater_v5) is a third-party native component loaded by the game. Installation and first launch are separate from the tests here.
 
-## Pending live acceptance and recovery
+## Live acceptance procedure and recovery
 
 1. Obtain approval for the exact temporary extender install and an isolated local session. Inventory both game binaries, existing add-ons, relevant settings, saves and firewall rules first. Stop on conflicting files. Keep original campaigns, profiles and the previous native fixture untouched. Confirm isolation before opening a lobby. Use no outside players or relay.
 2. Verify the runtime actually loaded version 60. Enable only the new bridge in a fresh GM test campaign. With both instances closed for filesystem changes, link only a new dedicated `Osiris Data/Veilwright` directory to the physical project mailbox. Check both the resolved path and actual game read/write behavior. Never redirect the storage root. Keep the package and all test evidence private.

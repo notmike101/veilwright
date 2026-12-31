@@ -6,11 +6,11 @@ The [offline preparation test](probe.md) passed in an actual GM scene. A separat
 
 | Component | Job | Evidence boundary |
 | --- | --- | --- |
-| DOS2 Definitive Edition | Host the GM campaign and run the adventurer clients | Verified preparation, scene reload and a second save. Multiplayer hosting remains to be tested |
+| DOS2 Definitive Edition | Host the GM campaign and run the adventurer clients | Verified preparation, reload and same-machine hosting for one adventurer |
 | Norbyte LSLib | Convert detached GM resources between binary, JSON and XML formats | Confirmed conversion and game readback on a single stock room. No live connection |
 | The Divinity Engine 2 Definitive Edition | Build a GM add-on, playable levels, story goals and sound resources | [Steam editor setup](https://docs.larian.com/Setup:_Editor_Steam). Separate tool and editor data required |
 | Osiris | Match events and conditions to game actions on the server | [DE scripting support](https://docs.larian.com/Definitive_Edition#GM_Story_Scripting). [First rule](live.md) compiled in the game. Verify each event in GM play |
-| Norbyte Script Extender for DOS2 | Candidate bridge between game scripting and an external local process | [DOS2 Lua documentation](https://github.com/Norbyte/ositools/blob/master/Docs/LuaAPIDocs.md). Compatibility and client requirements untested |
+| Norbyte Script Extender for DOS2 | Bridge between game scripting and an external local process | Version 60 loaded on both processes. [Live test](bridge.md#live-test-record) passed for a new game. Client requirements and mid-session rejoining remain open |
 | Veilwright | Maintain campaign facts, handle rules and choose authored cues | Synthetic sessions and one host action observed from native snapshots |
 
 The editor is for the creator. Keep the original installation, saves and player profiles separate from development. Never install a second game's extender. A native extension affects the whole game process, including ordinary campaigns, so establish rollback and verify the release against the exact game build before installing one.
@@ -54,11 +54,11 @@ See [the event and delivery checklist](live.md#live-acceptance-test) for the nat
 
 ## Bridge experiment
 
-The [one-shot bridge](bridge.md) now packages a server Lua script and exchanges files with a separate local model process in a rehearsal. In-game testing of that route is pending. The fixed native notification above used a different add-on.
+The [one-shot bridge](bridge.md) exchanged files with a separate local model process during play. The fixed native notification above used a different add-on. Keep these results separate, especially for reload and duplicate checks.
 
 The independent [speech rehearsal](speech.md) accepts a synthetic GM decision and renders a local WAV. A future bridge must still deliver approved cues, subtitles and audio to the intended player, suppress replays and support a muted client.
 
-With the native notification verified for one adventurer, check whether the exact DOS2 extender build can receive the event on the server, write a short structured message in its sandbox and read back a response. Relevant upstream code includes [file I/O](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/IO.inl), [server messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ServerNet.inl) and [client messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ClientNet.inl).
+The tested bridge uses [file I/O](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/IO.inl). For future client receipts, investigate [server messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ServerNet.inl) and [client messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ClientNet.inl).
 
 Use a single outstanding request for the first test. Include protocol version, campaign ID, save generation, sequence, intended recipient and an allowed cue ID. Ignore partial writes. Reject mismatched generations, unknown actors and stale replies. Store the pending cue until the targeted client acknowledges it. Only allow game calls compiled into the add-on. Never interpret arbitrary Lua, paths, console strings or model output as commands. Keep all undiscovered facts on the host.
 
