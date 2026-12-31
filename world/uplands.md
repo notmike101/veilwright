@@ -129,7 +129,7 @@ Newcomers to Issel sometimes suppose the body has little value here. A passenger
 
 ### The walk to the lower sky
 
-Six thousand eight hundred people live in Elef. Most sleep in rooms dug sideways into the rim of a huge old clay pit. The doors face the centre. On a bright morning someone on the western tier can watch the sun move down the opposite wall and tell the time by whose washing has dried. A dark red cloth means someone in the house is giving birth. The other side sends over a hot pot as soon as the first light touches the door.
+Six thousand eight hundred people live in Elef. Most sleep in rooms dug sideways into the rim of a huge old clay pit. The doors face the centre. On a bright morning someone on the eastern tier can watch the sun move down the opposite wall and tell the time by whose washing has dried. A dark red cloth means someone in the house is giving birth. The other side sends over a hot pot as soon as the first light touches the door.
 
 ```text
                           N to the cistern fields

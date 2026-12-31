@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1480" height="1090" viewBox="0 0 1480 1090" role="img" aria-labelledby="title desc">
+<title id="title">Orvel · Where to change boats</title>
+<desc id="desc">Interchange diagram, north above. From Venn the road runs northwest to the divide and the Olt, the sea routes north to Reed Parliament, east to Pela and south to Mavi. The eastern winter road links Pela with Reed Parliament, which has a mixed trail and river route north to Naul. Numbers on individual legs are kilometres.</desc>
+<defs>
+<style>
+text{font-family:Georgia,serif;fill:#182e39;font-size:21px;text-anchor:middle}
+.key,.small,.km,.region,.head{font-family:'Segoe UI',Arial,sans-serif;font-weight:600}
+.key{font-size:15px;letter-spacing:2px;fill:#f6edcf}
+.small{font-size:16px;letter-spacing:1px}
+.km{font-size:17px;fill:#4e442e;paint-order:stroke;stroke:#f8f2df;stroke-width:8;stroke-linejoin:round}
+.region{font-size:19px;letter-spacing:5px;fill:#86602e}
+.head{font-size:24px;font-weight:bold}
+.line{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.road{stroke:#a3492e}.river{stroke:#167360}.sea{stroke:#235e8c}.trail{stroke:#7b5a81;stroke-dasharray:5 10}
+.hub{fill:#f8f2df;stroke:#182e39;stroke-width:3}
+</style>
+<circle id="stop" class="hub" r="7"/>
+<g id="city"><circle class="hub" r="12"/><circle r="6" fill="#182e39"/></g>
+</defs>
+<rect width="1480" height="1090" fill="#182e39"/><rect x="18" y="95" width="1444" height="942" rx="4" fill="#f8f2df"/>
+<text x="47" y="62" style="font-size:39px;fill:#fff3d4;text-anchor:start">Orvel  ·  Where to change boats</text>
+<g class="line"><path stroke="#fa9472" d="M680 52h47"/><path stroke="#60d1b7" d="M860 52h47"/><path stroke="#80c9fe" d="M1040 52h47"/><path stroke="#d9a5e7" stroke-dasharray="4 9" d="M1205 52h47"/></g>
+<g><text class="key" x="784" y="57">ROAD</text><text class="key" x="965" y="57">RIVER</text><text class="key" x="1140" y="57">SEA</text><text class="key" x="1345" y="57">HIGH TRAIL</text></g>
+<path d="M52 143H559M1044 143H1428" stroke="#c9b787" stroke-width="2"/>
+<text class="region" x="165" y="132">OLT BASIN</text><text class="region" x="1230" y="132">EASTERN ROAD</text>
+<text class="region" x="103" y="445">ISSEL</text><text class="region" x="330" y="757">HADRAN</text>
+<text class="region" x="890" y="365">LETH</text><text class="region" x="990" y="196">TAIR</text>
+<text class="region" x="1374" y="661">SAIR</text><text class="region" x="155" y="848">AUN</text>
+<g class="line">
+<path class="river" d="M94 232H506"/>
+<path class="trail" d="M506 232V350H200"/>
+<path class="road" d="M200 350v145h165v152h155l134 110"/>
+<path class="sea" d="M654 757L483 444H782V757H654V923H98M654 757H1192L1355 797V923H654M782 444L1110 756L1355 923"/>
+<path class="road" d="M782 444H1134L1282 296H1410V539L1192 757"/>
+<path class="river" d="M782 444V319"/>
+<path class="trail" d="M782 319V212"/>
+<path class="river" d="M782 212V145"/>
+<path class="sea" d="M595 145H969"/>
+</g>
+<g>
+<use xlink:href="#stop" x="94" y="232"/><use xlink:href="#city" x="243" y="232"/><use xlink:href="#stop" x="376" y="232"/><use xlink:href="#stop" x="506" y="232"/>
+<text x="94" y="212">Mouths</text><text class="head" x="243" y="209">Soot</text><text x="376" y="212">Rill</text><text x="506" y="212">Steps</text>
+<text class="km" x="166" y="238">420</text><text class="km" x="309" y="238">264</text><text class="km" x="441" y="238">156</text>
+<use xlink:href="#stop" x="375" y="350"/><use xlink:href="#city" x="200" y="350"/>
+<text class="km" x="506" y="303">82</text><text class="km" x="285" y="356">46</text>
+<text x="375" y="389">Short Sky</text><text class="head" x="200" y="325">Elef</text>
+<use xlink:href="#city" x="200" y="495"/><use xlink:href="#stop" x="365" y="495"/><use xlink:href="#stop" x="365" y="570"/><use xlink:href="#stop" x="365" y="647"/><use xlink:href="#city" x="520" y="647"/><use xlink:href="#stop" x="587" y="702"/>
+<text class="km" x="200" y="431">78</text><text class="km" x="283" y="501">189</text><text class="km" x="365" y="538">162</text><text class="km" x="365" y="615">432</text><text class="km" x="440" y="653">72</text><text class="km" x="554" y="681">290</text><text class="km" x="619" y="735">95</text>
+<text class="head" x="200" y="536">Keret</text><text x="365" y="472">Black Pass</text><text x="301" y="577">Danel</text><text x="305" y="680">White Fold</text><text class="head" x="470" y="615">Harrow Court</text><text x="501" y="728">Cress Gate</text>
+<use xlink:href="#city" x="654" y="757"/><text class="head" x="596" y="798">Venn</text>
+<use xlink:href="#stop" x="483" y="444"/><use xlink:href="#stop" x="617" y="444"/><use xlink:href="#city" x="782" y="444"/>
+<text x="491" y="418">Sedge Mile</text><text x="617" y="418">Tol</text><text class="head" x="648" y="489">Reed Parliament</text>
+<text class="km" x="560" y="586">170</text><text class="km" x="551" y="450">516</text><text class="km" x="698" y="450">72</text><text class="km" x="782" y="623">640</text>
+<use xlink:href="#stop" x="782" y="382"/><use xlink:href="#stop" x="782" y="319"/><use xlink:href="#stop" x="782" y="265"/><use xlink:href="#stop" x="782" y="212"/>
+<text x="713" y="390">Orra</text><text x="850" y="325">Peth Mill</text><text x="686" y="271">Three Sisters</text><text x="866" y="219">Orn head</text>
+<text class="km" x="782" y="417">96</text><text class="km" x="782" y="357">312</text><text class="km" x="782" y="297">288</text><text class="km" x="782" y="245">184</text><text class="km" x="782" y="186">600</text>
+<use xlink:href="#stop" x="595" y="145"/><use xlink:href="#stop" x="689" y="145"/><use xlink:href="#city" x="782" y="145"/><use xlink:href="#stop" x="876" y="145"/><use xlink:href="#stop" x="969" y="145"/>
+<text x="595" y="128">Rusk</text><text x="689" y="128">Owit</text><text class="head" x="782" y="125">Naul</text><text x="876" y="128">Kep</text><text x="969" y="128">Lun</text>
+<text class="km" x="642" y="151">92</text><text class="km" x="736" y="151">68</text><text class="km" x="829" y="151">46</text><text class="km" x="923" y="151">130</text>
+<use xlink:href="#stop" x="960" y="444"/><use xlink:href="#stop" x="1134" y="444"/><use xlink:href="#stop" x="1282" y="296"/><use xlink:href="#stop" x="1410" y="296"/><use xlink:href="#stop" x="1410" y="539"/><use xlink:href="#stop" x="1270" y="679"/>
+<text x="960" y="422">Ulen</text><text x="1134" y="478">Dath</text><text x="1274" y="273">Hesh Ferry</text><text x="1339" y="346">Colt Fair</text><text x="1329" y="531">Last Pump</text><text x="1313" y="709">Ossen</text>
+<use xlink:href="#stop" x="1047" y="444"/><text x="1047" y="422">Sove</text>
+<text class="km" x="878" y="450">53</text><text class="km" x="1003" y="450">61</text><text class="km" x="1090" y="450">46</text><text class="km" x="1208" y="376">86</text><text class="km" x="1347" y="302">192</text><text class="km" x="1410" y="423">216</text><text class="km" x="1340" y="615">274</text><text class="km" x="1231" y="724">42</text>
+<use xlink:href="#city" x="1192" y="757"/><use xlink:href="#stop" x="1355" y="797"/><use xlink:href="#city" x="1355" y="923"/>
+<text class="head" x="1161" y="727">Pela</text><text x="1355" y="773">Thall</text><text class="head" x="1403" y="931">Usk</text>
+<text class="km" x="949" y="763">510</text><text class="km" x="1271" y="782">50</text><text class="km" x="1355" y="860">30</text><text class="km" x="984" y="643">730</text><text class="km" x="989" y="929">680</text>
+<use xlink:href="#city" x="654" y="923"/><use xlink:href="#stop" x="515" y="923"/><use xlink:href="#stop" x="376" y="923"/><use xlink:href="#stop" x="237" y="923"/><use xlink:href="#stop" x="98" y="923"/>
+<text class="head" x="654" y="967">Mavi</text><text x="515" y="960">Enno</text><text x="376" y="960">Vaia</text><text x="237" y="960">Pearhook</text><text x="98" y="960">Sile</text>
+<text class="km" x="654" y="865">360</text><text class="km" x="584" y="929">160</text><text class="km" x="445" y="929">175</text><text class="km" x="306" y="929">265</text><text class="km" x="167" y="929">180</text>
+<text class="region" x="915" y="707">ISTRA</text><text class="region" x="902" y="865">THE MERE</text>
+<text class="small" x="1133" y="996">SUMMER SET   ·   WEST TOWARDS MAVI   ←</text>
+</g>
+<text class="key" x="740" y="1070">TABLE YEAR 410     /     KILOMETRES PER LEG     /     DISTANCES COMPRESSED     /     CHANGE ONLY AT A MARKED STOP</text>
+</svg>

@@ -1,5 +1,7 @@
 # Veilwright
 
+> **Explore [Across the Istra Sound](world/README.md)**, the standalone world sourcebook and atlas. Start with the reader’s guide. The referee chapters contain spoilers for the setting.
+
 An experimental local Game Master for two people playing **Divinity: Original Sin 2 — Definitive Edition**. The goal is an original campaign with playable maps, spoken dialogue, and choices that change later sessions.
 
 **Live GM test passed with one adventurer.** In two local DOS2 windows, a player opened a chest placed by the GM. The host's [Osiris rule](story/VeilwrightProbe.txt) immediately displayed a matching notification on the player client. No duplicate appeared on reuse or when opening a different chest after a synchronized save reload. [Test procedure, evidence and limits](docs/live.md#live-test-record).
