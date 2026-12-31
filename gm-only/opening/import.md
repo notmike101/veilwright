@@ -1,6 +1,6 @@
 # GM only · Opening import checkpoint
 
-**Offline inspection only. Do not install this PAK.** The detached working copy uses the existing VWStage01 module UUID and VW_A01 physical seed for the logical VW_A_Open design. It would conflict with earlier test projects or saves under those IDs. No test here required an installed game process, a live profile, hosting or a network connection. Keep every generated file private. The seed and material records include licensed local data.
+**Offline inspection only. Do not install this PAK.** The detached working copy uses the existing VWStage01 module UUID and VW_A01 physical seed for the logical VW_A_Open design. It would conflict with earlier test projects or saves under those IDs. The offline build below does not require an installed game process, a live profile, hosting or a network connection. Keep every generated file private. The seed and material records include licensed local data.
 
 ## Build from the worktree root
 
@@ -51,10 +51,25 @@ Set `$import` to the final folder's leaf name, including the `import-` prefix. K
 & ./gm-only/opening/test_native.ps1 -Import $import -Phase2 ../phase2 -Python $python
 ```
 
+## Native preflight on fb220fe
+
+The DE 3.6.51.9303 editor opened the isolated revision on 2026-12-31. Resource Manager showed nine entries in the project package, covering the five visuals, three textures and material. The viewport showed the structure and floor levers. This leaves final scale, material response, camera clearance and interaction reach unverified. The editor also logged serializer-version, CUDA cloth and source-path warnings. The following zero diagnostics apply only to story compilation.
+
+**Story passed.** Generate Definitions and Build Story (Ctrl+F7) reported zero errors and warnings and the editor confirmed reload. The 1,559,577-byte `story.div.osi` had SHA-256 `97101819abf5ebf7061cd9b2ae92ca11302b3d055d93e4aa02a6ea1372875278`. LSLib read exactly one `VW_Opening` goal. All 422 nonempty lines matched the staged source in order with the compiler variable normalization in [native.ps1](native.ps1). Keep this output private as build evidence. Recompile in the final workspace once the resources are bound.
+
+**Physics blocked.** In Resource Manager select the current module → Assets → VWStage01 → Add Resource → Physics. The only filter, “Physics files”, showed no matches in the verified `Cook` directory for either mesh. No file was forced through that filter. No final grids, lighting, map or installable package were generated. No player client ran. This pass measured zero minutes of gameplay.
+
+Before another isolated run, produce and inspect **two static triangle-mesh Bullet exports** offline. [Larian's resource workflow][larian-physics] separates physics export from resource import. The local DE tools include `LSPakUtilityBulletToPhysX.exe`. Its presence proves neither input compatibility nor a successful conversion. A factory-startup check on Blender 5.2.1 exposed only `world_add` and `world_remove` among its rigid-body world operators. The [community exporter][bullet-exporter] documents a Blender 2.79 game-physics workflow and a default convex hull. It was neither installed nor tested. Reject any exporter that fills the opening or bridges the steps. Compare bounds, pivot, handedness and triangles against each original before testing the DE converter. Verify the actual resource paths after import.
+
+The guard ran from 12:36:08.721 to 12:44:32.698 Central. Both firewall stores matched the six original application rules. The four editor junctions were detached and the test processes had exited. Nine editor writes were archived and restored. A second full SHA-256 inventory matched all 32,740 original game, editor and user files. All logs, project data and generated binaries stay outside Git.
+
+[larian-physics]: https://docs.larian.com/My_first%3A_Item_-_Lootable_items
+[bullet-exporter]: https://github.com/LaughingLeader-DOS2-Mods/dos2de_bullet_exporter
+
 ## Next isolated editor pass
 
 1. Only with separate authorization, use a clean editor workspace with no matching module or active saves. Preserve the earlier studio separately. Copy this edition's Data into the empty physical `.local/studio/data` in that workspace. Follow the [project link and cleanup procedure](../native.md). Do not run the old tile writer. The card PNGs are already in the level. The seed grids in the working tree are strictly for initial editing.
-2. Cook the two static concave meshes separately. Keep the central opening and stair profile. Avoid one convex hull. Inspect each resulting physical resource and bind to its target above. The [compiled check](native.ps1) expects individual PhysicsBank records in the module's existing asset bank. Its expected `Assets/Physics/<name>.bullet` source field and adjacent SEBD `.bin` payload follow local Shared references. Verify the editor's actual output conventions before accepting them. If formats or paths differ, inspect and update the allowlist against observed outputs. Never rename geometry into a physics file or use a different PhysX version to satisfy this check.
+2. Import the two preflighted Bullet files separately and verify the DE cook. Keep the central opening and stair profile. Avoid one convex hull. Inspect each resulting physical resource and bind to its target above. The [compiled check](native.ps1) expects individual PhysicsBank records in the module's existing asset bank. Its expected `Assets/Physics/<name>.bullet` source field and adjacent SEBD `.bin` payload follow local Shared references. Verify the editor's actual output conventions before accepting them. If formats or paths differ, inspect and update the allowlist against observed outputs. Never rename geometry into a physics file or use a different PhysX version to satisfy this check.
 3. Check materials, blade orientation, handle reach and both stair heights. Regenerate all lighting probes. Use full AI generation and the **AI panel's Save** for AI, material, navigation portals and vision. Save the level. Render [the actual 4096-square map](cards.md) from final bounds. Generate story definitions, build and reload with zero diagnostics. Close editor and detach. Preserve the fresh outputs. If saving changed other resources, inspect those differences before packaging.
 4. Use `& ./gm-only/opening/native.ps1 -Import $import -Phase2 ../phase2 -Python $python -Compiled`. The untested compiled route checks registrations, the expected local cook format, native story readback, fresh grids, map and lighting and the 77-entry allowlist. Treat serialization or naming differences as a review stop. The editor must supply real outputs before this can succeed. Inspect the new game-side scene cache before accepting any playable build.
 
