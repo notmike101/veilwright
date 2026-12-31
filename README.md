@@ -6,9 +6,9 @@ An experimental local Game Master for two people playing **Divinity: Original Si
 
 **Two local adventurers completed a [connected reload](docs/bridge.md#two-adventurers).** A CPU model selected between two authored cues in 157 and 141 ms. Repeating the first character's action after reload produced no duplicate. The other character could still trigger a fresh response. Both screens showed that second subtitle, so all native notifications must be safe for the whole party. One on-demand voice completed a local Windows playback call. Remote audio, private delivery, improvised dialogue and reconnect remain open. No microphone or paid API was used.
 
-No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory contains spoilers.
+The replacement [client-only caption path](docs/bridge.md#client-only-captions) passed an offline test with two simulated clients. It still needs live verification. No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory contains spoilers.
 
-The first production pass covers 15 main scenes and six optional encounters over three planned sessions. Two connected encounters now run on one level in the official editor. An earlier single encounter opened and saved in the game's solo preparation mode. The expanded package compiled there and still needs a fresh level binding and multiplayer run. The 12–18 hour budget is a design estimate. Most scenes still need implementation, and the campaign needs timed two-player playtests.
+The first production pass covers 15 main scenes and six optional encounters over three planned sessions. Two connected encounters now run on one level in the official editor. The game opened and saved both in solo preparation mode. All six interaction targets and two NPCs kept their IDs. The native preview image, terrain lighting and multiplayer playthrough still need work. The 12–18 hour budget is a design estimate. Most scenes still need implementation, and the campaign needs timed two-player playtests.
 
 ## Try it in under a minute
 

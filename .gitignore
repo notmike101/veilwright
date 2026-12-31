@@ -39,6 +39,7 @@
 !/story/meta.lsx
 !/story/BootstrapServer.lua
 !/story/BootstrapClient.lua
+!/story/Delivery.lua
 !/story/OsiToolsConfig.json
 /gm-only/*
 !/gm-only/*.md

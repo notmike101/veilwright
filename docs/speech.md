@@ -6,11 +6,11 @@
 
 ## Local live diagnostic
 
-After [preparing the bridge](bridge.md#live-acceptance-procedure-and-recovery) and the separate voice environment below, use `& .local/bridge/venv/Scripts/python.exe -B bridge.py --speak` for **one** synthetic test. Default operation is silent. A matched host dispatch starts a four-second wait for the exact client record. The client needs access to the local reply. A remote player has no shared mailbox. Never expose it as a network share.
+After [preparing the bridge](bridge.md#live-acceptance-procedure-and-recovery) and the separate voice environment below, use `& .local/bridge/venv/Scripts/python.exe -B bridge.py --speak` for **one** synthetic test. Default operation is silent. A matched host dispatch starts a four-second wait for the exact client record. The [current design](bridge.md#client-only-captions) requires the host to verify the client's sender and receipt before recording the result. The client never needs the host reply file. Keep the mailbox private. The host desktop remains the only audio output, so use public diagnostic text only.
 
 The worker derives a cue ID from the fresh generation, asks the local speech process to render one of two fixed diagnostic sentences, checks the response and expected filename, validates mono 24 kHz 16-bit PCM and plays it at one tenth amplitude through Windows. The speech process has a ten-second limit. Missing receipts, stale IDs and invalid audio leave the subtitle in place. Generated audio and the receipt database stay in the private voice directory. The silent regression test substitutes the sound device and checks attenuation, mismatched text and truncated audio.
 
-One [live run](bridge.md#two-adventurers) reached the playback return on a shared desktop. There was no microphone, listening verification, external transmission, separate device test or free-form speech generation. A successful Windows call cannot prove who heard it. The notification is party-visible.
+One [live run](bridge.md#two-adventurers) reached the playback return on a shared desktop. There was no microphone, listening verification, external transmission, separate device test or free-form speech generation. A successful Windows call cannot prove who heard it. That version used a party-visible notification. The replacement caption route has only been tested offline.
 
 ## Measurements
 

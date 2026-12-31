@@ -1,8 +1,9 @@
-"""Run the packaged server script's source against fake DOS2 bindings and a real worker."""
+"""Run both packaged scripts in separate Lua states with simulated DOS2 bindings."""
 from pathlib import Path
 from unittest.mock import Mock, patch
 import hashlib
 import json
+import re
 import shutil
 import stat
 import subprocess
@@ -15,16 +16,18 @@ from lupa.lua54 import LuaRuntime
 
 BASE = Path(__file__).resolve().parents[1]
 SCRIPT = (BASE / "story/BootstrapServer.lua").read_text()
+CLIENT = (BASE / "story/BootstrapClient.lua").read_text()
+DELIVERY = (BASE / "story/Delivery.lua").read_text()
 sys.path.insert(0, str(BASE))
 import bridge
 
 
-def host(box):
+def runtime(box):
     lua = LuaRuntime(unpack_returned_tuples=True)
     game = lua.globals()
 
     def path(name):
-        assert name in {"Veilwright/" + stem + ".txt" for stem in ("arm", "request", "reply", "dispatch", "client")}
+        assert re.fullmatch(r"Veilwright/(arm|request|reply|dispatch|client|(?:sent|seen)-[a-f0-9-]{36})\.txt", name)
         return box / name.split("/")[1]
 
     def load(name):
@@ -38,21 +41,29 @@ def host(box):
         return True
 
     game.loadFile, game.saveFile = load, save
+    game.isFile = lambda name: path(name).is_file()
+    game.delivery = lua.execute(DELIVERY)
     lua.execute("""
         now, owner, kind, shown, flags = 0, 8, 1, {}, {}
+        characters = {
+            actor={MyGuid="12345678-0000-0000-0000-000000000001", UserID=65537, IsPlayer=true},
+            other={MyGuid="12345678-0000-0000-0000-000000000002", UserID=131073, IsPlayer=true}
+        }
         local function on(name, n, phase, fn) _G[name] = fn end
         local function event(name) return { Subscribe=function(_, fn) _G[name]=fn end } end
         local function zero() return 0 end
         local function one() return 1 end
         Ext = {
             RegisterNetListener=function(channel, fn) _G[channel]=fn end,
-            Net={PostMessageToClient=function(actor,channel,msg)
-                assert(actor=="actor" and channel=="VW_Cue")
-                VW_Cue(channel,msg)
+            Require=function(path) assert(path=="Delivery.lua"); return delivery end,
+            Net={PlayerHasExtender=function(id)
+                return id==characters.actor.MyGuid or id==characters.other.MyGuid
             end},
+            Entity={GetCharacter=function(key) return characters[key] end},
             Osiris={RegisterListener=on, IsCallable=function() return true end},
-            IO={LoadFile=loadFile, SaveFile=saveFile},
-            Events={Tick=event("Tick"), SessionLoading=event("SessionLoading")},
+            IO={LoadFile=loadFile, SaveFile=saveFile, IsFile=isFile},
+            Events={Tick=event("Tick"), SessionLoading=event("SessionLoading"),
+                    GameStateChanged=event("GameStateChanged")},
             Utils={MonotonicTime=function() return now end}
         }
         Osi = {
@@ -63,22 +74,155 @@ def host(box):
             ItemIsInInventory=zero, ItemIsContainer=one, ItemIsDestructible=function() return kind end,
             ObjectGetFlag=function(a,f) return flags[a..f] or 0 end,
             ObjectSetFlag=function(a,f) flags[a..f]=1 end,
-            ShowNotification=function(a,text) table.insert(shown,a.." "..text) end
+            ShowNotification=function() error("Party notification attempted") end
         }
     """)
+    return lua, game
+
+
+def client(box, actor, game):
+    lua, player = runtime(box)
+    player.actor = actor
+    lua.execute("""
+        manager={IsDisconnecting=false, ClientPlayerData={{CharacterNetId=actor}}}
+        Ext.Client={GetGameState=function() return "Running" end}
+        Ext.Entity.GetPlayerManager=function() return manager end
+        Ext.UI={GetByPath=function(path)
+            assert(path=="Public/Game/GUI/notification.swf")
+            if missing then return nil end
+            return {GetRoot=function() return {setNotification=function(text, sound, duration, normal)
+                assert(sound=="" and duration==4 and normal)
+                table.insert(shown, actor.." "..text)
+            end} end}
+        end}
+    """)
+    lua.execute(CLIENT)
+    sender = player.characters[actor].UserID
+    player.Ext.Net.PostMessageToServer = lambda channel, msg: game[channel](channel, msg, sender)
+    return player
+
+
+def host(box, outbound=None):
+    lua, game = runtime(box)
     lua.execute(SCRIPT)
-    lua.execute((BASE / "story/BootstrapClient.lua").read_text())
-    game.VW_Cue("VW_Cue", "../")
-    assert not (box / "client.txt").exists()
+    player = client(box, "actor", game)
+
+    def send(actor, channel, msg):
+        assert actor == "actor"
+        player[channel](channel, msg, -65536)
+        for n in range(1, len(player.shown) + 1):
+            game.shown[n] = player.shown[n]
+
+    game.Ext.Net.PostMessageToClient = outbound or send
     game.SessionLoading()
     game.GameModeStarted("GameMaster", 0)
     return game
+
+
+def audience(box):
+    frames = []
+    game = host(box, lambda *frame: frames.append(frame))
+    a, b = (client(box, actor, game) for actor in ("actor", "other"))
+    receipt = box / "client.txt"
+    user_b = b.characters.other.UserID
+
+    def dispatch(actor, ticket, cue="A"):
+        receipt.unlink(missing_ok=True)
+        (box / "arm.txt").write_text(ticket * 32)
+        game.CharacterUsedItem(actor, "box")
+        request = (box / "request.txt").read_text()
+        assert request.split()[2] == ticket * 32
+        (box / "reply.txt").write_text(request + " " + cue)
+        game.Tick()
+        recipient, channel, header = frames.pop()
+        assert recipient == actor and channel == "VW_Offer"
+        return header
+
+    header = dispatch("actor", "a")
+    b.VW_Offer("VW_Offer", header, -65536)
+    a.VW_Offer("VW_Offer", header, user_b)
+    game.VW_Ready("VW_Ready", header, user_b)
+    game.Tick()
+    assert not frames and not receipt.exists()
+    a.VW_Offer("VW_Offer", header, -65536)
+    game.Tick()
+    assert frames == [("actor", "VW_Cue", header + " A")]
+    _, channel, msg = frames.pop()
+    game.VW_Shown("VW_Shown", header, user_b)
+    game.Tick()
+    assert not receipt.exists()
+    for wrong in (msg + "\n", header + " Z", "../", header + " AA"):
+        a.VW_Cue(channel, wrong, -65536)
+    b.VW_Cue(channel, msg, -65536)
+    assert not len(a.shown) and not len(b.shown)
+    a.VW_Cue(channel, msg, -65536)
+    a.VW_Cue(channel, msg, -65536)
+    game.Tick()
+    assert len(a.shown) == 1 and not len(b.shown) and receipt.read_text() == (box / "reply.txt").read_text()
+    a = client(box, "actor", game)
+    a.VW_Offer("VW_Offer", header, -65536)
+    a.VW_Cue(channel, msg, -65536)
+    assert not len(a.shown)
+
+    second = dispatch("other", "b", "B")
+    b.VW_Offer("VW_Offer", second, -65536)
+    game.Tick()
+    assert frames.pop() == ("other", "VW_Cue", second + " B")
+    b.VW_Cue(channel, second + " B", -65536)
+    game.VW_Shown("VW_Shown", header, user_b)
+    game.Tick()
+    assert len(b.shown) == 1 and "VW-R002B" in b.shown[1] and not len(a.shown)
+    assert receipt.read_text() == (box / "reply.txt").read_text()
+
+    # Fresh host and client Lua states, same durable counters and a new eligible event.
+    for case in ("disconnect", "split", "owner", "reload", "late", "ui", "write", "drop", "good"):
+        game = host(box, lambda *frame: frames.append(frame))
+        a = client(box, "actor", game)
+        fresh = dispatch("actor", "c")
+        assert int(fresh.split()[2]) > int(header.split()[2])
+        header = fresh
+        if case == "write":
+            a.Ext.IO.SaveFile = lambda *_: False
+        elif case == "split":
+            a.manager.ClientPlayerData[2] = a.manager.ClientPlayerData[1]
+        a.VW_Offer("VW_Offer", fresh, -65536)
+        if case == "disconnect":
+            game.UserDisconnected()
+        game.Tick()
+        if case in ("disconnect", "write", "split"):
+            assert not frames and not receipt.exists()
+            continue
+        _, channel, msg = frames.pop()
+        if case == "owner":
+            a.characters.actor.UserID = user_b
+        elif case == "reload":
+            a.SessionLoading()
+        elif case == "late":
+            a.now = 1500
+        elif case == "ui":
+            a.missing = True
+        elif case == "drop":
+            a.manager.IsDisconnecting = True
+        a.VW_Cue(channel, msg, -65536)
+        game.Tick()
+        assert len(a.shown) == int(case == "good") and receipt.exists() == (case == "good")
+    print("Two simulated clients passed cross-delivery, receipt identity, restart and failure checks")
 
 
 def failures(box):
     arm = box / "arm.txt"
     request = box / "request.txt"
     reply = box / "reply.txt"
+    for invalid in ("../", "00000000-0000-0000-0000-000000000000", "missing extender"):
+        game = host(box)
+        if invalid == "missing extender":
+            game.Ext.Net.PlayerHasExtender = lambda _: False
+        else:
+            game.characters.actor.MyGuid = invalid
+        arm.write_text("a" * 32)
+        game.CharacterUsedItem("actor", "box")
+        assert arm.read_text() == "a" * 32 and not request.exists()
+        assert not game.flags["actorVW_E002"]
     for case in ("timeout", "disconnect", "reload", "owner", "transfer", "unload"):
         game = host(box)
         arm.write_text("../" + "a" * 29)
@@ -118,12 +262,14 @@ def failures(box):
         game.now += 50
         game.Tick()
         game.Tick()
+        game.Tick()
         game.CharacterUsedItem("actor", "box")
         assert len(game.shown) == int(case == "timeout")
         if case == "timeout":
             assert "VW-F002" in game.shown[1]
         request.unlink()
         reply.unlink()
+        (box / "client.txt").unlink(missing_ok=True)
     print("Passed invalid frames, eligibility, timeout, disconnect, reload and ownership changes")
 
 
@@ -153,6 +299,7 @@ def exchange(root, box, kind, mock):
                 game.Tick()
                 time.sleep(0.005)
             cue = "A" if mock or kind else "B"
+            game.Tick()
             assert len(game.shown) == 1 and game.shown[1].startswith(f"actor VW-E002 / VW-R002{cue} ")
             assert (box / "dispatch.txt").read_bytes() == (box / "reply.txt").read_bytes()
             assert (box / "client.txt").read_bytes() == (box / "reply.txt").read_bytes()
@@ -226,6 +373,8 @@ if __name__ == "__main__":
         box = root / ".local/bridge/mailbox"
         box.mkdir(parents=True)
         playback(root)
+        with tempfile.TemporaryDirectory(dir=root) as isolated:
+            audience(Path(isolated))
         failures(box)
         exchange(root, box, 1, True)
         if "--model" in sys.argv:

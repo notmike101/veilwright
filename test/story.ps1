@@ -101,6 +101,7 @@ if ($Scene) {
         "Mods/$folder/OsiToolsConfig.json" = "$root/story/OsiToolsConfig.json"
         "Mods/$folder/Story/RawFiles/Lua/BootstrapServer.lua" = "$root/story/BootstrapServer.lua"
         "Mods/$folder/Story/RawFiles/Lua/BootstrapClient.lua" = "$root/story/BootstrapClient.lua"
+        "Mods/$folder/Story/RawFiles/Lua/Delivery.lua" = "$root/story/Delivery.lua"
     }
 } else {
     $files = @{
