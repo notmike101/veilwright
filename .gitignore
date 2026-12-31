@@ -31,6 +31,7 @@
 !/test/*.mjs
 !/test/story.ps1
 !/test/preparation.ps1
+!/test/direct.ps1
 !/test/dialogue.py
 !/test/voices.py
 !/test/mailbox.py
@@ -105,6 +106,7 @@
 !/gm-only/opening/walk.ps1
 !/gm-only/opening/pack.ps1
 !/gm-only/opening/native.ps1
+!/gm-only/opening/grid-check.ps1
 !/gm-only/opening/native.md
 !/gm-only/opening/test_native.ps1
 !/gm-only/opening/physics.py
