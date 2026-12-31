@@ -1,0 +1,100 @@
+{
+  "edition": 1,
+  "quest": "Q1",
+  "cut": "A04",
+  "slot": "shoe",
+  "beats": {
+    "parts": {
+      "scene": "A01",
+      "ask": "Who helps the soloist? On the public steps the last line of each board is easy to see.",
+      "at": {"bridge":"stage", "thunder":"stage", "watch":"apron"}
+    },
+    "lift": {
+      "scene": "A01",
+      "ask": "Choose a position. The bank tips toward the stool. A call from below stops the lift before the load rises.",
+      "at": {"stop":"apron", "below":"apron", "west":"pinrail", "east":"bank", "seam":"stool"}
+    },
+    "drop": {
+      "scene": "A01",
+      "ask": "Brace the bank or lower the tail for a clean catch. Pulling the stool or ripping the seam saves the singer alone. Move to the centre to change sides.",
+      "warning": ["Batten falls to shoulder height.", "Stool sweeps toward the lane.", "Bank gives way. Wrist injury, broken pots and lost breakfast."],
+      "at": {"brace":"bank", "lower":"pinrail", "pull":"apron", "rip":"stool", "cross":"stage", "wait":null}
+    },
+    "shadow": {
+      "scene": "A01",
+      "ask": "Two screens hide the feet. A low lamp makes the giant. Bring children into a bad reveal for their account or decline the extra performance.",
+      "at": {"screens":"stage", "lamp":"stool", "invite":"apron", "pass":null}
+    },
+    "find": {
+      "scene": "A01",
+      "ask": "A dresser retrieves the fallen shoe. Take charge of it, carry it beyond reach or leave it to the company. The sound settled no permission.",
+      "at": {"carry":"stage", "remove":"stage", "pass":"stage"}
+    },
+    "approach": {
+      "scene": "A02",
+      "ask": "The shelf shows the wet prints. The drum has the treadle. Both lead to the fork. Decline together to let the masks wind the line.",
+      "at": {"climb":"shelf", "duck":"drum", "pass":null}
+    },
+    "snag": {
+      "scene": "A02",
+      "ask": "Signal from the shelf or brake below. Throw a loop round the west pole to open the fork. Smash the east pole against the treadle to drive both masks off. The drum will coast into the snag unless wedged or the ankle freed. At the fork free the ankle.",
+      "warning": ["Masks bar the fork and hook the coil.", "The loop tightens on the ankle.", "The hand is hurt and the free end goes over the bluff."],
+      "at": {"signal":"shelf", "throw":"shelf", "brake":"drum", "smash":"drum", "wedge":"drum", "advance":"fork", "free":"fork", "wait":null}
+    },
+    "paint": {
+      "scene": "A02",
+      "ask": "A leak above the sleeves. Guide the cloth from above while a partner catches the dye in a pan. Chalk alone can block the run. Decline to leave a blue coat.",
+      "at": {"guide":"shelf", "chalk":"shelf", "pan":"drum", "pass":null}
+    },
+    "divide": {
+      "scene": "A02",
+      "ask": "Leave both lengths with the company, splice one above and send one to the cleat, or witness credit for the unpaid night to release both. A single proposal stands if the partner passes.",
+      "at": {"company":"fork", "splice":"fork", "credit":"fork", "pass":null}
+    },
+    "sight": {
+      "scene": "A03",
+      "ask": "Inspect the flat painted ring and inlet from the heel marks or stand by the catches with the upstream view. The wall interrupts both.",
+      "at": {"heels":"stage", "post":"catch", "pass":null}
+    },
+    "rig": {
+      "scene": "A03",
+      "ask": "Try the smooth braid, tarred knots and tassel on the dry model. A held tree and a rolling pebble must clear the same door together. A failed first trial allows one revision.",
+      "at": {"braid":"model", "tar":"model", "tassel":"model", "pass":null}
+    },
+    "slot": {
+      "scene": "A03",
+      "ask": "Send the urgent call. Compare the answer through the open slot with the masked test using the scarf. Change ends if desired.",
+      "at": {"call":"stage", "open":"catch", "cover":"catch", "pass":null}
+    },
+    "visit": {
+      "scene": "A03",
+      "ask": "Invite a lesson, press the inspector for her position, or let her be. Pressure closes the offer to examine the staging at dusk.",
+      "at": {"teach":"model", "press":"model", "pass":null}
+    },
+    "table": {
+      "scene": "A04",
+      "ask": "Ask the costumer about a second place at table. Compare his work to the patch or examine the old last if the shoe is gone.",
+      "at": {"ask":"wardrobe", "patch":"shoe", "last":"wardrobe", "pass":"wardrobe"}
+    },
+    "trial": {
+      "scene": "A04",
+      "ask": "Both visitors alone. Warm and tap the toe. Lift it clear of the wood to compare. A first trial allows one change. Pass together to end.",
+      "at": {"tap":"shoe", "lift":"shoe", "pass":"wardrobe"}
+    },
+    "hearing": {
+      "scene": "A04",
+      "ask": "A company examination needs two explicit invitations. One refusal keeps this demonstration private. Earlier words are never repeated for the new audience.",
+      "at": {"invite":"shoe", "pass":"wardrobe"}
+    },
+    "custody": {
+      "scene": "A04",
+      "ask": "Leave with Sol, take by force in front of him, keep current custody, take out of reach or destroy. A visitor already holding it controls its disposition.",
+      "at": {"return":"shoe", "snatch":"shoe", "keep":"wardrobe", "remove":"shoe", "destroy":"shoe", "pass":"wardrobe"}
+    },
+    "depart": {
+      "scene": "A04",
+      "ask": "Choose the grinding yard, the direct inlet route or withdrawal for each visitor. No invitation follows from knowing the way.",
+      "at": {"yard":"wardrobe", "inlet":"wardrobe", "leave":"wardrobe"}
+    }
+  }
+}

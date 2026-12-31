@@ -1,16 +1,21 @@
 # Veilwright
 
-> **Explore [Across the Istra Sound](world/README.md)**, the standalone world sourcebook and atlas. Everything in the reader’s guide is player-facing. [Referee guide · GM only, spoilers](gm-only/world/README.md).
+**[Start with Across the Istra Sound](world/README.md)**, the original setting sourcebook and atlas. The entire reader’s guide is safe for players. If you plan to play, stay in the guide or read [what to expect at the table](docs/players.md).
 
-An experimental local Game Master for two people playing **Divinity: Original Sin 2 — Definitive Edition**. The goal is an original campaign with playable maps, spoken dialogue, and choices that change later sessions.
+**For human referees · [Current campaign design](gm-only/README.md#current-campaign-design) contains major spoilers.** The complete working tabletop edition is published here. It gives a referee the manuscript, alternate routes, encounter notes and continuity checks for two adventurers. The plan budgets three eight-hour days. **24 hours is a design target.** A full timed playthrough is still needed.
 
-**Live GM test passed with one adventurer.** In two local DOS2 windows, a player opened a chest placed by the GM. The host's [Osiris rule](story/VeilwrightProbe.txt) immediately displayed a matching notification on the player client. No duplicate appeared on reuse or when opening a different chest after a synchronized save reload. [Test procedure, evidence and limits](docs/live.md#live-test-record).
+## DOS2 development status
 
-**One adventurer [disconnected and rejoined](docs/bridge.md#silent-rejoin-trial) while the other stayed connected.** The returning player regained the same character. Repeating an action after rejoin and again after a connected reload left the worker idle. The second player could still trigger a fresh decision. Three local CPU selections took 156–172 ms. No microphone or paid API was used.
+There is **no installable Divinity: Original Sin 2 — Definitive Edition campaign yet**. We’re adapting the tabletop edition to Game Master mode. The opening environment loaded in solo GM preparation, and a controlled actor’s position survived a save and reload. The first game build omitted the quest rules. The replacement package passed offline checks and awaits a fresh game test. Two-player movement, quest progression and timing for this opening remain unverified.
 
-**Private dialogue is blocked.** An earlier [native notification](docs/bridge.md#two-adventurers) appeared on both screens. The replacement [client-only path](docs/bridge.md#client-only-captions) timed out before dispatch in all three live attempts. A revised build passes simulated tests only. Local Windows speech playback succeeded previously. Remote audio, improvised dialogue and second-client rejoin remain open. No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory contains spoilers.
+### Earlier technical rehearsals
 
-**The campaign target is 24 hours of actual play across three eight-hour days.** The private GM scripts cover 60 sections and 15 major decisions. Six optional outlines sit outside that budget. [Seven short encounter prototypes](docs/integration.md#current-offline-production-test) now run on one native level. DOS2 saved and reopened the six-encounter build in solo GM preparation with all 16 interaction targets and five NPCs intact. A separate seven-encounter editor run took 4 minutes 45 seconds including automation overhead. Two-player pacing and full-session saves still need testing. New story material stays local.
+These separate test fixtures exercise individual features. Their results do not measure campaign playtime.
+
+- [Native GM event](docs/live.md#live-test-record) · In two local DOS2 windows, a player opened a test chest. A host rule displayed a matching notification. Reuse after a synchronized save reload produced no duplicate.
+- [Two local adventurers](docs/bridge.md#silent-rejoin-trial) · One disconnected and regained the same character. The other could trigger a fresh decision. Three local CPU selections took 156–172 ms without a microphone or paid API.
+- [Private captions](docs/bridge.md#client-only-captions) · Private dialogue stays disabled. An earlier notification reached both screens. The replacement timed out before dispatch in all three live attempts. Its revision has passed simulations only. Remote audio and improvised dialogue remain unverified.
+- [Native encounter prototypes](docs/integration.md#current-offline-production-test) · DOS2 reopened a six-encounter preparation save. A separate seven-encounter editor run took 4 minutes 45 seconds including automation.
 
 ## Try it in under a minute
 

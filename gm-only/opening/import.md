@@ -1,0 +1,158 @@
+# GM only · Opening import checkpoint
+
+**Offline inspection only. Do not install this PAK.** The detached working copy uses the existing VWStage01 module UUID and VW_A01 physical seed for the logical VW_A_Open design. It would conflict with earlier test projects or saves under those IDs. The offline build below does not require an installed game process, a live profile, hosting or a network connection. Keep every generated file private. The seed and material records include licensed local data.
+
+## Build from the worktree root
+
+1. Render [the three scene cards](cards.md) or verify the committed PNGs. Follow [the structural export](deck.md) and [the workshop export](export.md) including the atlas. Leave the DAEs under `.local/opening/geometry` and `.local/opening/deck` with their PNGs and bounds. Retain any manual edits separately. Conversion replaces the matching scratch model pairs, and [the goal writer](goals.py) replaces its own generated text. Use fresh scratch for changed bindings.
+2. Use PowerShell 7.3+, Python 3.12 with Pillow (tested with 13.0.0), and [the pinned LSLib tree](convert.md). Select the read-only private studio described in [the earlier scene notes](../native.md). The build requires the pristine 30-file `initial` tree, the Shared template index under `ref`, the earlier physical `data` copy with the dial visual, the verified A01 floor lever, a civilian and the three-slot VW_A03_01 PBR seed. Never point it at a game installation. A source checkout alone cannot reproduce licensed inputs.
+3. For `$cache` choose a known-good private `story-*` scratch directory from [the earlier static check](../../test/story.ps1) for the same DE build. Only its `Mods/Shared` and `Mods/GameMaster` metadata, raw headers, whitelists and goals are read. No player campaign or save is an input. `$python` is the selected Python executable. The relative paths below assume the original private project and isolated production worktree layout.
+
+```powershell
+$studio = (Resolve-Path ../studio).Path
+$tools = (Resolve-Path ../phase2/lslib/Packed/Tools).Path
+& ./gm-only/opening/import.ps1 -Studio $studio -Tools $tools -Cache $cache -Python $python
+```
+
+[import.ps1](import.ps1) verifies the tool distribution before loading LSLib, runs [conversion](convert.py), [binding checks](bindings.py) and [two-avatar tests](test_goals.py). It opens a new `.local/opening/import-<nonce>` scratch directory. [The static check](static.ps1) operates on copies, checks module type, audience and revision, forces a bad notification arity to prove the source was read, restores the exact authored goal and requires zero diagnostics. This is LSLib check-only mode. It does not create a game-compiled story.
+
+Use only the final directory printed **after** the inspection succeeds. Failed intermediate directories may contain partial files. Never copy the compiler or extraction tree to a game. The table lists the outputs.
+
+| Location | What to inspect |
+| --- | --- |
+| `.local/opening/bindings-v2/manifest.json` | 42 identifiers. Five visual/root pairs, three texture entries, one material, 28 placements. Four original starts retain their slot IDs. Other IDs derive from a fixed project namespace. The logical quest and eleven control IDs match the generated registrations. |
+| `Data` under the printed directory | Detached editor candidate with seed Editor and Projects data, new Mods placements and Public assets. The eight named civilian proxies reference two stock templates. The additional invisible barrier anchor is colocated with the deck. Their role names and intended costumes need visual review. |
+| `VW_DeckCollision.GR2` beside Data | 37-box geometry aligned with the deck. See `.local/opening/deck/bounds.json` for bounds. This is **unbound**. There is no cooked physics resource. |
+| `inspection-only.pak` and `SHA256SUMS` | 63 files from Mods and Public only. Seed map, probe images, AI and vision grids are excluded. The writer uses explicit relative paths because the CLI directory scan excluded this hidden parent. The package is version 13. A separate list and extraction via Divine matched every path and hash. |
+| `compiler` and `readback` | Temporary independent checks. Exclude from distribution and backups. |
+
+## Coordinates and dependencies
+
+Map Blender `(east,north,up)` to `(24+east, up, 24−north)` on the unshifted seed terrain. Use a positive yaw around Y in radians for the model roots. The stored reference pose must put the asymmetric shelf east and the worktable west. The X compensation belongs in the [converter](convert.md). Read the final written file through GR2Reader before any post-load basis transform. The build checks the complete 16-bit index stream, model and mesh names, per-vertex position and UV0, Y up and metres. All five rendered meshes total 42,364 triangles. The legacy 444-triangle box study is for comparison. Use the two separate Cook inputs below.
+
+The workshop maps are 1024-square RGBA8 DDS candidates with eleven mip levels each. Normal X occupies alpha. The physical map uses metal, roughness and constant occlusion. Base colour alone is marked sRGB. Inspect tangent handedness, highlights, mip bleed and channel interpretation in the editor. The package references the local Shared Base_PBR shader and checks its three enabled parameters by ID. It relies on the game for the shader itself. There are no copied Shared asset banks in the package.
+
+[The placement plan](bindings.py) checks the support height and centre separation of the instances. This does not prove footprint clearance. The singer stands beside the stool. The handler and masks leave space around the wheel. The wardrobe and shoe controls sit on opposite sides of the table. The send control lies farther west. Eleven named floor levers inherit action type 8 from the local Shared template. Both pick-up and movement are disabled. Each rule checks the template event and the exact instance. Confirm the action names on hover and repeated pulls in the new game build. These levers can move mechanically on a rejected turn. Read the committed flags for the outcome.
+
+## Check the batch before opening an editor
+
+The [geometry builder](physics.py) welds outward-facing triangles at authored boundaries, drops interior faces and checks opposite edge pairs and signed volume. Both shells are Y-up metres at world (24,0,24) with identity rotation and unit scale. Preserve the local origin. Each comes as OBJ, DAE and GR2 in `Cook`. Compare their hashes with `Cook/physics.json`. They are source models. A GR2 file cannot serve as a cooked physics binary.
+
+| Static mesh | Geometry | Target |
+| --- | --- | --- |
+| VW_Walk | 27 volumes, 2,204 triangles. Filled front and side steps, platform, climb, upper landing and descent. | VW_Deck with WalkOn enabled |
+| VW_Barriers | 14 volumes, 1,824 triangles. Four posts, four wall sectors around the open slot, pier, table and four prop envelopes. | Invisible VW_Barriers with WalkOn disabled |
+
+The [placement check](physics.py) uses a 10 cm grid, a 35 cm avatar radius at solid obstacles, 58 cm between avatar and handle centres, 70 cm between actor centres and a rise strictly below 18 cm. All four starts were connected to a level approach within 1 m of each handle with the eight actors standing still. This estimate lacks native slopes, interaction reach, movement reservations and two simultaneous characters. The separate [sightline test](deck.md) checks camera obstruction in the revised Blender structure.
+
+Set `$import` to the final folder's leaf name, including the `import-` prefix. Keep the original folder untouched. The test makes a private scratch copy, accepts an intact batch and rejects missing binding, modified physics geometry, altered source art and wrong story text.
+
+```powershell
+& ./gm-only/opening/test_native.ps1 -Import $import -Phase2 ../phase2 -Python $python
+```
+
+## Native preflight on fb220fe
+
+The DE 3.6.51.9303 editor opened the isolated revision on 2026-12-31. Resource Manager showed nine entries in the project package, covering the five visuals, three textures and material. The viewport showed the structure and floor levers. This leaves final scale, material response, camera clearance and interaction reach unverified. The editor also logged serializer-version, CUDA cloth and source-path warnings. The following zero diagnostics apply only to story compilation.
+
+**Story passed.** Generate Definitions and Build Story (Ctrl+F7) reported zero errors and warnings and the editor confirmed reload. The 1,559,577-byte `story.div.osi` had SHA-256 `97101819abf5ebf7061cd9b2ae92ca11302b3d055d93e4aa02a6ea1372875278`. LSLib read exactly one `VW_Opening` goal. All 422 nonempty lines matched the staged source in order with the compiler variable normalization in [native.ps1](native.ps1). Keep this output private as build evidence. Recompile in the final workspace once the resources are bound.
+
+**Physics blocked.** In Resource Manager select the current module → Assets → VWStage01 → Add Resource → Physics. The only filter, “Physics files”, showed no matches in the verified `Cook` directory for either mesh. No file was forced through that filter. No final grids, lighting, map or installable package were generated. No player client ran. This pass measured zero minutes of gameplay.
+
+The missing conversion was resolved in the offline pass below. [Larian's resource workflow][larian-physics] separates physics export from resource import. The local DE tools include `LSPakUtilityBulletToPhysX.exe`. Its presence proves neither input compatibility nor a successful conversion. A factory-startup check on Blender 5.2.1 exposed only `world_add` and `world_remove` among its rigid-body world operators. The [community exporter][bullet-exporter] documents a Blender 2.79 game-physics workflow and a default convex hull. It was neither installed nor tested. Reject any exporter that fills the opening or bridges the steps. Compare bounds, pivot, handedness and triangles against each original before testing the DE converter. Verify the actual resource paths after import.
+
+The guard ran from 12:36:08.721 to 12:44:32.698 Central. Both firewall stores matched the six original application rules. The four editor junctions were detached and the test processes had exited. Nine editor writes were archived and restored. A second full SHA-256 inventory matched all 32,740 original game, editor and user files. All logs, project data and generated binaries stay outside Git.
+
+[larian-physics]: https://docs.larian.com/My_first%3A_Item_-_Lootable_items
+[bullet-exporter]: https://github.com/LaughingLeader-DOS2-Mods/dos2de_bullet_exporter
+
+## Verified offline collision conversion
+
+The original OBJ files remain the comparison standard. Run this **before** the next editor pass. The [exporter](export.cpp) creates one mass-zero body at identity pose per shell using Bullet's static triangle mesh. A direct export through this DE converter reflected Z without reversing triangle order. The exporter therefore negates Z once on input and retains the source winding. No Blender changes, game launch, physics add-on or installed library are needed.
+
+Use a trusted **x64 MSVC developer prompt** with PowerShell 7, Python 3.12 and the local DE editor tools. Tested with MSVC 14.44.35207 and Windows SDK 10.0.26100.0. Set `$archive` to a local copy of [Debian's Bullet source archive][bullet-source] verified against its [source manifest][bullet-manifest]. Set `$utility` to the installed editor's `DefEd/LSPakUtilityBulletToPhysX.exe`. The [build script](cook.py) pins both SHA-256 hashes. It extracts only headers and C++ sources from the verified archive, compiles the core modules with the local compiler and runs no third-party build scripts. The [Bullet core license][bullet-license] is zlib. Preserve all original notices in the source archive. Keep external sources, linked binaries, converter output and build scratch private. The older MIT Blender add-on is unused.
+
+```powershell
+$inputShells = ".local/opening/$import/Cook"
+& $python -B gm-only/opening/cook.py $inputShells --build $archive $utility
+if ($LASTEXITCODE) { throw 'Discard this partial build' }
+# Set $result to the exact printed Physics directory from the successful run.
+& $python -B gm-only/opening/cook.py $inputShells --verify $result
+if ($LASTEXITCODE) { throw 'Cook verification failed' }
+& $python -B gm-only/opening/test_cook.py $inputShells $result
+if ($LASTEXITCODE) { throw 'Negative checks failed' }
+```
+
+The script runs the DE utility once with `-i` against the new two-file directory. On this revision, the resulting SEBD files preserved all 1,104 vertices and 2,204 oriented triangles of VW_Walk and all 930 vertices and 1,824 oriented triangles of VW_Barriers. The Bullet sources reproduced byte for byte across three corrected builds. SEBD metadata varied. Preserve hashes for the specific chosen pair. The [negative tests](test_cook.py) rejected wrong versions, truncation, bad counts, changed poses or scale, reflection, reversed winding and invalid indices in memory for each shell.
+
+Readback is specific to these single-shape DE outputs. It compares float32 positions, orientation and triangle multiplicity despite index reordering, plus observed identity pose and scale fields. It does not validate the entire acceleration tree, simulate contacts, register game resources or prove traversal. A layout change must stop packaging until examined. For a detached editor workspace, include `cook.py` beside `native.ps1`. The compiled package check reuses the same geometry verification on the final installed-format copies.
+
+[bullet-source]: https://deb.debian.org/debian/pool/main/b/bullet/bullet_3.24+dfsg.orig.tar.xz
+[bullet-manifest]: https://deb.debian.org/debian/pool/main/b/bullet/bullet_3.24+dfsg-2.dsc
+[bullet-license]: https://github.com/bulletphysics/bullet3/blob/3.24/LICENSE.txt
+
+## Native rehearsal on 2026-12-31
+
+This rehearsal used production tree f72d8be with the minimap region correction in [native.ps1](native.ps1). The earlier failed picker attempt describes a different build. The successful path used the official command-line cooker and two explicit bank records. No OBJ, DAE or GR2 file went through the physics picker.
+
+### Reproduce the detached build
+
+1. Under approved isolation, copy the candidate Data into a new, empty physical `.local/studio/data` in a disposable workspace. Preserve the pristine import, cards, bindings, goals, tools and Cook inputs separately. Do not run the old tile writer or reuse a live module UUID in someone else's campaign.
+2. Copy just the two verified Bullet files to the new module's `Public/<module>/Assets/Physics` folder. Run the pinned utility with `-i` on that folder, then run `cook.py $inputShells --verify $physics` with the new folder as `$physics`. Stop on any discrepancy. The two SEBD outputs matched all 2,034 vertices and 4,028 oriented triangles.
+3. Use LSLib's DE load/save settings on the detached copy. Create one LSF per ID in `Public/<module>/Content/Assets/[PAK]_VWStage01/<ID>.lsf`. In region and node `PhysicsBank`, add one child `Resource`. For stem `Public/<module>/Assets/Physics/<name>`, use ID (type 22), Localized False (19), Name (23), SourceFile `<stem>.bullet` (30) and Template `<stem>` (22). Set the matching root's empty PhysicsTemplate to that ID. Read both records back. Keep the sibling `.bin` at the same stem. The bullet sources stay outside the PAK.
+
+| Name | PhysicsTemplate | WalkOn |
+| --- | --- | --- |
+| VW_Walk | `b5ecd0c4-fa77-4d8d-af5d-c0d16d22fe13` | true |
+| VW_Barriers | `9052d0f6-c217-4343-b4a3-5dc2414e7602` | false |
+
+4. Follow the [scoped link and cleanup procedure](../native.md). In DE editor 3.6.51.9303 the AI overlay showed the elevated walk area and blocked footprints. Full AI generation reported 169 ms, vision 54 ms and material 7 ms. Explicitly save the AI panel and level. Verify navigation portals and all four regenerated light-probe channels. Use World Map Renderer → Use Level → Render All at 4096 square. The 268-byte LSB exposes `WorldMapMetaData` as the region. Its X/Z centre was (30.26828, 30.41129) with a 68.46343 m span. Check camera coverage separately.
+5. Generate definitions and build story (Ctrl+F7). Require editor reload. After exit and unlinking, run `& ./gm-only/opening/native.ps1 -Import $import -Phase2 ../phase2 -Python $python -Compiled`. The compiled goal matched 422 lines including 11 control IDs and 14 use events. Both editor and preparation story compilers reported zero errors and warnings. Other editor warnings about serialization, CUDA cloth and source paths remain separate. The 77-file readback passed and rebuilding the detached copy produced a byte-identical PAK. In a separate throwaway copy, replacing the LSB region name with the same-length `OtherMapMetaData` stopped packaging with `Missing native WorldMapMetaData region`. Only a checked rehearsal payload may enter a disposable trial. Never install the inspection build.
+
+### Evidence and limits
+
+| Artifact | Observed value |
+| --- | --- |
+| Module version and grid | 268435456, 130 × 130, 544 bytes, SHA-256 `DF447D79C7DAAB4678AE05227899DF29781869E558C802E43B5D122AD2B0EFC2` |
+| Rehearsal PAK built 13:22:51 Central | 14,041,448 bytes, SHA-256 `433AFA6A08867FBC1D8A201169C5F373986CFE75F856501195F681650281FCD3` |
+| Fresh preparation scene cache saved 13:33:25 Central | `VW_A01_e9124fbf-a0a2-71e3-f0ef-f37a955ddd3c.lsf`, 23,506 bytes, SHA-256 `F34424D5ED6F6B94D7E915CD65F9E4449C46F35CAF25E9CB1AA1CA2A6ABCD91D` |
+
+One muted DOS2 DE 3.6.117.3735 instance loaded the new scene twice in Prepare Campaign. The first scene load at 13:31:02 to explicit save took 143 seconds including UI inspection and pauses. A possessed civilian reached the foot of the stairs, stood on the steps, operated the upper lever visibly and returned to the deck by ordinary movement. The lever returned to rest. This is no evidence of an accepted player turn. Check the player predicate and committed flags separately.
+
+After moving back onto the steps, releasing control, saving, returning to the main menu and loading the same campaign and scene, the actor was still on the stairs. A second possessed civilian reached a lower tread while the first remained in place. In the before and after level caches, read each Character's Translate in X/Y/Z metres. A retained (29.378857, 1.25, 18.743423). B moved from (23.15, 0.48, 23.66) to (28.988434, 0.5, 17.702185). Both remained distinct. No GM relocation or reset was used.
+
+**Hold for correction and retest.** The camera initially showed empty ground on both loads. Clicking the small minimap cluster found the set. Fix the initial focus, washed-out ground and small overhead preview. Compare saved Y against the highest walk triangle at local (X − 24, Z − 24). Tops were 1.0015 m and 0.3135 m respectively, leaving +0.2485 m and +0.1865 m differences. Check native cell samples, actor origin and visible soles from the side before changing the steps. Do not infer clipping or clearance from endpoints. Recheck rail and post contact, the alternate exit and the narrow landing with two actual adventurers.
+
+No multiplayer lobby was opened. This measures no player campaign time. Prepare Campaign rewrote the shared level cache and cleared temporary compiler files on exit even with a new profile. Back those up before launch, copy the saved campaign and fresh compiler evidence privately before quitting, and compare against the complete original inventory after restoration. Never reuse this moved-actor cache as the launch state for fresh players.
+
+### Story correction after native readback
+
+**Reject the 433AFA6A build for quest tests.** The saved campaign had the right dependency and the profile enabled the add-on. Nevertheless, the preparation compiler capture contained 72 goals, zero named `VW_Opening` and no opening key registrations in its generated text. A successful compile can omit the entire quest. The earlier rehearsal shipped the editor binary but excluded the goal source. The package count alone cannot catch that substitution.
+
+The revised [validator](native.ps1) checks the editor binary privately, includes the exact `Story/RawFiles/Goals/VW_Opening.txt` required by the manifest and excludes `Story/story.div.osi` from the PAK. This follows the [earlier scene packaging path](../payload.ps1). The other 76 extracted files matched the played build byte for byte. Two detached builds produced 13,640,439 bytes each with SHA-256 `043433308DC7956DEF80B5FD6C9E5D3ECBBB479EB929CADBBDD9DC2F7446E5C4`. This replacement has **not** been loaded in DOS2.
+
+On the next isolated run, first use a clean campaign and verify module, cache and package identity. Copy the fresh Temp/Story directory into private scratch before quitting. Require a clean compiler log, exactly one goal title and matching generated text as in [the earlier preparation check](../../test/preparation.ps1). That script's `-Scene` switch targets the old VW_A01 goal. For this revision set `$capture` to the copied Story folder and run the following from the detached workspace after shutdown.
+
+```powershell
+& ./gm-only/opening/native.ps1 -Import $import -Phase2 ../phase2 -Python $python -Compiled -PreparationStory "$capture/story_generated.div.osi"
+```
+
+This read-only mode checks the captured binary for exactly one opening goal, all 422 lines and the exact control IDs. It does not establish provenance, freshness or a live turn. The failed game capture was rejected. A renamed copy of the editor binary served only as a positive parser control. Do not substitute it for a game capture. Require an actual preparation pass before testing avatar state or replay.
+
+## Next isolated checks
+
+Keep the two candidates separate. Both use the same module and level identifiers. Never mount them together, reuse a previous cache or install an inspection PAK.
+
+1. **Story control.** Use only the raw-goal rehearsal with SHA-256 `043433308DC7956DEF80B5FD6C9E5D3ECBBB479EB929CADBBDD9DC2F7446E5C4`. Its other 76 files are unchanged. Use a fresh preparation and match its active and saved scene, native dependency, package and log timestamps. Copy the compiler output, quit and run the preparation readback above. Stop on a missing goal, changed IDs, compiler warnings or mismatched dependencies. Before proceeding, check the compiled output of the actual host as well. A successful editor build or moving handle is insufficient.
+2. **Separate lighting candidate.** A fresh [import](import.ps1) now stages the darker atmosphere from the earlier editor study in both LevelData and CaptureDesc, moves the probe to (24,3,24) and names all four image references using the actual probe key and atmosphere. The former position was (1.04,0.56,1.32). Comparing decoded resources against the previous input found only the probe and level metadata changed. The verified collision shapes and four distinct start slots remain unchanged. The 63-file inspection output is an input check only. Bind collision as above. Regenerate lighting, grids, story and map in the editor before accepting a new rehearsal package.
+3. **Map and focus.** In World Map Renderer use explicit Min (10,−10,10) and Max (38,20,38) at 4096 square. This targets centre (24,24) and 28 m span on both axes, about 2.45 times the old scale. Render All. Verify the margin for each arrival and alternate route, and whether players can walk outside this map. If the outer terrain is accessible, stop and revise the bounds or walkable perimeter. Never change the metadata alone. The previous campaign's GM start override was off with a zero position. Test a fresh scene first, then a native GM start marker near the surveyed approach only if needed. Compare the first frame before any minimap click and again after reload. Reject a change that collapses the two spawns or leaves the scene off camera. A probe location does not set a camera.
+4. **Contact.** For the recorded grid hash only, the 32-byte header gave version 4, 130 × 130, origin (−0.5,0,−0.5). Inflating zlib followed by LZ4 produced 270,400 bytes. The observed 16-byte cells, row-major, have a little-endian height word at offset 8 in quarter metres. In the 0.5 m cells (59,38) and (58,36), heights 5 and 2 exactly match the two saved Y coordinates. Across columns 58 and 59, rows 35–47, the highest overlapping tread rounded to 0.25 m predicted all 26 observed heights. Treat this as a local observation. Confirm side-on at rest and in motion. Avoid a blanket mesh offset. Include (28.75,20.25) as an additional X/Z trial point and inspect the transition to the upper landing.
+5. **Isolation.** Prepare file inventories and private copies before any external writes. Use only the established local guard and an independently verified loopback route, with discovery, relay and LAN off. If no such route is available, stop before hosting. For a 36-minute guard begin rollback by minute 25 or earlier if the overall 45-minute cap requires it. Close clients before releasing the blocks. Verify both policy stores, links, hashes, profiles and processes. Do not renew a guard to finish a fixture. Defer the art pass or player fixture to a distinct coordinated window if necessary.
+
+## Two-avatar acceptance on the exact compiled revision
+
+Record the package SHA-256, module revision, scene-cache ID, AI grid hash and build time. Use two disposable adventurers under local isolation only. Verify [the guarded route and its refusal](goals.md#referee-card), including handoff of a repeated lever to the other character. Reject any inventory UI or unintended loot.
+
+At the 1.40 m upper approach (centre X 29.12, near Z 21.55), check the actual AI cell edges and choose the narrowest traversable join. Walk A onto that tile and request normal movement by B through the same join. Record both positions and whether B waits or paths around on legal ground. Walk A clear onto the wider deck. B must pass and both must reach the alternate exit unassisted. Reject clipping, teleport, reset and GM relocation. Reverse the order on the return. If only the occupied attempt blocks, compare the dynamic footprint with the empty tile. If the empty tile fails too, inspect step heights and slope, then check the grid-panel save and timestamps against this exact package.
+
+At the existing proposal boundary save and reload. Check both identities, positions within the same walkable cells and retained flags. Perform an ordinary movement or inspection and confirm the proposer cannot self-confirm. The other character must be able to confirm once. Verify replay after reload. Record only observed evidence and actual elapsed play. Defer the independent calendar fixture until these checks pass.
