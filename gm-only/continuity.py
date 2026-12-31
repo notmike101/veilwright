@@ -7,7 +7,7 @@ import sqlite3
 
 # One decision per scene, with explicit outcomes for walking away.
 BEATS = {
-    "steps": ("launch", "ledger", "both", "neither"),
+    "steps": ("launch", "ledger", "both", "bar", "neither"),
     "soundings": ("west", "east", "split", "skip"),
     "custody": ("lend", "steal", "fight", "leave"),
     "proof": ("show", "hide", "lost"),
@@ -45,8 +45,9 @@ def describe(history):
                   options=BEATS.get(pending, ()), facts=choices, witnesses=seen,
                   available=[npc for npc in CAST if npc not in absent])
     if "steps" in choices:
-        result["launch"] = choices["steps"] in ("launch", "both")
-        result["roll"] = choices["steps"] in ("ledger", "both")
+        result["launch"] = choices["steps"] in ("launch", "both", "bar")
+        result["roll"] = choices["steps"] in ("ledger", "both", "bar")
+        result["gate_held"] = choices["steps"] == "bar"
     if "pledge" in choices:
         result["return_card"] = "01b"
         result["guide"] = "nel" if "nel" not in absent and choices["custody"] == "lend" else "marks"

@@ -49,6 +49,8 @@ Run three exchanges. Each person can move one zone and take one substantial acti
 
 A player who jumps directly north can lower the crossbar to catch both, blocking the gate until someone lifts it. Throwing the roll into the launch works if someone still catches the boat. The launch or its severed painter shows a knot cut short by stasis. The case or the collector's dry receipt shows an old-channel address. Either tower stair leads out. Record possession or recovery of `launch`, `ledger`, `both` or `neither`. If the collectors kept the roll, it is unavailable to the party. Nel and the collectors witness only their own side unless drawn to the middle.
 
+For the specific case where both were caught by dropping the crossbar, record `bar` instead of `both`. The witnesses can see the bar buckling. Start the next exchange on this side of the gate. They can lift it together after tying off the load, ask for help or use either stair. The flag records how the rescue happened.
+
 ### 2 · soundings · 45 minutes
 
 West is a timber loft with a counterweight and a tethered probe. East is an old stone gauge hidden behind a removable flood panel. Let the players go `west`, `east`, `split` or `skip`. Intercut after each experiment. Give the west observer a length of twine that goes taut in midair. The east observer sees a brass relief of the three sluices and the spring behind the homes gate. Neither gets the other's clue for free.

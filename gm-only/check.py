@@ -38,6 +38,9 @@ def routes():
                 assert state["day"] == min(3, 1 + seq // 5)
             hit = {"breach": ["homes"], "split": ["archive", "beds"]}.get(exit, [exit])
             assert state["damaged"] == hit
+            assert state["gate_held"] == (state["facts"]["steps"] == "bar")
+            if state["gate_held"]:
+                assert state["launch"] and state["roll"]
             assert state["mitigated"] == ([help_site] if help_site in hit else [])
             assert (state["vow"] == "broken") == (vow in hit)
             assert (state["evacuation"] == "rescue") == ("homes" in hit and refuge == "refuse")

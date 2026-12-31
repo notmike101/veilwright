@@ -113,6 +113,32 @@ def rehearse(outer, embedded, active):
     return compare(ET.tostring(root, encoding="unicode"), embedded, active)
 
 
+def check_profiles(active, profiles):
+    """Check only the campaign's required modules and explicit add-on order."""
+    _, main, deps = campaign(active)
+    issues = []
+    for index, xml in enumerate(profiles):
+        label = f"Client {index}" if index else "Host"
+        settings = section(xml, "ModuleSettings", "root")
+        enabled = modules(settings, "Mods")
+        order = one(settings, "node[@id='ModOrder']")
+        if len(order) > 1 or (len(order) and order[0].tag != "children"):
+            raise ValueError
+        ids = []
+        for row in order.findall("children/*"):
+            uid = field(row, "UUID").lower()
+            if row.tag != "node" or row.get("id") != "Module" or uid not in enabled or uid in ids:
+                raise ValueError
+            ids.append(uid)
+        if any(enabled.get(uid) != spec for uid, spec in main.items()):
+            issues.append(f"{label} GM module absent or different")
+        if any(enabled.get(uid) != spec for uid, spec in deps.items()):
+            issues.append(f"{label} required add-on absent or different")
+        if ids != list(deps):
+            issues.append(f"{label} explicit order differs from campaign dependencies")
+    return issues
+
+
 def self_test():
     def row(n):
         return (f'<node id="ModuleShortDesc"><attribute id="UUID" value="{UUID(int=n)}"/>'
@@ -134,6 +160,23 @@ def self_test():
     good = outer(base + row(2) + row(3))
     assert compare(good, source, source) == ([], 4, 2, False)
     single = source.replace(row(3), "")
+    entry = f'<node id="Module"><attribute id="UUID" value="{UUID(int=2)}"/></node>'
+
+    def profile(rows, order):
+        body = wrap("ModOrder", order) + wrap("Mods", rows)
+        return f'<save><region id="ModuleSettings">{wrap("root", body)}</region></save>'
+
+    ready = profile(base + row(2), entry)
+    assert not check_profiles(single, [ready, ready, ready])
+    assert len(check_profiles(single, [profile(base, ""), ready])) == 2
+    assert check_profiles(single, [ready, profile(base + row(2), "")]) == [
+        "Client 1 explicit order differs from campaign dependencies"]
+    for invalid in (profile(base, entry), profile(base + row(2), entry * 2)):
+        try:
+            check_profiles(single, [ready, invalid])
+        except ValueError:
+            continue
+        raise AssertionError("Invalid profile order passed")
     assert rehearse(outer(base), single, single) == ([], 3, 1, False)
     assert compare(outer(base + row(3)), source, source)[0] == ["Outer dependency #1 missing UUID"]
     swapped = outer(base + row(3) + row(2))
@@ -156,16 +199,31 @@ def self_test():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rehearse", action="store_true", help="Model a single missing dependency in memory.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rehearse", action="store_true", help="Model a single missing dependency in memory.")
+    mode.add_argument("--profiles", nargs="+", type=Path, help="Copied host settings followed by one or two clients.")
     parser.add_argument("trial", nargs="?", type=Path, help="Copied trial directory. Omit to run self-test.")
     args = parser.parse_args()
     trial = args.trial
     if trial is None:
-        if args.rehearse:
-            parser.error("Rehearsal requires a trial")
+        if args.rehearse or args.profiles:
+            parser.error("Select a trial directory first")
         if not __debug__:
             parser.error("Run self-test without Python optimization")
         self_test()
+    elif args.profiles:
+        if len(args.profiles) not in (2, 3):
+            parser.error("Expected a host and one or two clients")
+        try:
+            issues = check_profiles((trial / "active.lsx").read_text(encoding="utf-8-sig"),
+                                    (p.read_text(encoding="utf-8-sig") for p in args.profiles))
+        except (OSError, ET.ParseError, ValueError, KeyError):
+            parser.error("Missing, invalid or ambiguous copied profile metadata")
+        for issue in issues:
+            print(issue)
+        if issues:
+            raise SystemExit(1)
+        print("Required profile declarations and explicit add-on order agree")
     else:
         try:
             check = rehearse if args.rehearse else compare

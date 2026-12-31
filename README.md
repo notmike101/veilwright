@@ -8,7 +8,7 @@ A separate [live bridge test](docs/bridge.md#live-test-record) sent an adventure
 
 No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory contains spoilers.
 
-The first production pass covers 15 main scenes and six optional encounters over three planned sessions. It includes two original environment views, an offline continuity tool and an on-demand speech rehearsal. The 12–18 hour budget is a design estimate. These materials still need in-game implementation and timed two-player playtests.
+The first production pass covers 15 main scenes and six optional encounters over three planned sessions. One short branching segment now runs in the official editor. Its packaged level also opened and saved in the game's solo preparation mode. The 12–18 hour budget is a design estimate. Most scenes still need implementation, and the campaign needs timed two-player playtests.
 
 ## Try it in under a minute
 
@@ -26,7 +26,7 @@ Watch for **Day two recalled the bypass**. One simulated player found another ro
 
 ![A miniature gate leads by two bridges through either a colonnade or a grove to the far pavilion.](assets/overview.png)
 
-This original tabletop model is a [test image for the GM overview](docs/integration.md#overview-rehearsal). It is separate from campaign locations. The three-dimensional source can be rebuilt in Blender. The stock pin tool worked in DOS2. Importing this board and building playable terrain still require verification.
+This original tabletop model is a [test image for the GM overview](docs/integration.md#overview-rehearsal). It is separate from campaign locations. The three-dimensional source can be rebuilt in Blender. The stock pin tool worked in DOS2. Importing this particular board remains untested.
 
 ## What runs today
 
@@ -37,6 +37,7 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 | Reply without spending hosted tokens | Default offline rules. Optional model selects one of two hints |
 | Generate speech on demand | [Two local voices and subtitle fallback](docs/speech.md) verified from the CLI. No in-game playback yet |
 | Prepare and reload a GM scene | Verified on DE 3.6.117.3735 with a stock level and the [detached file probe](docs/probe.md) |
+| Build a custom level and test choices | [Two editor routes and one packaged level](docs/integration.md#custom-level-checkpoint) in solo preparation. Live multiplayer still pending |
 | Package and compile a native event rule | [Verified in Prepare Campaign](docs/live.md#verify-native-compilation). Also verified at live startup |
 | Respond to a live player action and reload a native save | [One controlled adventurer, two local instances](docs/live.md#live-test-record) |
 | Choose a cue in a separate CPU process | [One live exchange](docs/bridge.md#live-test-record) with extender 60. Reconnect failed |

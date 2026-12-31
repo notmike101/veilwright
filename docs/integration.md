@@ -17,7 +17,7 @@ The editor is for the creator. Keep the original installation, saves and player 
 
 ## Build a disposable room
 
-Steam installed the official editor (build 4412109, DE executable 3.6.51.9303) and data DLC 717550 for the test machine. The DE editor launched, accepted the installed DefEd/Data directory and displayed Game Master in its project browser. We used the game's built-in compiler for the probe. The editor's own build and publish workflow still needs validation. The later bridge trial used a temporary extender in the game only.
+Steam installed the official editor (build 4412109, DE executable 3.6.51.9303) and data DLC 717550 for the test machine. The DE editor launched, accepted the installed DefEd/Data directory and displayed Game Master in its project browser. Both Story Editor and the game compiled the scene goal. The tested package came from LSLib. The editor's Publish window remains untested. Only the separate bridge trial used a temporary extender.
 
 Budget around 7.4 GiB for the [editor tool](https://steamdb.info/app/664400/depots/) and [editor data](https://steamdb.info/depot/717550/) together, plus space for project sources and builds. Verify actual sizes in Steam. The [DE launch option](https://steamdb.info/app/664400/config/) uses the editor under DefEd. Confirm access through the owner's Steam library before downloading.
 
@@ -28,6 +28,14 @@ Budget around 7.4 GiB for the [editor tool](https://steamdb.info/app/664400/depo
 5. Author one story goal. In Osiris a goal listens for an event, checks conditions and performs calls. Use [GameStarted](https://docs.larian.com/Osiris/API/GameStarted) to check initialization and reload. Log one [CharacterUsedItem](https://docs.larian.com/Osiris/API/CharacterUsedItem) for a specific reusable test prop, scoped to this level and a participant. Confirm the interaction actually completed. Avoid consumables because cancellation can complicate the event.
 6. First answer with a short [ShowNotification](https://docs.larian.com/Osiris/API/ShowNotification) to the initiating character. Separately test [SetOnStage](https://docs.larian.com/Osiris/API/SetOnStage) on a disposable prop with a known initial state. Compile the story and inspect errors before packaging.
 7. [Publish locally](https://docs.larian.com/Publish_project_window). From **Game Master → Prepare Campaign**, create a new disposable campaign, enable only the test add-on and select the new scene. Never use a personal save for a smoke test. Record the add-on version and load order.
+
+## Custom level checkpoint
+
+**Editor preview.** An actor walked across newly generated navigation grids and used three distinct objects in a new GM level. Two fresh runs exercised different outcomes. Across five uses, the editor log showed three notifications addressed to the acting character, three matching actor flags and eight global flag events. Two further uses produced no second notification. The two outcomes also survived separate offline database restarts when replayed from the logs. There is no live database handoff for this scene yet.
+
+**Solo game.** With all loose editor project links detached, DOS2 loaded the 80-file add-on in **Prepare Campaign**. Its story compiler produced 1,552,551 bytes with zero errors and zero warnings. The custom level appeared in Level Templates, bound to a map pin and opened through **Scenes → Load Scene Level**. The original mesh was visible in the game. After **Save Campaign** and exit, the campaign and active session files matched byte for byte. The saved scene pointed to the expected level cache. All three story targets kept their original IDs. The picker preview was blank and the terrain appeared too bright. Both need an art pass.
+
+**Limits.** The editor proves the interactions. The game proves loading, rendering and saving. A controlled adventurer still has to trigger this particular goal in Play Campaign. The original image and WAV passed a separate package and extraction test. Neither has been presented to a player. Generated game resources stay private. Build details and captures are described in the spoiler-marked GM directory.
 
 ## Overview rehearsal
 
@@ -51,6 +59,14 @@ See [the event and delivery checklist](live.md#live-acceptance-test) for the nat
 2. Trigger the test prop from the player window. Record one server event, one targeted response and the visible result in the other window. A response visible only to the GM fails this test. Add a second adventurer later to check audience separation.
 3. Repeat after a native save, full exit and reload. Test connection loss between decision and presentation. Check that reconnect never duplicates a reward or rewinds a later action.
 4. Test one peaceful scene transition and one small encounter. Check initiative, hostility, peaceful resolution, late arrival and a party split. The native GM controls are useful reference points. An automated scene change or encounter command must be observed on both ends before it counts as supported.
+
+### Next isolated acceptance test
+
+1. With fresh authorization for the temporary extender and inbound isolation, prepare one disposable GM host and two independent local clients. Disable discovery and relay. Verify the effective block before hosting and close all clients before rollback. Stop if isolated direct connections cannot be established.
+2. Start with identical package hashes and compare the disposable host and client profiles before the first join. Enable the test add-on in the host campaign UI. Save a new slot and run the [read-only dependency comparison](rejoin.md). The prior connected reload also lacked an outer declaration. Verify the effect of profile alignment with an actual new join.
+3. Have A act while B observes. Match the request ID and intended actor to the subtitle on A. Check that B receives no private reply. Repeat with roles reversed on a fresh eligible action. Test shared state separately. A host dispatch alone cannot prove either result.
+4. Request one newly synthesized diagnostic line locally. Verify the intended client receives the matching subtitle and plays the audio once. Require a client receipt and independent playback evidence. Shared desktop sound cannot establish which client played it. Retest muted or timed out with subtitles available.
+5. Drop one client, reload and rejoin. Reject repeated effects, cues and audio, then require a fresh action to succeed. Compare the save generation and event history. Keep logs private. Restore profiles, packages and the original firewall state and verify each against its baseline.
 
 ## Bridge experiment
 

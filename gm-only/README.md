@@ -35,6 +35,8 @@ After scenes 5 and 10 the next day is selected automatically. After 15 the recor
 
 ## Original room and native staging
 
+The [native build and playtest notes](native.md) cover the separate, walkable GM level, three interactions, two outcomes and the saved game-side scene. Use that workflow for the editor project. The following images and stock-room cards remain reference material.
+
 | ID | Origin and rights | Use and checks |
 | --- | --- | --- |
 | 01 | Original Veilwright geometry, shaders, lighting and camera in [scene.py](scene.py). No imported meshes, images or fonts. Published as project source and a 1440 × 1080 RGB PNG | GM staging reference for scene 1. Checked framing and both approaches in the render |
@@ -54,7 +56,7 @@ For native card authoring, follow [the private capture instructions](../docs/pro
 python -B gm-only/stage.py .local/tools/Packed/Tools/Divine.exe .local/captures/before .local/captures/after .local/captures/storm
 ```
 
-The builder calls the existing two-NPC probe before making its own files. In the printed private work folder, `01/GMScenes.lsf` and `01b/GMScenes.lsf` are alternatives for **the same stock test level**. Each is decoded and compared against its full expected structure before promotion. Keep both out of existing campaigns. Do not combine them, swap live caches, or claim the Blender geometry appears in either file. Next build an original level in the [DE editor](../docs/integration.md), then verify those sightlines and trigger points in both game windows.
+The builder calls the existing two-NPC probe before making its own files. In the printed private work folder, `01/GMScenes.lsf` and `01b/GMScenes.lsf` are alternatives for **the same stock test level**. Each is decoded and compared against its full expected structure before promotion. Keep both out of existing campaigns. Do not combine them, swap live caches, or claim the Blender geometry appears in either file.
 
 ## Production targets
 

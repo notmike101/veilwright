@@ -1,7 +1,8 @@
 #requires -Version 7.3
 param(
     [Parameter(Mandatory)][string] $CapturePath,
-    [Parameter(Mandatory)][string] $ToolsPath
+    [Parameter(Mandatory)][string] $ToolsPath,
+    [switch] $Scene
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -14,10 +15,21 @@ if ((Get-FileHash -LiteralPath $campaign).Hash -ne (Get-FileHash -LiteralPath "$
 }
 $work = Join-Path $root ('.local/preparation-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($work) | Out-Null
-& $divine -g dos2de -a convert-resource -s $campaign -d "$work/campaign.lsx" | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'Could not read the campaign snapshot' }
-[xml]$saved = Get-Content -LiteralPath "$work/campaign.lsx" -Raw
-[xml]$source = Get-Content -LiteralPath "$root/story/meta.lsx" -Raw
+function Read-CaptureResource([string]$RelativePath) {
+    $path = Join-Path $work ([IO.Path]::ChangeExtension([IO.Path]::GetFileName($RelativePath), 'lsx'))
+    & $divine -g dos2de -a convert-resource -s "$capture/$RelativePath" -d $path | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Could not read $RelativePath" }
+    [xml](Get-Content -LiteralPath $path -Raw)
+}
+$saved = Read-CaptureResource 'campaign.lsf'
+$metadata = "$root/story/meta.lsx"
+$goalPath = "$root/story/VeilwrightProbe.txt"
+if ($Scene) {
+    $metadata = "$root/.local/studio/data/Mods/VWStage01_a6f7bf50-11c4-46d8-b3e2-e3f2ffdd936b/meta.lsx"
+    $goalPath = "$root/gm-only/VW_A01.txt"
+}
+$name = [IO.Path]::GetFileNameWithoutExtension($goalPath)
+[xml]$source = Get-Content -LiteralPath $metadata -Raw
 $module = $source.SelectSingleNode("//node[@id='ModuleInfo']")
 $id = [guid]::ParseExact($module.SelectSingleNode("attribute[@id='UUID']").value, 'D')
 $dependencies = $saved.SelectNodes("//node[@id='Dependencies']/children/node[@id='ModuleShortDesc'][attribute[@id='UUID' and @value='$id']]")
@@ -30,10 +42,26 @@ foreach ($key in 'Name','Folder','Version') {
 }
 
 # Compare only our goal, preserving literal strings and ignoring indentation.
-$goal = Get-Content -LiteralPath "$root/story/VeilwrightProbe.txt" -Raw
+$goal = Get-Content -LiteralPath $goalPath -Raw
+if ($Scene) {
+    $cards = Read-CaptureResource 'GMScenes.lsf'
+    $scenes = $cards.SelectNodes("//node[@id='GameMasterScene'][attribute[@id='BasedOnLevel' and @value='$name']]")
+    if ($scenes.Count -ne 1) { throw 'Expected exactly one bound scene' }
+    $key = $scenes[0].SelectSingleNode("attribute[@id='ID']").value
+    if ($key -cnotmatch '^VW_A01_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') { throw 'Unexpected scene ID' }
+    $level = Read-CaptureResource "LevelCache/$key.lsf"
+    $ids = @([regex]::Matches($goal, 'DB_VW_A01\("([a-f0-9-]{36})"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    if ($ids.Count -ne 3) { throw 'Expected three distinct interaction targets' }
+    foreach ($target in $ids) {
+        $creators = $level.SelectNodes("//node[@id='Creator'][attribute[@id='UUID' and @value='$target'] and attribute[@id='TemplateID' and @value='$target']]")
+        if ($creators.Count -ne 1) { throw 'Missing, remapped or repeated target in saved level' }
+    }
+    Write-Output 'Bound scene matched one cache with all three interaction IDs intact.'
+}
 $kb = [regex]::Match($goal, '(?s)KBSECTION(.+?)EXITSECTION')
 $generated = Get-Content -LiteralPath "$story/story_generated.div" -Raw
-$matchesFound = [regex]::Matches($generated, '(?s)Goal\((\d+)\)\.Title\("VeilwrightProbe"\);\s*Goal\(\1\)\s*\{\s*INIT\s*\{\s*\}\s*KB\s*\{([^{}]+)\}\s*EXIT\s*\{\s*\}\s*\}')
+$pattern = '(?s)Goal\((\d+)\)\.Title\("NAME"\);\s*Goal\(\1\)\s*\{\s*INIT\s*\{\s*\}\s*KB\s*\{([^{}]+)\}\s*EXIT\s*\{\s*\}\s*\}'
+$matchesFound = [regex]::Matches($generated, $pattern.Replace('NAME', [regex]::Escape($name)))
 if (!$kb.Success -or $matchesFound.Count -ne 1 -or
     ($kb.Groups[1].Value.Trim() -replace '\s*[\r\n]+\s*', ' ') -cne
     ($matchesFound[0].Groups[2].Value.Trim() -replace '\s*[\r\n]+\s*', ' ')) {
@@ -41,7 +69,7 @@ if (!$kb.Success -or $matchesFound.Count -ne 1 -or
 }
 $log = [IO.File]::ReadAllText("$story/Log.txt")
 $binary = Get-Item -LiteralPath "$story/story_generated.div.osi"
-if (!$log.Contains('SetGoalTitle("VeilwrightProbe")') -or
+if (!$log.Contains(('SetGoalTitle("{0}")' -f $name)) -or
     [regex]::Matches($log, 'Compilation ended\.').Count -ne 1 -or
     $log -cnotmatch '(?m)^0 error\(s\), 0 warning\(s\)\. Compilation ended\.\r?$' -or
     $binary.Length -eq 0 -or $binary.LastWriteTimeUtc -lt (Get-Item -LiteralPath "$story/story_generated.div").LastWriteTimeUtc) {

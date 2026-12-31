@@ -1,0 +1,67 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+KBSECTION
+
+IF
+GameModeStarted("GameMaster", 0)
+THEN
+PROC_VW_A01_Register();
+
+IF
+GameStarted("VW_A01", 1)
+THEN
+PROC_VW_A01_Register();
+
+PROC
+PROC_VW_A01_Register()
+THEN
+DB_VW_A01("90f95ba2-b3c2-43f0-a294-83fa32f5f666", "VW_A01_Launch", "The line bites. The girl rolls clear. The knot is cut clean through.");
+DB_VW_A01("56c64107-439b-4d39-92eb-000000000001", "VW_A01_Ledger", "You catch the case. Under the wet seal is an address in the old channel.");
+DB_VW_A01("56c64107-439b-4d39-92eb-000000000002", "VW_A01_Crossbar", "The bar catches both. The north gate bears the full weight.");
+
+IF
+CharacterUsedItem(_Actor, _Prop)
+AND
+CharacterGameMaster(_Actor, 0)
+AND
+CharacterIsPlayer(_Actor, 1)
+AND
+CharacterIsControlled(_Actor, 1)
+AND
+ItemIsInInventory(_Prop, 0)
+AND
+GetUUID(_Prop, _ID)
+AND
+DB_VW_A01(_ID, _Flag, _Line)
+AND
+GlobalGetFlag(_Flag, 0)
+AND
+GlobalGetFlag("VW_A01_Both", 0)
+THEN
+GlobalSetFlag(_Flag);
+ObjectSetFlag(_Actor, _Flag, 0);
+ShowNotification(_Actor, _Line);
+
+IF
+GlobalFlagSet("VW_A01_Crossbar")
+THEN
+GlobalSetFlag("VW_A01_GateHeld");
+GlobalSetFlag("VW_A01_Launch");
+GlobalSetFlag("VW_A01_Ledger");
+
+IF
+GlobalFlagSet(_Flag)
+AND
+DB_VW_A01(_, _Flag, _)
+AND
+GlobalGetFlag("VW_A01_Launch", 1)
+AND
+GlobalGetFlag("VW_A01_Ledger", 1)
+AND
+GlobalGetFlag("VW_A01_Both", 0)
+THEN
+GlobalSetFlag("VW_A01_Both");
+
+EXITSECTION
+ENDEXITSECTION

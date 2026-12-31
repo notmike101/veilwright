@@ -1,0 +1,48 @@
+#requires -Version 7.3
+# Called only after test/story.ps1 validates the GM-only module and checks its goal.
+param([string]$Studio, [string]$Folder, [string]$Goal)
+$ErrorActionPreference = 'Stop'
+$module = "Mods/$Folder"
+$level = "$module/Levels/VW_A01"
+$public = "Public/$Folder"
+$files = @{"$module/Story/RawFiles/Goals/VW_A01.txt" = $Goal}
+if ((Get-FileHash "$Studio/$module/Story/RawFiles/Goals/VW_A01.txt").Hash -ne (Get-FileHash $Goal).Hash) {
+    throw 'Editor goal differs from the checked source'
+}
+foreach ($directory in $Studio,"$Studio/Mods","$Studio/Public","$Studio/$module","$Studio/$public") {
+    if ((Get-Item -LiteralPath $directory).LinkType) { throw 'Package from physical paths only' }
+}
+foreach ($directory in "$Studio/$module","$Studio/$public") {
+    if (Get-ChildItem -LiteralPath $directory -Recurse -Force | Where-Object LinkType) { throw 'Linked input' }
+}
+$paths = @(
+    "$module/meta.lsx", "$level/meta.lsb", "$level/banner.png", "$level/thumbnail.png",
+    "$level/Ai/aigrid.data", "$level/Ai/materialgrid.data", "$level/Ai/navigationPortals.lsf",
+    "$level/Vision/visiongrid.data", "$level/WorldMap/MiniMap.dds", "$level/WorldMap/MiniMap.lsb",
+    "$public/Assets/Models/VW_Dial.GR2",
+    "$public/Content/Assets/[PAK]_VWStage01/7247ab22-f690-4da2-b101-aab8920612ec.lsf",
+    "$public/RootTemplates/699a6fcb-9046-454b-b292-b9dcaef815ac.lsf"
+)
+$counts = @{Items=53; LightProbes=5; Terrains=4; Triggers=4}
+foreach ($dir in $counts.Keys) {
+    $entries = @(Get-ChildItem -LiteralPath "$Studio/$level/$dir" -File)
+    if ($entries.Count -ne $counts[$dir]) { throw "Unexpected $dir count" }
+    foreach ($entry in $entries) {
+        if ($entry.Name -cnotmatch '^[0-9a-f-]{36}(_[A-Za-z0-9_-]+)?\.(lsf|bin|data|patch|dds)$') {
+            throw "Unexpected $dir input"
+        }
+        $paths += "$level/$dir/$($entry.Name)"
+    }
+}
+foreach ($path in $paths) {
+    $item = Get-Item -LiteralPath "$Studio/$path"
+    if ($item.PSIsContainer -or !$item.Length) { throw "Invalid $path" }
+    $files[$path] = $item.FullName
+}
+foreach ($id in [regex]::Matches([IO.File]::ReadAllText($Goal), 'DB_VW_A01\("([a-f0-9-]{36})"')) {
+    if (!$files.ContainsKey("$level/Items/$($id.Groups[1].Value).lsf")) { throw 'Missing story target' }
+}
+foreach ($grid in 'Ai/aigrid.data','Vision/visiongrid.data') {
+    if ((Get-Item "$Studio/$level/$grid").Length -lt 1024) { throw 'Rebuild and save grids' }
+}
+$files
