@@ -27,7 +27,7 @@ def runtime(box):
     game = lua.globals()
 
     def path(name):
-        assert re.fullmatch(r"Veilwright/(arm|request|reply|dispatch|client|(?:sent|seen)-[a-f0-9-]{36})\.txt", name)
+        assert re.fullmatch(r"Veilwright/(arm|request|reply|dispatch|client|stage|(?:sent|seen)-[a-f0-9-]{36})\.txt", name)
         return box / name.split("/")[1]
 
     def load(name):
@@ -108,7 +108,7 @@ def host(box, outbound=None):
     player = client(box, "actor", game)
 
     def send(actor, channel, msg):
-        assert actor == "actor"
+        assert actor == game.characters.actor.MyGuid
         player[channel](channel, msg, -65536)
         for n in range(1, len(player.shown) + 1):
             game.shown[n] = player.shown[n]
@@ -135,18 +135,27 @@ def audience(box):
         (box / "reply.txt").write_text(request + " " + cue)
         game.Tick()
         recipient, channel, header = frames.pop()
-        assert recipient == actor and channel == "VW_Offer"
+        assert recipient == game.characters[actor].MyGuid and channel == "VW_Offer"
         return header
 
     header = dispatch("actor", "a")
+    stage = box / "stage.txt"
+    assert stage.read_text() == "loaded"
     b.VW_Offer("VW_Offer", header, -65536)
+    assert stage.read_text() == "target"
     a.VW_Offer("VW_Offer", header, user_b)
+    assert stage.read_text() == "sender"
+    a.VW_Offer("VW_Offer", "../", -65536)
+    assert stage.read_text() == "frame"
+    a.VW_Offer("VW_Offer", header.replace(" 65537 ", " 65538 "), -65536)
+    assert stage.read_text() == "owner"
     game.VW_Ready("VW_Ready", header, user_b)
     game.Tick()
     assert not frames and not receipt.exists()
     a.VW_Offer("VW_Offer", header, -65536)
     game.Tick()
-    assert frames == [("actor", "VW_Cue", header + " A")]
+    assert stage.read_text() == "ready"
+    assert frames == [(game.characters.actor.MyGuid, "VW_Cue", header + " A")]
     _, channel, msg = frames.pop()
     game.VW_Shown("VW_Shown", header, user_b)
     game.Tick()
@@ -159,15 +168,17 @@ def audience(box):
     a.VW_Cue(channel, msg, -65536)
     game.Tick()
     assert len(a.shown) == 1 and not len(b.shown) and receipt.read_text() == (box / "reply.txt").read_text()
+    assert stage.read_text() == "shown"
     a = client(box, "actor", game)
     a.VW_Offer("VW_Offer", header, -65536)
+    assert stage.read_text() == "sequence"
     a.VW_Cue(channel, msg, -65536)
     assert not len(a.shown)
 
     second = dispatch("other", "b", "B")
     b.VW_Offer("VW_Offer", second, -65536)
     game.Tick()
-    assert frames.pop() == ("other", "VW_Cue", second + " B")
+    assert frames.pop() == (game.characters.other.MyGuid, "VW_Cue", second + " B")
     b.VW_Cue(channel, second + " B", -65536)
     game.VW_Shown("VW_Shown", header, user_b)
     game.Tick()

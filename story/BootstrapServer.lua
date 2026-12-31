@@ -24,7 +24,7 @@ local function offer(cue)
     job.header = job.id .. " " .. job.user .. " " .. seq .. " " .. job.ticket
     job.cue, job.phase, job.deadline = cue, "ready", Ext.Utils.MonotonicTime() + 1500
     pending = job
-    Ext.Net.PostMessageToClient(job.actor, "VW_Offer", job.header)
+    Ext.Net.PostMessageToClient(job.id, "VW_Offer", job.header)
 end
 
 -- The transport supplies the sender. Never accept a claimed identity in its place.
@@ -84,7 +84,7 @@ Ext.Events.Tick:Subscribe(function()
         if now >= job.deadline or not owns(job) then pending = nil; return end
         if job.phase == "send" then
             job.phase = "receipt"
-            Ext.Net.PostMessageToClient(job.actor, "VW_Cue", job.header .. " " .. job.cue)
+            Ext.Net.PostMessageToClient(job.id, "VW_Cue", job.header .. " " .. job.cue)
             Ext.IO.SaveFile(box .. "dispatch.txt", job.request .. " " .. job.cue)
         elseif job.phase == "confirm" then
             pending = nil

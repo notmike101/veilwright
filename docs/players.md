@@ -10,7 +10,7 @@ Veilwright aims to take that host role so both humans can play characters. Budge
 
 No player setup is required for the rehearsal. It uses fictional input and a standalone database. It will never appear in the game's Mods list. You can leave your game closed. The test commands are for the person building the campaign.
 
-There is no player build yet. Two local adventurers kept control of their characters across a connected save reload. Both could trigger responses. Treat every notification as visible to everyone. A previous attempt to disconnect and return failed with a mod mismatch. We still need to verify rejoining and separate audio delivery before inviting players. Leave your regular mods and profiles alone.
+There is no player build yet. One local adventurer left and returned to the same character while the other stayed connected. Both kept control through a save reload. Treat every notification as visible to everyone. The latest test withheld captions because the game could not confirm the intended recipient. Separate audio, private captions and rejoining from a second computer still need testing. Leave your regular mods and profiles alone.
 
 ## Planned session flow
 

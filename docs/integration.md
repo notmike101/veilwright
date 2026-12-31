@@ -10,7 +10,7 @@ The [offline preparation test](probe.md) passed in an actual GM scene. A separat
 | Norbyte LSLib | Convert detached GM resources between binary, JSON and XML formats | Confirmed conversion and game readback on a single stock room. No live connection |
 | The Divinity Engine 2 Definitive Edition | Build a GM add-on, playable levels, story goals and sound resources | [Steam editor setup](https://docs.larian.com/Setup:_Editor_Steam). Separate tool and editor data required |
 | Osiris | Match events and conditions to game actions on the server | [DE scripting support](https://docs.larian.com/Definitive_Edition#GM_Story_Scripting). [First rule](live.md) compiled in the game. Verify each event in GM play |
-| Norbyte Script Extender for DOS2 | Bridge between game scripting and an external local process | Version 60 ran in three processes. [The second response](bridge.md#two-adventurers) appeared on both clients. Private delivery and reconnect remain open |
+| Norbyte Script Extender for DOS2 | Bridge between game scripting and an external local process | Version 60 ran in three processes. [One adventurer rejoined](bridge.md#silent-rejoin-trial). The targeted path timed out before caption dispatch |
 | Veilwright | Maintain campaign facts, handle rules and choose authored cues | Synthetic sessions and one host action observed from native snapshots |
 
 The editor is for the creator. Keep the original installation, saves and player profiles separate from development. Never install a second game's extender. A native extension affects the whole game process, including ordinary campaigns, so establish rollback and verify the release against the exact game build before installing one.
