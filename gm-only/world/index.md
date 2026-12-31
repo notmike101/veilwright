@@ -14,6 +14,9 @@
 | --- | --- | --- |
 | Veth, Efni, Hollan, Hevro, Dovi | [Elef in the first summer](meridian.md#the-lion-on-the-rim) | [The family through 94](meridian.md#people-to-age-with) |
 | Bide, Ovra, League of the Pupil | [Two beaches at Venn](meridian.md#the-coast-keeps-its-own-time) | [The meridian in 410](meridian.md#under-the-rain-in-410) |
+| Akoa, Larran, Voda | [The Dove talks](congress.md#three-people-who-used-to-sleep-in-one-bed) | [Naval strength and supplies](congress.md#how-long-a-fleet-can-stay) · [Terms](congress.md#peace-on-what-terms) |
+| Fessin, Yassa, Sevek, Eshke, Palti, Neret | [The second mourner in Keret](eclipse.md#the-second-mourner) | [The cut](eclipse.md#a-place-in-the-cut) · [The earlier winter](eclipse.md#the-winter-of-the-men-who-came-back) |
+| Tiin, Tuu, the Orchard of the Moon | [Puun above the White Steps](deeps.md#walk-in) | [The beds](deeps.md#the-beds) · [The ear](deeps.md#the-great-ear) |
 | Drum and Oivo | [The winter of the Two Limes](meridian.md#the-winter-of-the-two-limes) | [The end of compulsion](annals.md#the-years-you-can-match) |
 | Aloa in 306, Back Eight, Inae, Iali, Lessa, Mao, Nol, Olio, Piru, Taloi | [The tenth scrape](first-gardens.md#the-tenth-scrape) · [Gardening](first-gardens.md#keeping-a-bed) | [Older lives](first-gardens.md#long-absences) |
 | Old Teeth, Hesset, Verel, Reive, Orsa | [Harbour](teeth.md#inside-the-jaws) · [Work](teeth.md#a-black-shirt) | [Vast and Eda](teeth.md#the-two-sermons) · [Keleth](teeth.md#first-winter-in-the-loft) |

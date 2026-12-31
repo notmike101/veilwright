@@ -18,7 +18,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 
 | If you want to… | Open… |
 | --- | --- |
-| Cross an ocean, or set out from the far end of a river | [The wide chart](wide.svg) · [Namar and the islands](far.md) · [Rainward](rainward.md) |
+| Cross an ocean, or set out from the far end of a river | [The wide chart](wide.svg) · [Namar and the islands](far.md) · [Rainward](rainward.md) · [Orchard of the Moon](gleam.md) |
 | Hear two sides of a sermon from a boat | [Verel at Old Teeth](roots.md) |
 | Learn to draw and find a way over the mountains | [A lesson in Danel](danel.md) |
 | Take a room above a mill or go west to the potters | [Sedge Mile](sedge.md) · [Soot and Cuff](cuff.md) · [The lower Olt](olt.md) · [Seven markets](olt.svg) |
@@ -30,7 +30,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 | Work out why the neighbours disagree | [The short history](history.md) |
 | Choose a name, a trade, a debt or a family | [People and speech](people.md) |
 | Go to the theatre, take a pilgrim cup or visit the dead | [A coat big enough for two](devotions.md) |
-| Play someone with a faith, a craft or an unusual gift | [Hands and wonders](wonders.md) |
+| Play someone with a faith, a craft or an unusual gift | [Hands and wonders](wonders.md) · [How far it is to the next person](sky.md) |
 | Visit another time with only what a traveller knew then | [Choose a single sheet by place and year](sheets.md) |
 | Find a public custom or a place by name | [The pocket index](index.md) |
 

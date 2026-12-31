@@ -7,7 +7,9 @@
 | Look for | Open |
 | --- | --- |
 | Affinity, craft training, living sails, strain glass, heat stones | [Three demonstrations](wonders.md#three-demonstrations-you-can-ask-to-see) |
+| Ava, Kistri, Friends Below, the two skies | [The air in the well](sky.md#the-air-in-the-well) · [A visitor returns](sky.md#what-to-say-to-somebody-coming-back) |
 | Ancestry, irru, velin, signing and long lives | [The body you bring](wonders.md#the-body-you-bring) |
+| Orchard of the Moon, Puun, Tuu | [The boat landing](gleam.md#coming-up-from-the-boats) · [On the mountain](gleam.md#what-tuu-did-with-the-mountain) |
 | Aun, Mavi, Enno, Vaia, Pearhook, Sile | [Islands by distance](atlas.md#the-coast-in-pieces) · [Mavi harbour](roads.md#south-across-the-mere) · [Voyage kin](people.md#relations-by-voyage) |
 | Black Pass, Cress Gate, Danel, Harrow Court | [Western road](roads.md#on-the-western-road) · [Distances and post](atlas.md#the-long-ways-round) |
 | Bowl, Brass, quarters, tides, winter closures | [Sky and road calendar](atlas.md#sky-and-road-calendar) |
