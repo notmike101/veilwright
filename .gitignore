@@ -68,6 +68,17 @@
 !/gm-only/opening/afternoon.py
 !/gm-only/opening/test_afternoon.py
 !/gm-only/opening/flow.md
+!/gm-only/opening/days.py
+!/gm-only/opening/test_days.py
+!/gm-only/opening/evening.py
+!/gm-only/opening/test_evening.py
+!/gm-only/opening/morning.py
+!/gm-only/opening/test_morning.py
+!/gm-only/opening/yard.json
+!/gm-only/opening/test_yard.py
+!/gm-only/opening/relay.py
+!/gm-only/opening/refuge.py
+!/gm-only/opening/days.md
 !/gm-only/opening/assemble.py
 !/gm-only/opening/setwork.py
 !/gm-only/opening/players.py

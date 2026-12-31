@@ -5,7 +5,7 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "test": "node test/rehearsal.mjs",
-    "test:offline": "python -B test/batch.py && python -B test/receipts.py && python -B test/rejoin.py",
+    "test:offline": "python -B test/batch.py && python -B test/receipts.py && python -B test/rejoin.py && python -B -m unittest discover -s gm-only/opening",
     "check": "npm run lint && npm test && npm run test:offline"
   },
   "devDependencies": {

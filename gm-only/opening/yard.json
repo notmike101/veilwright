@@ -1,0 +1,30 @@
+{
+  "edition": 1,
+  "scene": "B03",
+  "space": "metres east north up, origin under the suspended flat, store beneath the west end of High Wing",
+  "markers": {
+    "p1":[-4.9,3.5,1.8], "p2":[-4.9,2.1,1.8], "lip":[-3.5,3,1.8],
+    "foot":[-3.5,-3,0], "shafts":[3.5,-3,0], "weight":[3.5,3,0],
+    "ladder":[3.5,3,1.8], "side":[-2.6,1.8,1.8], "back":[-1,1.8,1.8],
+    "centre":[0,0,0], "rail":[1.5,-2,0], "brake":[3.5,-1,0], "exit":[3.5,-7,-0.4],
+    "rampGuard":[-3.5,0,0.9], "doorGuard":[-2,2.5,1.8], "brakeman":[4.3,-1,0],
+    "drawer":[1.5,-1.2,0], "wheel":[4.3,-3,0], "tail":[4.3,-6,0]
+  },
+  "links": {
+    "entry1":["p1","lip"], "entry2":["p2","lip"], "ramp":["lip","foot"],
+    "apron":["foot","rail"], "cart":["rail","shafts"], "axle":["shafts","brake"],
+    "hoist":["brake","weight"], "climb":["weight","ladder"], "gallery":["ladder","lip"],
+    "door":["lip","side"], "rear":["side","back"], "under":["foot","centre"],
+    "cross":["centre","weight"], "market":["shafts","exit"]
+  },
+  "actions": {
+    "b_sale":{"sling":"ladder","brakes":"brake","rubbing":"back","grab":"back"},
+    "b_yard":{"turn":"ladder","pin":"shafts","danger":"brake","cut":"rail","reverse":"brake"}
+  },
+  "exchanges": [
+    {"block":["ramp","door"], "dealer":"rampGuard","netter":"doorGuard","porter":"brakeman","cue":"Cudgel across ramp. Net draws the door shut."},
+    {"block":["under","cross"], "dealer":"foot","netter":"drawer","porter":"brakeman","cue":"Lowered flat traps cuff. Show the reachable seam on the outer rail."},
+    {"block":["market"], "dealer":"shafts","netter":"wheel","porter":"tail","cue":"The cart rolls downhill. Call the exit clear."}
+  ],
+  "release": "After exchange two, hold the brake to reverse or cut the cuff from the rail before the cart moves."
+}
