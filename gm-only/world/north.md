@@ -102,6 +102,8 @@ The **Sisters** belong to no coast. The seven families who move deer over the hi
 
 ## Tair on the night shore
 
+[Chart the inlets](../../world/tair.svg) · [Spend a season on the island boat](inlets.md#a-turn-of-fifty-days) · [Visit Olu](inlets.md#a-town-you-can-lose-in-one-night)
+
 ### The country under the horizon
 
 The first time the sun goes round instead of down, visitors tend to sit up to watch it. The second time, they start begging for a room with a door.

@@ -19,6 +19,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 | If you want to… | Open… |
 | --- | --- |
 | Cross an ocean, or set out from the far end of a river | [The wide chart](wide.svg) · [Namar and the islands](far.md) · [Rainward](rainward.md) |
+| Learn to draw and find a way over the mountains | [A lesson in Danel](danel.md) |
 | Go up to the night shore | [Ess of Owit](tair.md) · [Winter trails, landings and the light beds](tair.svg) |
 | Find a coast, mountain road or harbour | [The regional chart](orvel.svg) and [the road book](roads.md) |
 | Follow a route beyond the coast or check a tide | [The table of crossings](atlas.md) and [the route diagram](routes.svg) |

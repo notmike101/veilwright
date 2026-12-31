@@ -14,6 +14,7 @@
 | Celestial observations, green comet, common year | [Year one](history.md#year-1--a-noon-bright-enough-for-shadows-twice-over) |
 | Clean wool, ash fever, the harbour sisters | [The ash crossings](history.md#years-7594--the-ash-crossings) |
 | Copper, silver, credit, bottom loans | [Money](trade.md#bread-before-silver) · [Promises](trade.md#when-a-promise-has-to-travel) |
+| Danel, paint, lens boxes, Wet Ladder | [A first lesson](danel.md#the-ladder) · [Pilgrims](danel.md#the-last-basin-mill) · [The road to Elef](danel.md#the-fare-to-elef) |
 | Death, recognition, spirits, healers | [What returns](wonders.md#what-returns) |
 | Eda, Seven Walkers, the Vast, Unlit Hearth | [Gods at the table](wonders.md#gods-at-the-table) |
 | Combers, loose hair day | [A visitor in 384](bluff.md) |

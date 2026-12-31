@@ -38,9 +38,9 @@ def check(root):
     pages = {}
     anchors = {}
     for shelf, names in (
-        (players, "README aloa atlas bluff devotions doors far hiring history index people pilot rainward roads second tair trade wonders"),
-        (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes "
-                   "index islands namar north orra rainward readings soundings uplands wilds yaret year"),
+        (players, "README aloa atlas bluff danel devotions doors far hiring history index people pilot rainward roads second tair trade wonders"),
+        (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes inlets "
+                   "index islands namar north orra painters rainward readings soundings uplands wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
@@ -84,6 +84,8 @@ def check(root):
                 "https://www.dndbeyond.com/resources/2037-the-forgotten-realms",
                 "https://marketplace.dndbeyond.com/settings/eberron-rising-from-the-last-war",
                 "https://www.dndbeyond.com/sources/dnd/paitm",
+                "https://pubmed.ncbi.nlm.nih.gov/26774785/",
+                "https://www.washington.edu/news/2018/04/03/bowhead-whales-the-jazz-musicians-of-the-arctic-sing-many-different-songs/",
                 "https://oceanservice.noaa.gov/facts/upwelling.html",
                 "https://eros.usgs.gov/earthshots/oxbow-lakes",
                 "https://www.metmuseum.org/art/collection/search/545194",
