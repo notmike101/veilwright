@@ -4,13 +4,13 @@
 
 In a normal story game the campaign supplies the scenes and story rules. In Game Master mode a host can prepare locations, put characters into a scene, respond to the party and manage encounters. The adventurers join from their own game clients. Larian describes these roles in [Creating a campaign](https://docs.larian.com/Creating_Campaign).
 
-Veilwright aims to take that host role so both humans can play characters. Budget for **one GM instance and two player clients**. Running the GM and one player on a single computer is a test target. Performance, controller focus and joining with another computer must all pass before relying on it.
+Veilwright aims to take that host role so both humans can play characters. Budget for **one GM instance and two player clients**. Running the GM and one player on a single computer worked in a short isolated test. Performance, controller focus and joining with another computer must all pass before relying on it.
 
 ## What you can do now
 
 No player setup is required for the rehearsal. It uses fictional input and a standalone database. It will never appear in the game's Mods list. You can leave your game closed. The test commands are for the person building the campaign.
 
-A separate host test successfully changed the weather in a saved test room. There is no player build yet. The next multiplayer test will use disposable local characters before anyone invites real players.
+A separate host test successfully changed the weather in a saved test room. There is no player build yet. One local adventurer also received an automatic response from the host. The next multiplayer test needs two disposable adventurers to verify who sees each response.
 
 ## Planned session flow
 

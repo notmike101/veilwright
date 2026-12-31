@@ -2,11 +2,9 @@
 
 An experimental local Game Master for two people playing **Divinity: Original Sin 2 — Definitive Edition**. The goal is an original campaign with playable maps, spoken dialogue, and choices that change later sessions.
 
-**Current milestone · a scene changed in DOS2.** In a disposable Game Master campaign, Veilwright detected an added character in two saved snapshots. Its offline rule staged a storm. After a supervised file swap and restart, the host displayed the new scene title and rain with both characters present. DOS2 saved the result again. [Read the test record](docs/probe.md).
+**Live GM test passed with one adventurer.** In two local DOS2 windows, a player opened a chest placed by the GM. The host's [Osiris rule](story/VeilwrightProbe.txt) immediately displayed a matching notification on the player client. No duplicate appeared on reuse or when opening a different chest after a synchronized save reload. [Test procedure, evidence and limits](docs/live.md#live-test-record).
 
-This works in **Prepare Campaign**. Live player events, automatic delivery during play and multiplayer saves remain untested. No playable campaign or installer is included. Players can stay on this page and in [the player guide](docs/players.md). The `gm-only/` directory is public and reserved for spoilers.
-
-**Native scripting milestone.** DOS2 listed our [GM-only add-on](docs/live.md), attached it to a fresh preparation campaign and compiled the notification rule with zero errors and zero warnings. The next test requires an isolated host and adventurer to confirm the player actually sees the response.
+The game handled that fixed response locally. The external decision service, custom audio and a second adventurer still need in-game testing. No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory is reserved for spoilers.
 
 ## Try it in under a minute
 
@@ -35,8 +33,9 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 | Reply without spending hosted tokens | Default offline rules. Optional model selects one of two hints |
 | Generate speech without a microphone | Separate Windows WAV test, local file only |
 | Prepare and reload a GM scene | Verified on DE 3.6.117.3735 with a stock level and the [detached file probe](docs/probe.md) |
-| Package and compile a native event rule | [Verified in Prepare Campaign](docs/live.md#verify-native-compilation). No live delivery yet |
-| Observe players in DOS2, run encounters, deliver audio on another client, resume a native save | Integration work remains |
+| Package and compile a native event rule | [Verified in Prepare Campaign](docs/live.md#verify-native-compilation). Also verified at live startup |
+| Respond to a live player action and reload a native save | [One controlled adventurer, two local instances](docs/live.md#live-test-record) |
+| Connect external decisions, run encounters and deliver player audio | Integration work remains |
 
 ## Read next
 

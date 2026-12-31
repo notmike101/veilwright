@@ -1,6 +1,6 @@
 # From a rehearsal to a DOS2 Game Master
 
-The [offline preparation test](probe.md) passed in an actual GM scene. A separate [source-built probe](live.md#verify-native-compilation) compiled inside a fresh GM preparation campaign. The next live test needs a real player action reaching a GM rule and a response reaching that same player.
+The [offline preparation test](probe.md) passed in an actual GM scene. A separate [source-built probe](live.md#verify-native-compilation) compiled inside a fresh GM preparation campaign. A [live test](live.md#live-test-record) then confirmed an automatic host response on the adventurer client and a synchronized save reload.
 
 ## Tools and roles
 
@@ -17,7 +17,7 @@ The editor is for the creator. Keep the original installation, saves and player 
 
 ## Build a disposable room
 
-Steam installed the official editor (build 4412109, DE executable 3.6.51.9303) and data DLC 717550 for the test machine. Both downloads completed and both DE paths were present. We used the game's built-in compiler for the probe. The editor's own build and publish workflow still needs validation. No Script Extender was installed.
+Steam installed the official editor (build 4412109, DE executable 3.6.51.9303) and data DLC 717550 for the test machine. The DE editor launched, accepted the installed DefEd/Data directory and displayed Game Master in its project browser. We used the game's built-in compiler for the probe. The editor's own build and publish workflow still needs validation. No Script Extender was installed.
 
 Budget around 7.4 GiB for the [editor tool](https://steamdb.info/app/664400/depots/) and [editor data](https://steamdb.info/depot/717550/) together, plus space for project sources and builds. Verify actual sizes in Steam. The [DE launch option](https://steamdb.info/app/664400/config/) uses the editor under DefEd. Confirm access through the owner's Steam library before downloading.
 
@@ -54,7 +54,7 @@ See [the event and delivery checklist](live.md#live-acceptance-test) for the nat
 
 ## Bridge experiment
 
-First establish the native event and notification above. Then check whether the exact DOS2 extender build can receive the event on the server, write a short structured message in its sandbox and read back a response. Relevant upstream code includes [file I/O](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/IO.inl), [server messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ServerNet.inl) and [client messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ClientNet.inl).
+With the native notification verified for one adventurer, check whether the exact DOS2 extender build can receive the event on the server, write a short structured message in its sandbox and read back a response. Relevant upstream code includes [file I/O](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/IO.inl), [server messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ServerNet.inl) and [client messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ClientNet.inl).
 
 Use a single outstanding request for the first test. Include protocol version, campaign ID, save generation, sequence, intended recipient and an allowed cue ID. Ignore partial writes. Reject mismatched generations, unknown actors and stale replies. Store the pending cue until the targeted client acknowledges it. Only allow game calls compiled into the add-on. Never interpret arbitrary Lua, paths, console strings or model output as commands. Keep all undiscovered facts on the host.
 
@@ -62,4 +62,4 @@ If the bridge is unavailable, native story goals can still run prebuilt interact
 
 ## Audio
 
-[DE sound modding](https://docs.larian.com/Definitive_Edition#Sound_Modding) documents WAV resources and story calls. Import one original, rights-cleared line as a sound resource and compare [CharacterPlayHUDSoundResource](https://docs.larian.com/Osiris/API/CharacterPlayHUDSoundResource) with a scene sound. Match a subtitle to the cue ID. Test audibility, volume, overlap, speaker location, missing resources and a muted player on a separate client. A file generated on the host does not automatically travel to a remote player. Start with packaged lines. Live generated voice needs a separate verified delivery path.
+[DE sound modding](https://docs.larian.com/Definitive_Edition#Sound_Modding) documents WAV resources and story calls. Import one original, rights-cleared line as a sound resource and compare [CharacterPlayHUDSoundResource](https://docs.larian.com/Osiris/API/CharacterPlayHUDSoundResource) with a scene sound. Match a subtitle to the cue ID. Test audibility, volume, overlap, speaker location, missing resources and a muted player on a separate client. A file generated on the host does not automatically travel to a remote player. Use a packaged diagnostic sound to test the route. Generate narrative dialogue on demand. Live generated voice needs a separate verified delivery path.

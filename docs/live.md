@@ -1,6 +1,6 @@
-# First in-session rule · compiled in GM preparation
+# First in-session rule · verified in live GM play
 
-The [Osiris goal](../story/VeilwrightProbe.txt) and [GM-only metadata](../story/meta.lsx) build into a two-file add-on. DOS2 Definitive Edition accepted it in **Prepare Campaign** and compiled the goal. **No player has received the test message yet.** There is no live feed to Node, client acknowledgment or verified reconnect behavior.
+The [Osiris goal](../story/VeilwrightProbe.txt) and [GM-only metadata](../story/meta.lsx) build into a two-file add-on. DOS2 Definitive Edition accepted it in **Prepare Campaign** and compiled the goal. The host then delivered the diagnostic notification to a local adventurer during play. There is no live feed to Node, client acknowledgment or verified reconnect behavior.
 
 ## What should happen
 
@@ -8,10 +8,10 @@ Use a new GM-only test campaign containing a single unlocked world container. Th
 
 | Stage | Expected behavior | Remaining uncertainty |
 | --- | --- | --- |
-| Initialize | A Game Master mode start outside the editor enables the rule | Confirm the timing and mode argument in a real GM session and on reload |
+| Initialize | A Game Master mode start outside the editor enables the rule | Enabled during live play. No separate initialization trace after reload |
 | Observe `VW-E001` | [CharacterUsedItem](https://docs.larian.com/Osiris/API/CharacterUsedItem) supplies a character and item. Require player status, current control, a non-GM actor and an unlocked world container outside inventory | This detects a use event. It does not certify the container opened or anything changed hands |
-| Record | Check [ObjectGetFlag](https://docs.larian.com/Osiris/API/ObjectGetFlag) and set [ObjectSetFlag](https://docs.larian.com/Osiris/API/ObjectSetFlag) on that character before requesting the notification | Check flag persistence in GM saves. A different avatar has separate state |
-| Request `VW-R001` | [ShowNotification](https://docs.larian.com/Osiris/API/ShowNotification) receives the **same** character and the diagnostic string | Check actual rendering, localization and recipient. If a string key is required, create an original translated entry in the editor and repeat the test |
+| Record | Check [ObjectGetFlag](https://docs.larian.com/Osiris/API/ObjectGetFlag) and set [ObjectSetFlag](https://docs.larian.com/Osiris/API/ObjectSetFlag) on that character before requesting the notification | The save contains the identifier. No visible repeat after reload. A different avatar has separate state |
+| Request `VW-R001` | [ShowNotification](https://docs.larian.com/Osiris/API/ShowNotification) receives the **same** character and the diagnostic string | Literal rendered on the acting client. Localization and exclusion of other adventurers still need tests |
 
 [CharacterIsPlayer](https://docs.larian.com/Osiris/API/CharacterIsPlayer) can include more than the two intended avatars. [CharacterIsControlled](https://docs.larian.com/Osiris/API/CharacterIsControlled) adds a control check. Neither authenticates participants. The current goal accepts any matching container in an enabled GM test session. Narrow it to the editor-authored prop and roster before expanding beyond the one-room test. Never use this test as a reward or quest completion signal.
 
@@ -59,7 +59,49 @@ The check requires byte-identical metadata snapshots, one matching dependency, t
 
 ## Isolate before hosting
 
-[Larian's local example](https://forums.larian.com/ubbthreads.php?Number=665433&ubb=showflat) enables LAN for a second instance. Direct connection also supports an IP or server ID. Neither a loopback destination nor a hidden online listing proves that a host accepts only local clients. No verified local-only listener or password-only GM setup was available for this run. No lobby was opened, no network rules were changed and no players were contacted. Use a genuinely isolated environment before following the live checklist.
+[Larian's local example](https://forums.larian.com/ubbthreads.php?Number=665433&ubb=showflat) enables LAN for a second instance. Direct connection also supports an IP or server ID. A loopback destination or hidden listing alone cannot establish isolation. For the test below, the operator authorized a time-limited inbound block for the exact DE executable. The test verified its effective enforcement before hosting. Keep online visibility offline, direct access and Steam P2P off, and only local LAN discovery enabled. Close both instances before the guard expires. Never disable the firewall, change another application's rules or expose a public lobby. Stop if isolation cannot be verified.
+
+## Live test record
+
+DE 3.6.117.3735, one machine, two processes, separate profiles, no invitations. The operator used the native UI to set up the room and perform the adventurer's input. The game ran the response automatically. No Script Extender, external model, microphone, save manipulation or manual GM action was needed between the input and the visible message.
+
+1. Start **Game Master → Play Campaign** with the preparation fixture and verified package. Join from the other window using the isolated LAN list. Verify exactly one adventurer, mark ready and finish character creation. The fresh generated story matched the validated preparation source by SHA-256. The native compiler logged zero errors and zero warnings.
+2. On the GM overview, drag a pin, right-click it, choose **Bind New Level**, apply a stock template, then choose **Load Level**. In **Creatures & Items → Items → Containers → Chests**, select a normal chest and click valid ground near the character. Check the player window for the actual object. A placement preview on the host is insufficient.
+3. Open it as the adventurer. The inventory appeared with the literal `VW-E001 / VW-R001 - Signal received.` banner in the same client window. Close and reopen it. The inventory reopened without a second observed banner.
+4. Place a second chest and leave it unopened. Use **Save → New Save** on the host. Verify the new slot and use **Load** while the client stays connected. Both chests and the character returned. The adventurer opened the previously untouched chest, which held a different amount of gold. The GM saw its lid open. No second banner was observed.
+5. Copy the new slot into private storage, compare hashes and inspect the detached copy. The saved GM dependency matched the original add-on. Both globals files listed `VW_E001` in the Osiris identifier table. This confirms the name was serialized. It cannot independently prove the flag value, UI rendering or call count.
+6. Exit the client. After verifying the backup and slot name, remove only that disposable slot via the game's load manager. The game reported cloud synchronization and returned to an empty list and zero used MB. No independent cloud audit was performed. Exit the host. The temporary block was absent from active and persistent policy and the two original inbound rules matched the recorded fields. All 11 settings and profile files matched two backups by hash. The three prior campaign directories contained the same 178 files by inventory, sizes and timestamps. Archive the new test profile, session files, cache and matching PAK privately.
+
+### Detached save check
+
+Run only on a private copy of a trusted test save. Use a fresh destination. Keep the entire extraction local, including the preview image. These commands assume the tool location from the static check.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$divine = '.local/tools/Packed/Tools/Divine.exe'
+$out = Join-Path $PWD ('.local/readback-' + [guid]::NewGuid().ToString('N'))
+$slot = (Get-Item -LiteralPath '.local/slot.lsv').FullName
+& $divine -g dos2de -a extract-package -s $slot -d $out
+if ($LASTEXITCODE) { throw 'Save extraction failed' }
+foreach ($part in 'globals','levelcache/globals','gmactivecampaignsession/meta') {
+    & $divine -g dos2de -a convert-resource -s "$out/$part.lsf" -d "$out/$part.lsx"
+    if ($LASTEXITCODE) { throw 'Conversion failed' }
+    [xml]$xml = Get-Content -LiteralPath "$out/$part.lsx" -Raw
+    $query = "//node[@id='IdentifierTable']/attribute[@id='MapKey' and @value='VW_E001']"
+    if ($part -like '*/meta') {
+        $query = "//node[@id='Dependencies']/children/node/attribute[@id='UUID' and @value='dbba9b42-ede3-466c-815d-8f7b6a611f1d']"
+    }
+    if ($xml.SelectNodes($query).Count -ne 1) { throw "Unexpected evidence in $part" }
+}
+```
+
+### Dedicated campaign junction
+
+On Windows keep the working copy in `<checkout>\.local\phase3\live\<campaign-folder>`. Keep a separate immutable copy. With the game closed, use the Windows Documents known folder and the DE directory described above. Only create a **new** `GMCampaigns\<campaign-folder>` junction pointing to that working copy. Preserve the complete campaign folder name including its generated suffix. Verify both physical parents, a missing link path, no nested links and no overlap. Use `New-Item -ItemType Junction -Path $link -Target $working` and confirm `(Get-Item -LiteralPath $link).ResolveLinkTarget($true).FullName` equals the absolute intended destination.
+
+The game listed and launched the campaign through this link. Play wrote separate session data under `PlayerProfiles\<profile>\GMActiveCampaignSession`, `LevelCache` and `PlayerProfiles\<profile>\Savegames\GM`. The working copy remained unchanged. Editor writes through a junction remain unverified. Never link shared roots, profiles, saves, or stock data. Keep the sole package in the normal Mods path only during tests.
+
+To detach, close both processes. Require the same junction type and target again. If the link itself is read-only, clear only that attribute on the link and recheck the target. Call `[IO.Directory]::Delete($link, $false)` without recursion. Confirm the link is absent and the target and its metadata remain. If any check fails, leave the data intact and inspect the discrepancy.
 
 ## Alternative build through the official editor
 
@@ -70,7 +112,7 @@ The check requires byte-identical metadata snapshots, one matching dependency, t
 
 ## Live acceptance test
 
-Follow [Larian's local two-instance instructions](https://forums.larian.com/ubbthreads.php?Number=675903&ubb=showflat) with separate test profiles. Record only pseudonymous observations in private notes. Keep the editor, story build, game build and test save generation fixed.
+The run above covered a connected reload with one adventurer. Separate disconnect and rejoin, full process restart, a second adventurer, debugger counts and interrupted delivery remain open. Follow [Larian's local two-instance instructions](https://forums.larian.com/ubbthreads.php?Number=675903&ubb=showflat) with separate test profiles. Record only pseudonymous observations in private notes. Keep the editor, story build, game build and test save generation fixed.
 
 | Action | Required observation |
 | --- | --- |
