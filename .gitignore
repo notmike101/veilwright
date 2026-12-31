@@ -15,6 +15,7 @@
 !/probe.mjs
 !/voice.ps1
 !/speech.py
+!/bridge.py
 !/assets/
 /assets/*
 !/assets/overview.py
@@ -30,9 +31,12 @@
 !/test/preparation.ps1
 !/test/dialogue.py
 !/test/voices.py
+!/test/mailbox.py
 !/story/
 /story/*
 !/story/VeilwrightProbe.txt
 !/story/meta.lsx
+!/story/BootstrapServer.lua
+!/story/OsiToolsConfig.json
 /gm-only/*
 !/gm-only/*.md

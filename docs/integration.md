@@ -54,6 +54,8 @@ See [the event and delivery checklist](live.md#live-acceptance-test) for the nat
 
 ## Bridge experiment
 
+The [one-shot bridge](bridge.md) now packages a server Lua script and exchanges files with a separate local model process in a rehearsal. In-game testing of that route is pending. The fixed native notification above used a different add-on.
+
 The independent [speech rehearsal](speech.md) accepts a synthetic GM decision and renders a local WAV. A future bridge must still deliver approved cues, subtitles and audio to the intended player, suppress replays and support a muted client.
 
 With the native notification verified for one adventurer, check whether the exact DOS2 extender build can receive the event on the server, write a short structured message in its sandbox and read back a response. Relevant upstream code includes [file I/O](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/IO.inl), [server messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ServerNet.inl) and [client messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ClientNet.inl).

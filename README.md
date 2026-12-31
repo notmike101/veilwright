@@ -35,7 +35,8 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 | Prepare and reload a GM scene | Verified on DE 3.6.117.3735 with a stock level and the [detached file probe](docs/probe.md) |
 | Package and compile a native event rule | [Verified in Prepare Campaign](docs/live.md#verify-native-compilation). Also verified at live startup |
 | Respond to a live player action and reload a native save | [One controlled adventurer, two local instances](docs/live.md#live-test-record) |
-| Connect external decisions, run encounters and deliver player audio | Integration work remains |
+| Choose a cue in a separate CPU process | [Tested with simulated DOS2 bindings](docs/bridge.md). The game has yet to load this add-on |
+| Run automated encounters and deliver player audio | Integration work remains |
 
 ## Read next
 

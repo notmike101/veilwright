@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)][string] $DataPath,
     [Parameter(Mandatory)][string] $ToolsPath,
-    [switch] $Package
+    [switch] $Package,
+    [switch] $Bridge
 )
 $ErrorActionPreference = 'Stop'
 # Inspect the compiler's expected nonzero exit from the negative control ourselves.
@@ -66,32 +67,52 @@ if ($LASTEXITCODE -ne 0 -or $good.successful -ne $true -or $good.messages.Count 
     throw "Story check failed. $($good.messages.message -join ' ')"
 }
 Write-Output 'Shared + GameMaster + VeilwrightProbe passed with zero diagnostics. Untargeted control rejected.'
-if (!$Package) { return }
+if (!$Package -and !$Bridge) { return }
 
-# Never package the compiler tree. Only these two authored files may leave it.
+# Never package the compiler tree. Stage only the explicit payload.
+if ($Bridge) {
+    $id = '82920eb2-8437-4025-bacf-d1ea826515e8'
+    $folder = "VeilwrightBridge_$id"
+    $info.SelectSingleNode("attribute[@id='UUID']").value = $id
+    $info.SelectSingleNode("attribute[@id='Folder']").value = $folder
+    $info.SelectSingleNode("attribute[@id='Name']").value = 'Veilwright GM Bridge'
+    $info.SelectSingleNode("attribute[@id='Description']").value = 'Disposable local decision test. Requires Script Extender 60.'
+    $metadata = Join-Path $work 'bridge.lsx'
+    [IO.File]::WriteAllText($metadata, $xml.OuterXml)
+    $files = @{
+        "Mods/$folder/meta.lsx" = $metadata
+        "Mods/$folder/OsiToolsConfig.json" = "$root/story/OsiToolsConfig.json"
+        "Mods/$folder/Story/RawFiles/Lua/BootstrapServer.lua" = "$root/story/BootstrapServer.lua"
+    }
+} else {
+    $files = @{
+        "Mods/$folder/meta.lsx" = $metadata
+        "Mods/$folder/Story/RawFiles/Goals/VeilwrightProbe.txt" = "$root/story/VeilwrightProbe.txt"
+    }
+}
 # Divine 1.20.4 silently skips files under .local when creating packages.
 $stage = Join-Path $root ('probe-stage-' + [guid]::NewGuid().ToString('N'))
-$paths = @("Mods/$folder/meta.lsx", "Mods/$folder/Story/RawFiles/Goals/VeilwrightProbe.txt")
+$paths = @($files.Keys | Sort-Object)
 foreach ($path in $paths) {
     $dest = Join-Path $stage $path
     [IO.Directory]::CreateDirectory((Split-Path -Parent $dest)) | Out-Null
-    [IO.File]::Copy((Join-Path $work $path), $dest, $false)
+    [IO.File]::Copy($files[$path], $dest, $false)
 }
 $packagePath = Join-Path $work "$folder.pak"
 & $divine -g dos2de -a create-package -s $stage -d $packagePath | Out-Null
 [IO.Directory]::Move($stage, (Join-Path $work 'payload'))
 if ($LASTEXITCODE -ne 0) { throw 'Package creation failed' }
 $listing = @(& $divine -g dos2de -a list-package -s $packagePath | ForEach-Object { ($_ -split "\t")[0] })
-if ($LASTEXITCODE -ne 0 -or $listing.Count -ne 2 -or (Compare-Object $paths $listing -CaseSensitive)) {
+if ($LASTEXITCODE -ne 0 -or $listing.Count -ne $paths.Count -or (Compare-Object $paths $listing -CaseSensitive)) {
     throw 'Unexpected file in probe package'
 }
 & $divine -g dos2de -a extract-package -s $packagePath -d "$work/readback" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Package readback failed' }
 foreach ($path in $paths) {
-    $original = Join-Path "$root/story" (Split-Path $path -Leaf)
+    $original = $files[$path]
     if ((Get-FileHash -LiteralPath "$work/readback/$path").Hash -ne (Get-FileHash -LiteralPath $original).Hash) {
         throw 'Package content differs from source'
     }
 }
-Write-Output 'Verified two-file GM package. Check native compilation and player delivery separately.'
+Write-Output "Verified $($paths.Count) files for $folder. Check native loading and player delivery separately."
 Write-Output $packagePath

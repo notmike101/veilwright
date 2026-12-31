@@ -17,6 +17,8 @@ The read-only GitHub Actions job runs lint and the synthetic rehearsal on pushes
 
 ## Repeat the checks
 
+Run the [mailbox rehearsal](bridge.md#repeat-the-rehearsal) locally with Lua 5.4 bindings and a mock worker. Both this check and the CPU model test are separate from JavaScript CI.
+
 Run `node test/rehearsal.mjs` from the repository root. Every action starts the real CLI in a separate process. The test uses a unique temporary directory and clears the optional model configuration for its child processes. A mock HTTP listener binds only to loopback. No DOS2 install is required.
 
 For a separate, silent Windows speech check, use Windows PowerShell 5.1 from the project root.
