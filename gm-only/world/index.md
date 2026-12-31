@@ -27,6 +27,20 @@
 | Ossul, Tua, Nemi, Gao | [Bath yard](rainward.md#the-bath-yard) · [Theatre](rainward.md#the-play-in-the-surf) · [Caves](rainward.md#the-mouth-in-the-wall) | [Ossul](rainward.md#next-spring) · [Poru](rainward.md#the-fourth-garden) |
 | Sovan, Hassa, White Wool | [The Lamps](currents.md#sair--three-cities-one-name-on-the-coin) · [Civic law](islands.md#what-passes-to-a-child) | [The price of daylight](year.md#the-price-of-daylight) |
 
+## Beyond the first survey
+
+| Find a person, place or creature | Find the people they need | Find what they can lose |
+| --- | --- | --- |
+| Amo, Eren, Mil, Sefa, Onne, Rua, pottery houses, Night Wash | [Doura](namar.md#the-three-teeth) · [Keel](namar.md#when-the-ovens-were-young) | [The painted wall](namar.md#the-last-colour) |
+| Aunet, Lel, Narro, Tavi, Tev, bellows, Ink House | [Company](namar.md#the-brown-company) · [Cliff](namar.md#a-fortnight-outside-the-law) | [Prizes](namar.md#another-score) · [Blood wind](namar.md#the-blood-wind) |
+| Bri, Alo, Vit, Blue, Ochre, Low Choir | [Veh](namar.md#a-bed-on-the-water) · [Koro](namar.md#the-houses-that-outlive-a-tree) | [Yaret passage](../../world/far.md#the-long-afternoon-in-namar) |
+| Ammet, Dussu, Hunni, Pivik, Mella | [Peth Mill](incomes.md#the-deer-caravan) | [Three Sisters](north.md#across-the-pleats) |
+| Elki, Rassa, Ullem, Doma · Borre, Etan, Neme | [Elef](incomes.md#a-press-at-elef) · [Low Shoe](incomes.md#the-barrel-loft) | [Workshops](uplands.md#the-walk-to-the-lower-sky) · [Coopers](../../world/atlas.md#the-nine-hands-of-white-spit) |
+| Meddo, Otti, Pella, Cay, Yarri, Ussi, cup mouths | [Tavern](house.md#open-tonight) · [Patrons](house.md#the-rooms-behind-the-show) | [Lease](house.md#the-offer) · [Accounts](house.md#a-night-on-paper) |
+| Ith Under, Old Drest, Men with the Bar, lap heron | [Twelve Doors](annals.md#the-town-of-twelve-doors) | [Borrowing](annals.md#three-nights-and-a-lifetime) · [Feasts](annals.md#a-year-of-things-to-miss) |
+| Kettle, Little Milk, Hona, Liss, Teb, Renna, Urn, Lali | [Lake circuit](wilds.md#the-lake-circuit) · [Pale rooms](wilds.md#the-pale-rooms) | [Under the reeds](wilds.md#under-the-reeds) · [Herd](wilds.md#the-herd-arrives) |
+| Downhorse, belly mill, bowl swifts, foldwing, cinder pig | [Lake](wilds.md#a-day-at-kettle) · [Migration](wilds.md#following-a-single-white-back) | [Short Sky](wilds.md#the-slope-that-eats-a-shadow) · [Danel](wilds.md#the-country-of-small-fires) |
+
 **Further references.** For Drove and the Mother of the Hill, see [the wick](uplands.md#the-wick-and-the-hill). For Pit and the two skies, see [the western plain](uplands.md#the-two-skies). For Esri and the fourth sister, see [the eastern rites](islands.md#the-sisters-at-supper). For Oa, see [family ashore](islands.md#family-ashore). For Low Leth and winter writing, see [what survives the move](north.md#what-survives-the-move). For Tairi, see [the House of the Day](north.md#the-room-where-the-sun-goes). For Olti, see [talking over water](forest.md#talking-over-water).
 
 **For a change of period**, see [the year 306](year.md#another-year-entirely). For contradictory testimony, start with [what is fixed](year.md#what-is-fixed). For news outrunning its source, see [three worked journeys](year.md#trouble-that-travels).

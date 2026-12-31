@@ -12,7 +12,8 @@ def check(root):
     anchors = {}
     for shelf, names in (
         (players, "README atlas far history index people rainward roads trade wonders"),
-        (referees, "README atlas bell-sand currents editorial first-gardens forest frontiers hesh index islands north rainward uplands year"),
+        (referees, "README annals atlas bell-sand currents editorial first-gardens forest frontiers hesh house incomes "
+                   "index islands namar north rainward uplands wilds year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
@@ -46,6 +47,9 @@ def check(root):
                 "https://www.dndbeyond.com/resources/2037-the-forgotten-realms",
                 "https://marketplace.dndbeyond.com/settings/eberron-rising-from-the-last-war",
                 "https://www.dndbeyond.com/sources/dnd/paitm",
+                "https://oceanservice.noaa.gov/facts/upwelling.html",
+                "https://eros.usgs.gov/earthshots/oxbow-lakes",
+                "https://www.metmuseum.org/art/collection/search/545194",
             }:
                 continue
             path, _, anchor = link.partition("#")
