@@ -4,6 +4,8 @@
 
 ![High Wing, blocking study](views/house.png)
 
+Run the [two-seat table guide](table.md) for the four opening scenes. Its alternative solutions and improvised consequences need a human referee. The [site view](views/site.png) shows the newer exported geometry in Blender, without the cast. The remaining shots belong to the earlier staging study.
+
 Use the [current import, checks and two-player acceptance route](import.md) with the [new card artwork](cards.md). The [earlier editor preview](native.md) predates the replacement collision and controls. Do not install an inspection PAK.
 
 ## From the apron to the breakfast table

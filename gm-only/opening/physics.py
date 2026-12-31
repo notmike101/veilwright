@@ -131,6 +131,9 @@ def check_access(rows, walk, hard):
                 queue.append(step)
                 seen.add(step)
     assert set(starts) <= seen and len(targets)==11
+    assert not any(max(abs(i),abs(j)) == 120 for i,j in seen), "Open perimeter"
+    # The rear stair must be reachable along its length, not just at the ends.
+    assert all((51,j) in seen for j in range(-95,-42)), "Blocked return"
     for key,i,j,y in targets:
         assert any((a,b) in seen and abs(cells[a,b]-y)<.002 and dist((a,b),(i,j))<=10
                    for a,b in product(range(i-10,i+11),range(j-10,j+11))), key
@@ -151,7 +154,7 @@ def prepare(dest, tool):
             box["min"][1] = 0
     hard.extend(prop_envelope(r) for r in plan["placements"] if r["kind"]=="prop"
                 and r["key"] in ("drum","model","stool","shoe"))
-    assert (len(walk),len(hard)) == (27,14)
+    assert (len(walk),len(hard)) == (27,26)
     for row in plan["placements"]:
         if row["kind"]=="prop":
             continue

@@ -12,6 +12,7 @@ sys.path.insert(0, str(here))
 import export
 import props
 import setwork
+import quayside
 
 out = here.parents[1] / ".local" / "opening" / "deck"
 block = json.loads((here / "block.json").read_text(encoding="utf-8"))
@@ -78,12 +79,52 @@ def check_slot():
             assert blocked == (abs(x)>.29 or not 1.6995<z<2.1285), (x,z)
 
 
+def benches():
+    for s in (-1,1):
+        for row in range(3):
+            yield s*(6.2+.36*row), -5.1-2.1*row
+
+
+def paving():
+    """Staggered flagstones and drainage bands under the existing actors and controls."""
+    from random import Random
+    rng = Random(122)
+    for x,y in benches():
+        for d in (-.108,.108):
+            props._box("Bench","Oak" if d>0 else "Walnut",x,y+d,.433,4.8,.21,.096,0)
+        for offset in (-2.13,0,2.13):
+            props._box("Foot","Soot",x+offset,y,.2,.151,.39,.4,0)
+            props._box("Band","Iron",x+offset,y,.446,.088,.438,.086,0)
+        # Laid out for spectators, leaving the centre aisle and side lanes open.
+        cloth = "Peacock" if x < 0 else "Oxide"
+        props._box("Fold",cloth,x+.94,y,.495,.71,.45,.025,0)
+        props._box("Tail",cloth,x+.94,y-.225,.34,.71,.024,.33,0)
+        props._box("Border","Hemp",x+.94,y-.24,.21,.71,.01,.042,0)
+    for i in range(27):
+        y = -11.7 + i*.9
+        x = -12.15
+        while x < 12.15:
+            end = min(12.15, x+rng.uniform(1.2,2.35))
+            if 12.15-end < .55:
+                end = 12.15
+            # Thin surface finish, with no new walk planes or full-height obstacles.
+            props._box("Paver","Flint",(x+end)/2,y,.003,end-x-.015,.885,.006,0)
+            x = end
+    for s in (-1,1):
+        for i in range(24):
+            for x,y,w,d in ((11*s,i-11.5,.24,.99),(i-11.5,11*s,.99,.24)):
+                props._box("Drain","Iron" if i%6==0 else "Soot",x,y,.008,w,d,.004,0)
+        for j in range(18):
+            props._box("Waymark","Brass" if j in (0,8,17) else "Oxide",
+                       s*2.81,-3.6-j*.426,.008,.073,.39,.004,0)
+
+
 def visual():
     """Take stock sizes from the detailed study, including the sloping handrails."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     setwork.materials()
     setwork.deck()
-    setwork.works()
+    setwork.works(native=True)
     bpy.context.view_layer.update()
     finishes = {
         "bark":"Soot", "iron":"Iron", "cedar":"Walnut", "honey":"Oak",
@@ -96,7 +137,7 @@ def visual():
         if part == "Strut":
             # Keep structural beams, skip equipment and loose fittings.
             if not (abs(x) < 4.9 and z > 4.9 and obj.dimensions.x > .1
-                    or 4.4 < x < 6 and y > 1 and obj.dimensions.x > .06):
+                    or 4.35 < x < 6 and y > 1 and obj.dimensions.x > .06):
                 continue
         elif part == "gold":
             if not (abs(x) > 3.4 and y < 4):
@@ -133,6 +174,9 @@ def visual():
             props._box("Leg", "Walnut", x+side*.47, y+end*.53, (top-.1)/2,
                        .11, .11, top-.1, bevel=0)
     open_frame(spans)
+    paving()
+    quayside.build()
+    assert not blocked_views()
     return [(pos[0], pos[1], pos[2]+size[2]/2)
             for part, _, pos, size, _ in stock
             if part in {"Stair","Side stair","Rise","Shelf","Descent"}]
@@ -152,6 +196,8 @@ def collision():
         props._box(key, "Flint", (x1+x2)/2, (y1+y2)/2, (z1+z2)/2,
                    x2-x1, y2-y1, z2-z1, bevel=0)
 
+    for i,(x,y) in enumerate(benches()):
+        box(f"bench{i}",x-2.4,x+2.4,y-.245,y+.22,0,.508,"bench")
     box("stage", -6,6,-2,4,0,.48)
     front = (-2,-2.4625,-2.9325,-3.4025)
     sides = (6,6.35,6.69,7.035)
@@ -162,9 +208,17 @@ def collision():
         box(f"east{j}", sides[j],sides[j+1],-1.47,.35,0,z)
     for j in range(7):
         box(f"rise{j}", 4.42,5.82,.882+.242*j,1.124+.242*j,.48,.581+.171*j)
-    box("shelf", 4.335,5.945,2.576,4.183,.48,1.68)
+    box("shelf", 4.335,5.945,2.576,4.5,.48,1.68)
     for j in range(9):
-        box(f"down{j}", 4.37,5.91,4.183+.287*j,min(6.764,4.47+.287*j),0,1.5175-.172*j)
+        box(f"down{j}", 4.37,5.91,4.5+.5*j,5+.5*j,0,.167*(9-j))
+    # Visible handrails need a movement barrier on both sides of the return.
+    for side, x in (("left",4.4),("right",5.88)):
+        box(side+"Rail", x-.045,x+.045,4.45,8.955,0,1.88,"rail")
+    # Match the inner faces of the masonry. Butt the ends into the full-width runs.
+    for wall, a, b in (("west",-12.75,-12.15),("east",12.15,12.75)):
+        box(wall+"Quay",a,b,-12.15,12.15,0,1.1,"perimeter")
+    for wall, a, b in (("south",-12.75,-12.15),("north",12.15,12.75)):
+        box(wall+"Quay",-12.75,12.75,a,b,0,1.1,"perimeter")
     for x, label in ((-4.13,"west"), (4.13,"east")):
         for y, end in ((1.65,"front"), (3.71,"back")):
             box(label+end, x-.155,x+.155,y-.155,y+.155,.46,5.92,"post")
@@ -186,7 +240,8 @@ def save(name):
     check_slot()
     corners, indices = export.geometry()
     path = write(name+".dae", export.collada(name, corners, indices))
-    export.check(path, (15.705,5.92,10.1665), len(indices)//3)
+    size = 64 if name == "VW_Deck" else 25.5
+    export.check(path, (size,5.92,size), len(indices)//3)
     for row in corners:
         u,v = row[6]*5,row[7]*4
         assert .049 < u%1 < .951 and .049 < v%1 < .951
@@ -200,8 +255,8 @@ def save(name):
 
 def check_route(boxes, treads):
     by_id = {b["id"]: b for b in boxes}
-    assert len(boxes) == len(by_id) == 37
-    assert sum(b["blocker"] for b in boxes) == 10
+    assert len(boxes) == len(by_id) == 49
+    assert sum(b["blocker"] for b in boxes) == 22
 
     def height(x,y):
         return max((b["max"][1] for b in boxes if b["min"][0]<=x<=b["max"][0]
@@ -213,10 +268,15 @@ def check_route(boxes, treads):
     for label, (x,y,z) in markers.items():
         if label != "wardrobe":
             assert abs(height(x,y)-z)<.001, label
+    for j in range(9):
+        step = by_id[f"down{j}"]
+        assert step["min"][2] == -5-.5*j and step["max"][2] == -4.5-.5*j
+        h = step["max"][1]
+        assert abs(round(4*h)/4-h) <= .089
     for s in (-1,1):
         for path in ([(s*.36,i/1000) for i in range(-4000,-999)],
                      [(s*i/1000,-.56) for i in range(5400,7301)],
-                     [(5.14+s*.4,i/1000) for i in range(520,7150)]):
+                     [(5.14+s*.4,i/1000) for i in range(520,9500)]):
             levels = [height(*point) for point in path]
             assert max(abs(a-b) for a,b in zip(levels,levels[1:])) < .18
     assert height(-9.15,.38) == height(-8.1,-.3) == 0

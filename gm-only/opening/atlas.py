@@ -136,7 +136,10 @@ def material(images):
 
 def rebuild(name, mat):
     """Read only the indexed streams written by export.py, ignoring external URLs."""
-    root = ET.parse(local('VW_'+name+'.dae')).getroot()
+    path = out.parent/'deck/VW_Deck.dae' if name == 'Deck' else local('VW_'+name+'.dae')
+    if path.resolve() != path:
+        raise ValueError('Linked model')
+    root = ET.parse(path).getroot()
     assert root.findtext('.//{*}up_axis') == 'Y_UP'
     def stream(key, width):
         text = root.findtext(f".//{{*}}source[@id='{key}']/{{*}}float_array")
@@ -205,7 +208,51 @@ def preview(mat):
     bpy.ops.render.render(write_still=True)
 
 
+def site():
+    """Inspect the exported geometry and baked maps at actual placement scale."""
+    import json
+    plan = json.loads((out.parent/'bindings-v2/manifest.json').read_text())
+    images = []
+    for suffix in ('Color','RMH','Normal'):
+        img = bpy.data.images.load(str(local('VW_Workshop_'+suffix+'.png')))
+        img.colorspace_settings.name = 'sRGB' if suffix == 'Color' else 'Non-Color'
+        images.append(img)
+    mat = material(images)
+    for row in plan['placements']:
+        if row['kind'] != 'prop':
+            continue
+        obj, _ = rebuild(row['key'].title(), mat)
+        x,h,z = row['at']
+        obj.location = (x-24,24-z,h)
+        _,s,_,w = row['rotation']
+        obj.rotation_mode = 'QUATERNION'
+        obj.rotation_quaternion = (w,0,0,s)
+    scene = bpy.context.scene
+    scene.world = bpy.data.worlds.new('Cloud')
+    scene.world.color = (.32,.39,.57)
+    bpy.ops.object.light_add(type='SUN', location=(-12,-8,15))
+    sun = bpy.context.object
+    sun.rotation_euler = (-sun.location).to_track_quat('-Z','Y').to_euler()
+    sun.data.energy, sun.data.color, sun.data.angle = 4.8,(1,.78,.55),.14
+    bpy.ops.object.camera_add(location=(7,-43,36))
+    cam = scene.camera = bpy.context.object
+    cam.rotation_euler = (Vector((0,0,1))-cam.location).to_track_quat('-Z','Y').to_euler()
+    cam.data.type,cam.data.ortho_scale = 'ORTHO',51
+    scene.render.engine = 'CYCLES'
+    scene.view_settings.look = 'AgX - Medium High Contrast'
+    scene.cycles.samples = 10
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x,scene.render.resolution_y = 1440,1080
+    scene.render.image_settings.file_format = 'PNG'
+    scene.render.image_settings.color_mode = 'RGB'
+    scene.render.filepath = str(local('VW_Site.png'))
+    bpy.ops.render.render(write_still=True)
+
+
 if __name__ == '__main__':
     assert bpy.app.background and __debug__
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    preview(material(paint()))
+    if '--site' in sys.argv:
+        site()
+    else:
+        preview(material(paint()))

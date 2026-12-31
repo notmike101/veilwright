@@ -239,7 +239,7 @@ def scenery():
         rope([(-4.31+.862*(i+j/16),1.48,5.64-.29*sin(pi*j/16)) for j in range(17)],.031,"gold")
 
 
-def works():
+def works(*, native=False):
     # Blind cable room, with the upper slot still open.
     for row in range(7):
         for i in range(11):
@@ -263,20 +263,26 @@ def works():
     for j in range(7):
         part("Rise",(5.12,1.01+.242*j,.506+j*.171),(1.4,.256,.15),"honey")
         part("Riser",(5.12,.98+.242*j,.46+j*.171),(1.39,.1,.22),"cedar")
+    shelf = (4.5 - 2.576)/7 if native else .23
     for j in range(7):
-        part("Shelf",(5.14,2.69+j*.23,1.61),(1.61,.226,.14),"elm")
+        part("Shelf",(5.14,(2.576 if native else 2.575)+(j+.5)*shelf,1.61),(1.61,shelf-.004,.14),"elm")
     for x in (4.51,5.78):
         for y in (2.71,3.99):
             beam((x,y,.48),(x,y,1.6),.14)
         beam((x,.97,.49),(x,2.61,1.6),.155)
     for j in range(9):
-        part("Descent",(5.14,4.32+j*.287,1.445-.172*j),(1.54,.296,.145),"elm")
-    for x in (4.49,5.77):
-        beam((x,4,1.54),(x,6.65,0),.14)
-        for y in (4,6.55):
-            z=1.68 if y==4 else 0
+        if native:
+            # One half-metre cell per tread. Keep the survey model unchanged.
+            part("Descent",(5.14,4.75+j*.5,.167*(9-j)-.0725),(1.54,.498,.145),"elm")
+        else:
+            part("Descent",(5.14,4.32+j*.287,1.445-.172*j),(1.54,.296,.145),"elm")
+    start, end = (4.45,8.91) if native else (4,6.55)
+    for x in ((4.4,5.88) if native else (4.49,5.77)):
+        beam((x,start,1.54),(x,end+.1,0),.14)
+        for y in (start,end):
+            z=1.68 if y==start else 0
             beam((x,y,z),(x,y,z+.89),.085)
-        beam((x,4,2.55),(x,6.55,.9),.075)
+        beam((x,start,2.55),(x,end,.9),.075)
     for i in range(3):
         x=5.49+.069*i
         beam((x,3.13,1.71),(x-.06,3.4,2.03),.023,"blue")

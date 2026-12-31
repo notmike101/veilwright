@@ -91,6 +91,11 @@
 !/gm-only/opening/views/plan.png
 !/gm-only/opening/views/cast.png
 !/gm-only/opening/views/workshop.png
+!/gm-only/opening/views/site.png
+!/gm-only/opening/quayside.py
+!/gm-only/opening/focus.md
+!/gm-only/opening/focus.ps1
+!/gm-only/opening/table.md
 !/gm-only/opening/voicecheck.py
 !/gm-only/opening/bindings.py
 !/gm-only/opening/convert.py

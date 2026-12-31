@@ -172,14 +172,11 @@ if ($dds.Length -lt 128 -or [Text.Encoding]::ASCII.GetString($dds,0,4) -cne 'DDS
     [BitConverter]::ToUInt32($dds,12) -ne 4096 -or [BitConverter]::ToUInt32($dds,16) -ne 4096) { throw 'Invalid minimap DDS' }
 $map=[LSLib.LS.ResourceUtils]::LoadResource("$data/$level/WorldMap/MiniMap.lsb",$load).Regions['WorldMapMetaData'].Attributes
 if (!$map) { throw 'Missing native WorldMapMetaData region' }
-foreach ($axis in 'X','Z') {
-    $span=if ($axis -eq 'X') { $map['WorldWidth'].Value } else { $map['WorldHeight'].Value }
-    $centre=$map["World$axis"].Value
-    if ($null -eq $centre -or ($night -and ([math]::Abs($centre-24) -gt 0.01 -or [math]::Abs($span-28) -gt 0.01))) {
-        throw 'Unexpected map framing'
-    }
-    if (!($span -gt 0) -or !($centre-$span/2 -le 12 -and $centre+$span/2 -ge 36)) { throw 'Map misses the playing area' }
+$bounds=foreach ($field in 'WorldX','WorldZ','WorldWidth','WorldHeight') {
+    if ($null -eq $map[$field].Value) { throw "Missing $field" }
+    $map[$field].Value
 }
+& "$PSScriptRoot/grid-check.ps1" -Grid "$data/$level/Ai/aigrid.data" -Tools $Tools -MapBounds $bounds
 if ($map['Width'].Value -ne 4096 -or $map['Height'].Value -ne 4096) { throw 'Render at 4096 square' }
 foreach ($path in $probePaths) { $paths+=Confirm-VWOutput $path }
 if (($paths | Sort-Object -Unique).Count -ne 77 -or $paths.Count -ne 77) { throw 'Unexpected native inventory' }

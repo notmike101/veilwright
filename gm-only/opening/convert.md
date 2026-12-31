@@ -24,10 +24,10 @@ The mesh name and readback node name equal the file stem. Readback XML IDs use `
 | VW_Model | 9,836 | 5,890 | 1.810 × 1.250 × 0.979 |
 | VW_Shoe | 9,584 | 8,276 | 0.129581 × 0.243918 × 0.314964 |
 | VW_Stool | 10,687 | 6,756 | 0.436 × 0.450768 × 0.436 |
-| VW_Deck | 6,984 | 3,540 | 15.705 × 5.920 × 10.1665 |
-| VW_DeckCollision | 888 | 444 | 15.705 × 5.920 × 10.1665 |
+| VW_Deck | 58,940 | 31,990 | 64 × 5.920 × 64 |
+| VW_DeckCollision | 1,176 | 588 | 25.5 × 5.920 × 25.5 |
 
-Direct inspection with LSLib GR2Utils reported one unit per metre, Y up, and identity initial placement. With X east, Y up and Z south, the deck runs from (−8.67, 0, −6.764) to (7.035, 5.92, 3.4025). These are model-space measurements. The returned XML omits the explicit up-axis and uses default units, so the script compares positions directly. The collision candidate is geometry only. It has no physics binding or verified walkability.
+Direct inspection with LSLib GR2Utils reported one unit per metre, Y up, and identity initial placement. With X east, Y up and Z south, the visual runs from (−32, 0, −32) to (32, 5.92, 32). The proxy extends only to ±12.75 on X and Z. These are model-space measurements. The returned XML omits the explicit up-axis and uses default units, so the script compares positions directly. The collision candidate is geometry only. It has no physics binding or verified walkability.
 
 ## Why the scratch DAE differs
 
