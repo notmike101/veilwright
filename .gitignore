@@ -14,6 +14,7 @@
 !/gm.mjs
 !/probe.mjs
 !/voice.ps1
+!/speech.py
 !/assets/
 /assets/*
 !/assets/overview.py
@@ -27,6 +28,8 @@
 !/test/*.mjs
 !/test/story.ps1
 !/test/preparation.ps1
+!/test/dialogue.py
+!/test/voices.py
 !/story/
 /story/*
 !/story/VeilwrightProbe.txt

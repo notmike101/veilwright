@@ -54,6 +54,8 @@ See [the event and delivery checklist](live.md#live-acceptance-test) for the nat
 
 ## Bridge experiment
 
+The independent [speech rehearsal](speech.md) accepts a synthetic GM decision and renders a local WAV. A future bridge must still deliver approved cues, subtitles and audio to the intended player, suppress replays and support a muted client.
+
 With the native notification verified for one adventurer, check whether the exact DOS2 extender build can receive the event on the server, write a short structured message in its sandbox and read back a response. Relevant upstream code includes [file I/O](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/IO.inl), [server messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ServerNet.inl) and [client messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ClientNet.inl).
 
 Use a single outstanding request for the first test. Include protocol version, campaign ID, save generation, sequence, intended recipient and an allowed cue ID. Ignore partial writes. Reject mismatched generations, unknown actors and stale replies. Store the pending cue until the targeted client acknowledges it. Only allow game calls compiled into the add-on. Never interpret arbitrary Lua, paths, console strings or model output as commands. Keep all undiscovered facts on the host.

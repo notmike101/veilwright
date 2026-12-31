@@ -31,7 +31,7 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 | Inspect, bypass and remember actions | Tested through the command line, including fresh processes |
 | Reject conflicting or out-of-order actions, stop and resume | Tested with replay, racing writers and a pending model call |
 | Reply without spending hosted tokens | Default offline rules. Optional model selects one of two hints |
-| Generate speech without a microphone | Separate Windows WAV test, local file only |
+| Generate speech on demand | [Two local voices and subtitle fallback](docs/speech.md) verified from the CLI. No in-game playback yet |
 | Prepare and reload a GM scene | Verified on DE 3.6.117.3735 with a stock level and the [detached file probe](docs/probe.md) |
 | Package and compile a native event rule | [Verified in Prepare Campaign](docs/live.md#verify-native-compilation). Also verified at live startup |
 | Respond to a live player action and reload a native save | [One controlled adventurer, two local instances](docs/live.md#live-test-record) |

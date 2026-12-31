@@ -29,7 +29,7 @@ The script writes or replaces only `.local/voice-test.wav`. It uses the default 
 
 ## Initial evidence
 
-These are the original baseline measurements. [The second milestone](probe.md) adds native scene preparation, reload and readback.
+These are the original baseline measurements. Later tests cover [scene preparation](probe.md), [live GM notification and save reload](live.md#live-test-record) and [local on-demand speech](speech.md).
 
 | Check | Result | Limits |
 | --- | --- | --- |
