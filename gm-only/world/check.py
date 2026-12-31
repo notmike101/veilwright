@@ -37,11 +37,11 @@ def check(root):
     referees = root / "gm-only/world"
     pages = {}
     anchors = {}
-    dated = {"doors", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft"}
+    dated = {"doors", "jars", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft"}
     for shelf, names in (
-        (players, "README aloa atlas awning bluff cuff danel devotions doors escort far hiring history index ledge loft lun olt people pilot rainward roads roots second sedge sheets tair trade wonders"),
+        (players, "README aloa atlas awning bluff cuff danel devotions doors escort far hiring history index jars ledge loft lun olt people pilot rainward roads roots second sedge sheets tair trade wonders"),
         (referees, "README annals atlas bell-sand cards company currents dancers devotions editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
-                   "index islands keth kings mills moth namar north orra painters rainward readings rusk school soundings teeth uplands wilds yaret year"),
+                   "index islands keth kings meridian mills moth namar north orra painters rainward readings rusk school soundings teeth uplands wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
