@@ -6,7 +6,7 @@
 
 ## DOS2 development status
 
-There is **no installable Divinity: Original Sin 2 — Definitive Edition campaign yet**. We’re adapting the tabletop edition to Game Master mode. The opening environment loaded in solo GM preparation, and a controlled actor’s position survived a save and reload. The first game build omitted the quest rules. The replacement package passed offline checks and awaits a fresh game test. Two-player movement, quest progression and timing for this opening remain unverified.
+There is **no installable Divinity: Original Sin 2 — Definitive Edition campaign yet**. We’re adapting the tabletop edition to Game Master mode. The opening environment loaded in solo GM preparation, and a controlled actor’s position survived a save and reload. The first package omitted the quest rules. With the corrected package, the game compiled all 422 authored lines both on campaign creation and after a preparation reload. Two-player movement, live quest progression, save continuity during play and actual duration remain unverified.
 
 ### Earlier technical rehearsals
 
