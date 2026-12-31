@@ -214,7 +214,16 @@ foreach ($row in $plan.placements) {
             $file=Read-VWResource "$seed/$level/$dir/$chest.lsf"
             $a=(Get-VWObject $file).Attributes
             if ($a['TemplateName'].Value -cne $chestTemplate) { throw 'Incorrect seed' }
-            if ($row.kind -eq 'item') { $template=$chestTemplate }
+            if ($row.kind -eq 'item') {
+                $template=$chestTemplate
+                # Override RewardSmall on each instance without changing the shared root.
+                $obj=Get-VWObject $file
+                if ($obj.Children.ContainsKey('InventoryList')) { throw 'Unexpected seed inventory' }
+                $list=[LSLib.LS.Node]::new()
+                $list.Name='InventoryList'
+                $list.Parent=$obj
+                $obj.AppendChild($list)
+            }
             elseif ($template -cnotin $plan.models.root) { throw 'Unknown root' }
         }
         default { throw 'Bad instance' }
@@ -228,6 +237,8 @@ foreach ($row in $plan.placements) {
     $tf['Scale'].Value=if ($row.kind -eq 'item') { [single]0.52 } else { [single]1.0 }
     $relative="$level/$dir/$($row.id).lsf"
     $copy=Get-VWObject (Save-VWResource $file $relative)
+    if ($row.kind -eq 'item' -and ($copy.Children['InventoryList'].Count -ne 1 -or
+        $copy.Children['InventoryList'][0].Children.Count)) { throw 'Lost empty inventory override' }
     $attr=$copy.Attributes
     $saved=$copy.Children['Transform'][0].Attributes
     if ($attr['MapKey'].Value -cne $row.id -or $attr['LevelName'].Value -cne $plan.level -or
@@ -252,30 +263,4 @@ $paths=@(foreach ($tree in $module,$public) {
     }
 })
 if ($paths.Count -ne 70) { throw "Unexpected package inventory $($paths.Count)" }
-# The CLI directory walker omits files below a .local ancestor. Supply the
-# enumerated relative paths directly to the same writer, with no extra tree.
-$pak="$work/inspection-only.pak"
-$divine="$Tools/Divine.exe"
-$build=[LSLib.LS.PackageBuildData]::new()
-$build.Version=[LSLib.LS.Enums.GameEnumExtensions]::PAKVersion('DivinityOriginalSin2DE')
-$build.Hash=$true
-$build.Compression='LZ4'
-if ($build.Version.ToString() -cne 'V13') { throw 'Unexpected package format' }
-foreach ($path in ($paths | Sort-Object)) {
-    $build.Files.Add([LSLib.LS.PackageBuildInputFile]::CreateFromFilesystem("$data/$path",$path))
-}
-$writer=[LSLib.LS.PackageWriterFactory]::Create($build,$pak)
-try { $writer.Write() } finally { $writer.Dispose() }
-$listing=@(& $divine -g dos2de -a list-package -s $pak | ForEach-Object { ($_ -split "\t")[0] })
-if ($LASTEXITCODE -or $listing.Count -ne $paths.Count -or (Compare-Object $paths $listing -CaseSensitive)) { throw 'List' }
-& $divine -g dos2de -a extract-package -s $pak -d "$work/readback" | Out-Null
-if ($LASTEXITCODE) { throw 'Extract' }
-$checks=foreach ($path in ($paths | Sort-Object)) {
-    $hash=(Get-FileHash -LiteralPath "$data/$path").Hash
-    if ((Get-FileHash -LiteralPath "$work/readback/$path").Hash -cne $hash) { throw "Readback $path" }
-    "$hash  $path"
-}
-[IO.File]::WriteAllLines("$work/SHA256SUMS",$checks)
-Write-Output "Verified $($paths.Count) inspection files. Engine collision, nav, lighting, minimap and story compile outstanding."
-Write-Output (Get-FileHash -LiteralPath $pak).Hash
-Write-Output $work
+& "$PSScriptRoot/pack.ps1" -Tools $Tools -data $data -work $work -paths $paths -Name inspection-only

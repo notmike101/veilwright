@@ -4,7 +4,7 @@
 
 ![High Wing, blocking study](views/house.png)
 
-For the detached native package, build requirements and evidence limits see [the offline import checkpoint](import.md).
+Start with the [editor preview results and next checks](native.md). The [detached import](import.md) prepares the editor inputs. Neither PAK is installable.
 
 ## From the apron to the breakfast table
 
@@ -51,4 +51,4 @@ Compare the [studio masters](props.png) against the [reconstructed exports](view
 
 With the [offline speech environment](../../docs/speech.md) already prepared for this checkout, run `python -B gm-only/opening/voicecheck.py` in that environment. It sends four newly assembled public observations from two synthetic outcomes to the local worker, tests one retry and removes only its own generated WAVs. The worker keeps local receipts. A subtitle result means that line has no audio. On the production workstation four presets rendered 4.93 seconds in 5.55 seconds including process startup, with one duplicate suppressed. This measures a batch. The proposed casting above still needs listening, pronunciation and delivery tests. No music, playback, microphone or player recording is involved.
 
-For the first native pass, verify prop scale and shaders, static collision, walkable ground, the two route heights and blind. Bind actions to committed turns before connecting any camera or audio. Test distinct audience receipts, a disconnected seat, stale retry and a reload on both outcomes with no repeated cue. Keep shared notifications and host audio disabled for private material. These offline tests establish neither native import nor multiplayer privacy, performance or save compatibility.
+For the next native pass, check individual prop scale and shaders, finish static collision and measure both route heights and the blind. Bind actions to committed turns before connecting any camera or audio. Test distinct audience receipts, a disconnected seat, stale retry and a reload on both outcomes with no repeated cue. Keep shared notifications and host audio disabled for private material. These offline tests establish neither native import nor multiplayer privacy, performance or save compatibility.

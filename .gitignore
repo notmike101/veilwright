@@ -96,6 +96,10 @@
 !/gm-only/opening/static.ps1
 !/gm-only/opening/test_goals.py
 !/gm-only/opening/import.md
+!/gm-only/opening/walk.ps1
+!/gm-only/opening/pack.ps1
+!/gm-only/opening/native.ps1
+!/gm-only/opening/native.md
 !/gm-only/scene.py
 !/gm-only/room-01.png
 !/gm-only/room-01b.png
