@@ -89,6 +89,8 @@ For original music, start with the Sound generator when available. Otherwise use
 
 ## Gates
 
+The [offline media check](media.md) covers packaging and extraction only.
+
 1. Prove a disposable, reversible host-to-player interaction, a subtitle and one packaged voice cue.
 2. Build a 20–30 minute playable slice with a custom room, at least two exits, a conflict that can be avoided and a later visible consequence. Save, quit and restore midway.
 3. Expand only after pairs can finish the slice without an editor, external chat or manual GM intervention. Test three independent routes, then time a full three-session run and a rollback.

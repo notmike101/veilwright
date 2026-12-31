@@ -32,6 +32,7 @@
 !/test/dialogue.py
 !/test/voices.py
 !/test/mailbox.py
+!/test/rejoin.py
 !/story/
 /story/*
 !/story/VeilwrightProbe.txt
@@ -47,3 +48,4 @@
 !/gm-only/continuity.py
 !/gm-only/check.py
 !/gm-only/reading.py
+!/gm-only/media.py

@@ -102,6 +102,8 @@ The integration targets Norbyte's **DOS2** extender version 60. The [upstream se
 
 ## Live acceptance procedure and recovery
 
+Before attempting a reconnect, [check the copied save against the campaign](rejoin.md). Stop if the required module declarations disagree.
+
 1. Obtain approval for the exact temporary extender install and an isolated local session. Inventory both game binaries, existing add-ons, relevant settings, saves and firewall rules first. Stop on conflicting files. Keep original campaigns, profiles and the previous native fixture untouched. Confirm isolation before opening a lobby. Use no outside players or relay.
 2. Verify the runtime actually loaded version 60. Enable only the new bridge in a fresh GM test campaign. With both instances closed for filesystem changes, link only a new dedicated `Osiris Data/Veilwright` directory to the physical project mailbox. Check both the resolved path and actual game read/write behavior. Never redirect the storage root. Keep the package and all test evidence private.
 3. Once a controlled test adventurer is ready, run `& $python bridge.py --mock` and wait for `armed`. Use a qualifying container. Match the request, reply and dispatch to the exact notification visible on that adventurer. Repeat in a clean test fixture using `& $python bridge.py`. Confirm the CPU path independently. No save or restart may intervene between use and display.
