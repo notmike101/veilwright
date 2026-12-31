@@ -68,12 +68,33 @@ foreach ($file in $originals) {
         $file.Extension -notin '.lsx','.lsf','.lsb','.txt','.dds','.patch','.bin','.data','.png') { throw "Unexpected seed $rel" }
     if ($rel -match '/(Items|Triggers)/|\.txt$|\.png$|/LightProbes/.*\.dds$|/WorldMap/') { continue }
     [void][IO.Directory]::CreateDirectory((Split-Path -Parent "$data/$rel"))
+    if ($rel -ceq "$level/meta.lsb" -or $rel -like "$level/LightProbes/*.lsf") { continue }
     [IO.File]::Copy($file.FullName,"$data/$rel")
 }
 foreach ($rel in "$level/Items","$level/Characters","$level/Triggers",$bank,
         "$public/RootTemplates","$public/Assets/Models","$public/Assets/Textures","$module/Story/RawFiles/Goals") {
     [void][IO.Directory]::CreateDirectory("$data/$rel")
 }
+# Rebuild the seed probe references before the native renderer writes the four DDS files.
+$night='88e8bb21-4974-4327-bbf1-fe508575a630'
+$meta=Read-VWResource "$seed/$level/meta.lsb"
+$meta.Regions['LevelData'].Attributes['LevelAtmosphere'].Value=$night
+[void](Save-VWResource $meta "$level/meta.lsb")
+$probes=@(Get-ChildItem -LiteralPath "$seed/$level/LightProbes" -Filter '*.lsf')
+if ($probes.Count -ne 1) { throw 'Expected one seed light probe' }
+$resource=Read-VWResource $probes[0].FullName
+$probe=Get-VWObject $resource
+$id=$probe.Attributes['MapKey'].Value
+if ($id -cne $probes[0].BaseName) { throw 'Probe identity mismatch' }
+$probe.Children['Transform'][0].Attributes['Position'].Value=[single[]]@(24,3,24)
+$capture=$probe.Children['CaptureDescriptions'][0].Children['CaptureDesc'][0].Attributes
+$capture['Atmosphere'].Value=$night
+$prefix="$level/LightProbes/${id}_${night}_"
+foreach ($kind in 'Diffuse','Specular') {
+    $capture["${kind}IBL"].Value="$prefix${kind}_RGB.dds"
+    $capture["${kind}AlphaIBL"].Value="$prefix${kind}_Alpha.dds"
+}
+[void](Save-VWResource $resource "$level/LightProbes/$id.lsf")
 foreach ($name in 'thumbnail','templateThumbnail','banner') {
     [IO.File]::Copy("$PSScriptRoot/cards/$name.png","$data/$level/$name.png")
 }

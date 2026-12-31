@@ -62,6 +62,32 @@ function Read-VWOpeningObject([string]$Relative) {
     }
     $rows[0]
 }
+$levelMeta=[LSLib.LS.ResourceUtils]::LoadResource("$data/$level/meta.lsb",$load).Regions['LevelData'].Attributes
+$atmosphere=$levelMeta['LevelAtmosphere'].Value
+if ($Compiled) {
+    $staged=[LSLib.LS.ResourceUtils]::LoadResource("$base/Data/$level/meta.lsb",$load).Regions['LevelData']
+    if ($atmosphere -cne $staged.Attributes['LevelAtmosphere'].Value) { throw 'Unexpected level atmosphere' }
+}
+$night=$atmosphere -ceq '88e8bb21-4974-4327-bbf1-fe508575a630'
+if (!$night -and $atmosphere -cne '73e03af9-7ab1-47a7-906b-a4e0362045ef') { throw 'Unknown atmosphere' }
+$probe='96f00771-4123-8e94-4ccc-baf2c5cff142'
+$probeObject=Read-VWOpeningObject "$level/LightProbes/$probe.lsf"
+$capture=$probeObject.Children['CaptureDescriptions'][0].Children['CaptureDesc'][0].Attributes
+if ($capture['Atmosphere'].Value -cne $atmosphere) { throw 'Probe atmosphere mismatch' }
+$probePaths=@()
+if ($night -or $Compiled) {
+    if ($night -and ($probeObject.Children['Transform'][0].Attributes['Position'].Value -join ',') -cne '24,3,24') {
+        throw 'Off-centre lighting probe'
+    }
+    foreach ($kind in 'Diffuse','Specular') {
+        foreach ($channel in 'RGB','Alpha') {
+            $field=if ($channel -eq 'RGB') { "${kind}IBL" } else { "${kind}AlphaIBL" }
+            $path="$level/LightProbes/${probe}_${atmosphere}_${kind}_$channel.dds"
+            if ($capture[$field].Value -cne $path) { throw "Stale probe reference $field" }
+            $probePaths+=$path
+        }
+    }
+}
 $controls=@($plan.placements|Where-Object kind -eq 'item')
 if ($controls.Count -ne 11) { throw 'Incomplete controls' }
 foreach ($control in $controls) {
@@ -149,13 +175,13 @@ if (!$map) { throw 'Missing native WorldMapMetaData region' }
 foreach ($axis in 'X','Z') {
     $span=if ($axis -eq 'X') { $map['WorldWidth'].Value } else { $map['WorldHeight'].Value }
     $centre=$map["World$axis"].Value
+    if ($null -eq $centre -or ($night -and ([math]::Abs($centre-24) -gt 0.01 -or [math]::Abs($span-28) -gt 0.01))) {
+        throw 'Unexpected map framing'
+    }
     if (!($span -gt 0) -or !($centre-$span/2 -le 12 -and $centre+$span/2 -ge 36)) { throw 'Map misses the playing area' }
 }
 if ($map['Width'].Value -ne 4096 -or $map['Height'].Value -ne 4096) { throw 'Render at 4096 square' }
-$probe='96f00771-4123-8e94-4ccc-baf2c5cff142'
-foreach ($channel in 'Diffuse_RGB','Diffuse_Alpha','Specular_RGB','Specular_Alpha') {
-    $paths+=Confirm-VWOutput "$level/LightProbes/$($probe)_73e03af9-7ab1-47a7-906b-a4e0362045ef_$channel.dds"
-}
+foreach ($path in $probePaths) { $paths+=Confirm-VWOutput $path }
 if (($paths | Sort-Object -Unique).Count -ne 77 -or $paths.Count -ne 77) { throw 'Unexpected native inventory' }
 $work=(New-Item -ItemType Directory -Path "$workRoot/rehearsal-$([guid]::NewGuid().ToString('N'))").FullName
 & "$PSScriptRoot/pack.ps1" -Tools $Tools -data $data -work $work -paths $paths -Name native-rehearsal

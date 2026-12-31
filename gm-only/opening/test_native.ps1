@@ -34,6 +34,26 @@ function Assert-VWRejected([string]$Reason,[switch]$Compiled) {
 }
 & "$scripts/native.ps1" -Import $Import -Phase2 $Phase2 -Python $Python
 Copy-Item -LiteralPath "$base/Data" -Destination "$run/.local/studio/data" -Recurse
+$level="$run/.local/studio/data/Mods/VWStage01_a6f7bf50-11c4-46d8-b3e2-e3f2ffdd936b/Levels/VW_A01"
+$probe=(Get-Item "$level/LightProbes/*.lsf").FullName
+$bytes=[IO.File]::ReadAllBytes($probe)
+$load=[LSLib.LS.ResourceLoadParameters]::FromGameVersion('DivinityOriginalSin2DE')
+$save=[LSLib.LS.ResourceConversionParameters]::FromGameVersion('DivinityOriginalSin2DE')
+$resource=[LSLib.LS.ResourceUtils]::LoadResource($probe,$load)
+$obj=$resource.Regions['Templates'].Children['GameObjects'][0]
+$attrs=$obj.Children['CaptureDescriptions'][0].Children['CaptureDesc'][0].Attributes
+if ($attrs['Atmosphere'].Value -ceq '88e8bb21-4974-4327-bbf1-fe508575a630') {
+    try {
+        $attrs['DiffuseIBL'].Value='stale.dds'
+        [LSLib.LS.ResourceUtils]::SaveResource($resource,$probe,$save)
+        Assert-VWRejected 'Stale probe reference DiffuseIBL' -Compiled
+        $obj.Children['Transform'][0].Attributes['Position'].Value=[single[]]@(0,0,0)
+        [LSLib.LS.ResourceUtils]::SaveResource($resource,$probe,$save)
+        Assert-VWRejected 'Off-centre lighting probe' -Compiled
+    } finally {
+        [IO.File]::WriteAllBytes($probe,$bytes)
+    }
+}
 Assert-VWRejected 'Unbound VW_Walk' -Compiled
 $manifest="$base/SHA256SUMS"
 $original=[IO.File]::ReadAllText($manifest)
