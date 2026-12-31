@@ -85,6 +85,17 @@
 !/gm-only/opening/views/cast.png
 !/gm-only/opening/views/workshop.png
 !/gm-only/opening/voicecheck.py
+!/gm-only/opening/bindings.py
+!/gm-only/opening/convert.py
+!/gm-only/opening/convert.md
+!/gm-only/opening/deck.py
+!/gm-only/opening/deck.md
+!/gm-only/opening/goals.py
+!/gm-only/opening/goals.md
+!/gm-only/opening/import.ps1
+!/gm-only/opening/static.ps1
+!/gm-only/opening/test_goals.py
+!/gm-only/opening/import.md
 !/gm-only/scene.py
 !/gm-only/room-01.png
 !/gm-only/room-01b.png
