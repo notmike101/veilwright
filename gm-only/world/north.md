@@ -102,6 +102,8 @@ The **Sisters** belong to no coast. The seven families who move deer over the hi
 
 ## Tair on the night shore
 
+[Chart the inlets](../../world/tair.svg) · [Spend a season on the island boat](inlets.md#a-turn-of-fifty-days) · [Visit Olu](inlets.md#a-town-you-can-lose-in-one-night)
+
 ### The country under the horizon
 
 The first time the sun goes round instead of down, visitors tend to sit up to watch it. The second time, they start begging for a room with a door.
@@ -126,7 +128,7 @@ Before Table Year 161 a family at Owit could buy a debtor's labour for the remai
 
 The **Agreement of Oars** followed the burning of Lun in 263. Each inlet keeps six swift boats ready and sends a captain to Naul at the return of the sun. The five elect one **First Oar** to command all thirty crews until the next election. A crew can refuse an order in home waters by beaching its boat and staying aboard until the inlet has heard the reason. Last time this happened, a captain's husband built a house round the boat.
 
-Ashore the people who keep an inlet supplied with light choose its judges. Each working bed gets a voice. An empty stretch of rock can change hands for a song. Once a breeding shell takes hold, its owner gains a share in government. Divers earn a portion of each harvest and the right to settle young shells on bare rock between the marked beds. A rich family can afford to wait through ten seasons of failure. A hired diver with children needs an income this winter.
+Ashore the people who keep an inlet supplied with light choose its judges. Each working bed gets a voice. An empty stretch of rock can change hands for a song. Once a bed can show it has breeding stock, its people have a share in government. At [Owit](inlets.md#put-down-a-bed) that takes four good summers and a spring inspection. Owners and workers agree on a single elector. Divers earn a portion of each harvest and the right to settle young shells on bare rock between the marked beds. A rich family can afford to wait through ten seasons of failure. A hired diver with children needs an income this winter.
 
 A judge sits with two neighbours of the accused. Both must hear their neighbour's own account repeated accurately before the judge can give a sentence. An admitted theft commonly costs a season working for the injured house. The old life debts survive only in songs. For a killing the court can put a person ashore under guard at another inlet for good. The receiving house takes the offender's boat share against the cost of keeping watch. Lun has been asking for the same protection for Annen prisoners taken in summer. They are currently held on the fleet's drying islands until someone pays for passage home.
 

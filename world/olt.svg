@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 910" width="1500" height="910" role="img" aria-labelledby="title desc">
+<title id="title">Seven markets · the lower Olt</title><desc id="desc">River diagram with north at the top. Follow the westbound current from Soot on the right to three mouths of the Keth on the left. A ridge path bypasses both sets of rapids between Mallow and Tack. A second high route goes from Ulet to Pel. The lower panel gives direction, bank and timing.</desc>
+<defs>
+ <pattern id="grass" width="54" height="35" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path d="M8 14 5 6M9 14 13 4M37 29 34 22M38 29 42 21" fill="none" stroke="#705931" stroke-width="1.7" opacity=".35"/></pattern>
+ <pattern id="hill" width="42" height="27" patternUnits="userSpaceOnUse"><path d="m2 17 10-11 10 11M19 24l8-8 9 8" fill="none" stroke="#877949" stroke-width="2"/></pattern>
+ <pattern id="clay" width="8" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M2 0v13" stroke="#b25131" stroke-width="4"/></pattern>
+ <g id="town"><circle r="11" fill="#f9e5bb" stroke="#213e39" stroke-width="3"/><circle r="5" fill="#9d3d2a"/></g>
+ <g id="waves" stroke="#fff4df" fill="none" stroke-width="3"><path d="M-13-9l6 4 7-5 7 5 6-4M-13 0l6 4 7-5 7 5 6-4M-13 9l6 4 7-5 7 5 6-4"/></g>
+ <path id="course" d="M1470 275C1410 250 1390 337 1338 314S1300 283 1260 299C1210 321 1296 447 1184 458S1149 306 1077 305C1032 304 1001 357 937 346S851 361 825 410Q808 439 777 411C731 371 800 305 715 320S667 387 622 366S589 274 535 283C476 292 515 366 453 397S379 360 338 395S318 471 232 437Q173 418 153 430T30 443"/>
+ <style>text{font:22px Georgia,serif;fill:#273c34}.heading{font:bold 36px Georgia,serif}.town{font:bold 26px Georgia,serif;paint-order:stroke;stroke:#f6e8c7;stroke-width:6px}.note{font:18px Arial,sans-serif}.tag{font:bold 17px Arial,sans-serif;letter-spacing:1px;fill:#8a3528}.road{fill:none;stroke:#a5442a;stroke-width:5;stroke-dasharray:9 6}.river{fill:none;stroke:#25767c;stroke-width:15;stroke-linejoin:round}.water{fill:#1e6369;font:italic 23px Georgia,serif}.white{fill:#faf1cc}.scale{font:19px Arial,sans-serif;fill:#f5c288}.pin{stroke:#614732;stroke-width:2;fill:none}</style>
+</defs>
+<rect width="1500" height="910" fill="#f6e8c7"/>
+<path d="M30 103H1470V665H30Z" fill="#e8d8ae" stroke="#9e7e4a" stroke-width="2"/>
+<text x="42" y="62" class="heading">The seven markets</text><text x="435" y="58" class="tag">LOWER OLT    /    410</text>
+<text x="1450" y="58" text-anchor="end" class="note">Start at the right. Numbers count kilometres downstream from Soot.</text>
+<path d="M31 130Q170 243 303 177T621 176Q714 214 871 118H31M33 480Q347 508 433 438T798 510L936 665H31Z" fill="#c6cd9b"/>
+<path d="M31 130Q170 243 303 177T621 176Q714 214 871 118H31M33 480Q347 508 433 438T798 510L936 665H31Z" fill="url(#grass)"/>
+<path d="M1023 275Q1232 108 1468 173V105H1023Z M1062 665 1030 489 921 455 846 555 817 665Z" fill="url(#hill)" opacity=".58"/>
+<path d="M754 108Q824 163 788 250L747 238 684 107Z M843 105 892 258 984 235 949 106Z" fill="#d0ba83" opacity=".6"/>
+<path d="M105 352Q129 296 173 332T237 316C271 267 201 256 202 292" fill="none" stroke="#819a89" stroke-dasharray="12 5" stroke-width="8"/>
+<path d="M747 288Q766 299 769 320L833 265 794 242Z M776 344Q779 376 797 381L834 300Z" fill="url(#clay)"/>
+<path d="M246 664Q245 610 279 553Q248 515 232 437M279 553Q194 519 153 430M279 553Q122 578 79 442" class="river"/>
+<path d="M1184 458Q1241 525 1160 585L1120 665M937 346Q915 264 944 204L930 104" class="river"/>
+<use xlink:href="#course" fill="none" stroke="#faf2d9" stroke-width="40"/>
+<use xlink:href="#course" fill="none" stroke="#195a62" stroke-width="33"/>
+<use xlink:href="#course" fill="none" stroke="#297a7f" stroke-width="24"/>
+<path d="m421 392-12 7 14 5m287-78-10 10 14 1m292-3-14 11 16 1m163 98-14-1 4 13" fill="none" stroke="#fff2c8" stroke-width="4"/>
+<path d="M1260 280Q1184 181 1077 288M715 301Q613 194 487 217T326 381" class="road"/>
+<use xlink:href="#waves" x="1242" y="372"/><use xlink:href="#waves" x="1102" y="376"/>
+<g>
+<use xlink:href="#town" x="1416" y="284"/><use xlink:href="#town" x="1260" y="279"/><use xlink:href="#town" x="1076" y="286"/><use xlink:href="#town" x="938" y="365"/><use xlink:href="#town" x="718" y="299"/><use xlink:href="#town" x="535" y="302"/><use xlink:href="#town" x="326" y="383"/><use xlink:href="#town" x="232" y="457"/><use xlink:href="#town" x="154" y="451"/><use xlink:href="#town" x="79" y="465"/><use xlink:href="#town" x="279" y="553"/>
+</g>
+<text x="1453" y="221" text-anchor="end" class="town">Soot</text><text x="1453" y="245" text-anchor="end" class="tag">0</text>
+<text x="1225" y="233" class="town">Mallow</text><text x="1273" y="263" class="tag">VII · 54</text>
+<text x="1066" y="238" text-anchor="end" class="town">Tack</text><text x="1066" y="263" text-anchor="end" class="tag">VI · 114</text>
+<text x="946" y="400" class="town">Braid</text><text x="946" y="425" class="tag">V · 168</text>
+<text x="700" y="257" class="town">Ulet</text><text x="700" y="279" class="tag">IV · 224</text>
+<text x="535" y="342" class="town" text-anchor="middle">Moth</text><text x="535" y="364" class="tag" text-anchor="middle">III · 282</text>
+<text x="258" y="311" class="town">Pel</text><text x="253" y="337" class="tag">II · 342</text>
+<text x="246" y="482" class="town">Horn</text><text x="262" y="507" class="tag">I · 384</text>
+<text x="152" y="482" class="town" text-anchor="middle">Kiln</text><text x="130" y="507" class="tag">402</text>
+<text x="42" y="530" class="town">Hands</text><text x="50" y="555" class="tag">420</text>
+<text x="304" y="569" class="town">Nask</text><text x="314" y="592" class="note">52 km from Hands</text>
+<text x="299" y="638" class="water">The Keth</text>
+<text x="881" y="168" class="water">Sap</text>
+<text x="808" y="298" class="note">Last span</text><path class="pin" d="M905 302 944 330"/>
+<text x="1358" y="386" class="water">Olt</text><text x="401" y="457" class="water">Olt</text>
+<text x="1253" y="536" class="water">Arem</text>
+<text x="1177" y="593" class="town">The Udders</text><text x="1179" y="620" class="note">18 km up the tributary</text>
+<g text-anchor="middle"><text x="1176" y="171" class="tag">NORTH TRACK</text><text x="1176" y="196" class="note">26 km · huts halfway</text><path d="M1160 239V223l12-9 12 9v16Z" fill="#93452e" stroke="#f6e8c7" stroke-width="3"/>
+<text x="539" y="164" class="tag">OLD BACK</text><text x="539" y="190" class="note">90 km · five days on foot</text></g>
+<text x="1267" y="414" class="tag">DRY TONGUE</text><text x="1267" y="437" class="note">62–70</text>
+<text x="1082" y="467" class="tag" text-anchor="end">SPINDLES</text><text x="1082" y="490" class="note" text-anchor="end">98–106</text>
+<text x="1158" y="411" class="tag">84</text>
+<text x="775" y="212" class="tag">CLAY CUTS</text><text x="775" y="234" class="note">3 km north</text>
+<text x="63" y="218" class="water">Broad Hook</text>
+<path d="M1050 301C1045 274 972 293 985 321Q989 332 1004 328" fill="none" stroke="#819a89" stroke-dasharray="8 4" stroke-width="6"/>
+<path class="pin" d="M1010 287 1004 263"/>
+<text x="976" y="198" class="water">The Ear</text><path class="pin" d="M995 205 985 268 1004 263"/>
+<text x="57" y="378" class="tag">TO BRIDE</text><path d="M146 395H52l14-10m-14 10 14 10" fill="none" stroke="#8a3528" stroke-width="3"/>
+<path d="m1412 133-15 45 15-8 15 8Z" fill="#213e39"/><text class="tag" x="1412" y="125" text-anchor="middle">N</text>
+<rect x="30" y="683" width="1440" height="200" fill="#163f41"/>
+<text x="58" y="722" class="scale">WITH THE WATER   /   WEST</text><text x="58" y="761" class="white">8–12 moving days to Hands</text>
+<text x="58" y="798" class="white">Load a deep boat at Tack below the rapids.</text>
+<text x="58" y="839" class="white">Dry trail north of Moth. No ford.</text>
+<text x="554" y="722" class="scale">AGAINST THE WATER   /   EAST</text><text x="554" y="761" class="white">20–30 moving days to Soot</text>
+<text x="554" y="798" class="white">The Sap enters on the north.</text><text x="554" y="839" class="white">Leave the Olt at Tack for the high track.</text>
+<text x="1031" y="722" class="scale">MARKS ON THE WATER</text>
+<use xlink:href="#town" x="1044" y="758"/><text x="1075" y="765" class="white">Landing on the side shown</text>
+<use xlink:href="#waves" x="1044" y="797"/><text x="1075" y="802" class="white">Rapids</text>
+<text x="1030" y="842" class="white">I to VII · old market sites</text>
+<text x="1440" y="867" class="scale" text-anchor="end">River chart · schematic</text>
+</svg>

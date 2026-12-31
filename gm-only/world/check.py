@@ -37,17 +37,19 @@ def check(root):
     referees = root / "gm-only/world"
     pages = {}
     anchors = {}
+    dated = {"doors", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft"}
     for shelf, names in (
-        (players, "README aloa atlas bluff devotions doors far hiring history index people pilot rainward roads second trade wonders"),
-        (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes "
-                   "index islands namar north orra rainward readings soundings uplands wilds yaret year"),
+        (players, "README aloa atlas awning bluff cuff danel devotions doors escort far hiring history index ledge loft lun olt people pilot rainward roads roots second sedge sheets tair trade wonders"),
+        (referees, "README annals atlas bell-sand cards company currents dancers devotions editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
+                   "index islands keth kings mills moth namar north orra painters rainward readings rusk school soundings teeth uplands wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
         for page in sorted(expected):
             body = page.read_text(encoding="utf-8")
-            if shelf == players and page.stem in {"doors", "aloa", "bluff", "pilot", "second"}:
+            if shelf == players and page.stem in dated | {"pilot"}:
                 assert "](" not in body and "https:" not in body, page
+            assert r"\n\n" not in body, page
             pages[page] = body
             count = 0
             for number, line in enumerate(body.splitlines(), 1):
@@ -63,9 +65,29 @@ def check(root):
             else:
                 assert re.search(r"GM |referee", body.split("\n\n", 2)[1], re.I), page
 
+    # This directory card is safe to share without opening the present-day atlas.
+    sheet_links = re.findall(r"\]\(([^)]+)\)", pages[players / "sheets.md"])
+    assert sorted(sheet_links) == sorted(name + ".md" for name in dated)
+
+    # Route times in the rival boatmen's accounts must still add up to the survey.
+    legs = re.findall(r"^\| (\d+) to (\d+) \|[^|]+\| ([0-9–]+) \| ([0-9–]+) \|",
+                      pages[players / "olt.md"], re.M)
+    assert [a for a, _, _, _ in legs] == ["0", "54", "114", "168", "224", "282", "342"]
+    assert [b for _, b, _, _ in legs] == [a for a, _, _, _ in legs[1:]] + ["420"]
+    survey = next(row for row in pages[referees / "forest.md"].splitlines()
+                  if row.startswith("| The Mouths,"))
+    diagram = (players / "olt.svg").read_text(encoding="utf-8")
+    for direction, totals in ((2, (8, 12)), (3, (20, 30))):
+        costs = [leg[direction].split("–") for leg in legs]
+        assert tuple(sum(int(pair[i]) for pair in costs) for i in (0, -1)) == totals
+        span = "–".join(map(str, totals))
+        assert span + " days" in survey.split("|")[direction]
+        assert span + " moving days" in diagram
+
     charts = {players / "orvel.svg", players / "routes.svg",
-              players / "wide.svg", players / "crossing.svg"}
-    assert set(players.rglob("*.svg")) == charts
+              players / "wide.svg", players / "crossing.svg", players / "tair.svg",
+              players / "olt.svg", referees / "market.svg"}
+    assert set(players.rglob("*.svg")) | set(referees.rglob("*.svg")) == charts
     for chart in charts:
         tree = ElementTree.parse(chart)
         if chart.name == "wide.svg":
@@ -84,6 +106,8 @@ def check(root):
                 "https://www.dndbeyond.com/resources/2037-the-forgotten-realms",
                 "https://marketplace.dndbeyond.com/settings/eberron-rising-from-the-last-war",
                 "https://www.dndbeyond.com/sources/dnd/paitm",
+                "https://pubmed.ncbi.nlm.nih.gov/26774785/",
+                "https://www.washington.edu/news/2018/04/03/bowhead-whales-the-jazz-musicians-of-the-arctic-sing-many-different-songs/",
                 "https://oceanservice.noaa.gov/facts/upwelling.html",
                 "https://eros.usgs.gov/earthshots/oxbow-lakes",
                 "https://www.metmuseum.org/art/collection/search/545194",

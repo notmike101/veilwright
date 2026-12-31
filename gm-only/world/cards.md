@@ -2,7 +2,7 @@
 
 **GM only · Setting spoilers.** [Find a person](index.md) · [Public book](../../world/README.md) · [Who moves while you sleep](year.md) · [Earlier centuries](annals.md)
 
-Take one card and open the link in its first line. Read aloud only the description or quoted lines you choose. The public directory is safe to share for the current year. People playing an earlier year can learn what becomes of their neighbours there. Hand over a single loose sheet for [Twelve Doors](../../world/doors.md), [Yaret in 214](../../world/second.md), [Aloa in 306](../../world/aloa.md), [the Hesh in 384](../../world/bluff.md) or [the reef crossing](../../world/pilot.md). All five sheets stand alone.
+Take one card and open the link in its first line. Read aloud only the description or quoted lines you choose. The public directory is safe to share for the current year. People playing an earlier year can learn what becomes of their neighbours there. Hand over a single loose sheet for [Twelve Doors](../../world/doors.md), [Mallow in 201](../../world/awning.md), [Old Teeth in 201 or 206](../../world/loft.md), [Yaret in 214](../../world/second.md), [Pela in 232](../../world/escort.md), [Lun in 263](../../world/lun.md), [Aloa in 306](../../world/aloa.md), [Danel in 306](../../world/ledge.md), [the Hesh in 384](../../world/bluff.md) or [the reef crossing](../../world/pilot.md). Each sheet stands alone.
 
 ## A street of your own
 
@@ -41,6 +41,19 @@ Stay near Ith Under or [follow a sound](annals.md#the-road-where-it-cries). **Re
 **Ossul, summer 41 of 410.** [A bunk at the baths](rainward.md#the-bath-yard). Five buttons a day for a bunk and three meals. For three nights Iru can exchange shelter for an hour carrying clean things. Two buttons for the boat across the cup, fifteen to take it alone. The [north caves](rainward.md#the-north-horn) lie 2 km over the water or 9 round. Ask what the visitors did on the boat in and who might have watched.
 
 **Turn down the job** and go to [the matinee](rainward.md#the-play-in-the-surf), or take a boat south and try growing a garden in Poru. **Come back after a winter** and ask to see [the last scene again](rainward.md#next-spring). Work out who had the means to put the company up. The person who feeds a troupe all winter can ask for a different ending.
+
+## When someone comes back
+
+Set out one familiar thing. Give someone else a hand on it. If you kept no record of an absence, take the question in the middle to whoever has the strongest memory of home. Either answer gives you a place to play.
+
+| Put on the table | Ask before anyone speaks | Start again here |
+| --- | --- | --- |
+| [The two ends of a bed, Lun, 263](rusk.md#lun-in-263) | Who made room for it? Who still owed a morning? | [The gardens, 276](rusk.md#thirteen-winters). Put the newcomer at the narrow end of the lane. The child knows a word the grown people have lost |
+| [A house chain, Sedge Mile](mills.md#money-in-the-water) | In which street did the family spend the winter? | [A carter with his first horse, 416](mills.md#the-long-absence). His best prospect for work depends on the address. Let a passenger pay to be taken the old way |
+| [A printer’s block, Danel](painters.md#the-two-offers) | Where did the first dozen go? | [A sitting, 417](painters.md#sit-still-for-me). Give the sitter one copy people have handled so often the sky is gone. Ask for the name that went with it |
+| [A shore bed, Owit](inlets.md#put-down-a-bed) | Did anything settle in it? | [The crane, 420](inlets.md#one-morning-in-420). Start with a load in the air. Who has the right to let it down? |
+| [The school key, Cuff](school.md#the-first-winter-below-the-roof) | Who paid to have a light at night? | [The breakfast table, 435](school.md#the-first-winter-below-the-roof). Give the grown pupils one more sum. Does the hand that works it own the room? |
+| [A cart wheel, Ulet](keth.md#where-the-clay-begins) | Did the watchers get their pay in bad weather? | [The winter share](keth.md#where-the-clay-begins). Lay out a wheel without its bed and listen to the people who have a use for each. On a return years later find the first watcher who no longer needs the work |
 
 ## Make a year pass
 

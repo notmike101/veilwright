@@ -1,6 +1,6 @@
 # Veilwright
 
-**[Start with Across the Istra Sound](world/README.md)**, the original setting sourcebook and atlas. The entire reader’s guide is safe for players. If you plan to play, stay in the guide or read [what to expect at the table](docs/players.md).
+**[Start with Across the Istra Sound](world/README.md)**, the original setting sourcebook and atlas. The guide is safe for players in Table Year 410. Playing in an earlier year? Open only your [traveller’s sheet by place and year](world/sheets.md). The modern atlas and histories reveal what happens later. For the current campaign, read [what to expect at the table](docs/players.md).
 
 **For human referees · [Current campaign design](gm-only/README.md#current-campaign-design) contains major spoilers.** The complete working tabletop edition is published here. It gives a referee the manuscript, alternate routes, encounter notes and continuity checks for two adventurers. The plan budgets three eight-hour days. **24 hours is a design target.** A full timed playthrough is still needed.
 

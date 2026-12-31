@@ -37,6 +37,18 @@ Run at least three geographically separate starts and two periods. Include an en
 
 [Read the scores, trial accounts, revisions and remaining limits](readings.md).
 
+## A second survey
+
+[Reader evidence for the fieldbook](field-notes.md) includes the frozen editions, the failed cases and what changed.
+
+One reader could retire on a war road but could barely start without tools. Another could pay the last rent yet miss the first deposit. Several found two excellent examples of a thing and no evidence for it in their chosen town. The [first reading reports](readings.md) leave the numerical result attached to those samples.
+
+For this pass three new readers began without the score sheet. They wanted to follow a buried river road, replace a founder after a quarter century and find a place where the usual charming traveller would be unwelcome. They found a great many cases in which we had paid for a building and forgotten the teacher. They also noticed how often a delightful stranger appears, an audience gathers and the household gets the last joke. A book in which that happens everywhere has only one country.
+
+Take a place **by name**. Follow somebody else's directions to it. Lose the work there, or the person who made it interesting. Read at least one chapter further than you need to for the next session. Can you look forward to a return in a different occupation? Can you remember whose children live there and why one of them might want the whole place gone? When it fails, identify the house, season or stretch of road. Keep that failure even if the same test works at every other place in the book.
+
 ## Notes at the edge of the map
 
 Three outside observations informed [Namar](namar.md). A wind moving surface water offshore can bring nourishing deep water up, a reason to put a coast's wage earners at the mercy of a change in the catch. See [NOAA on upwelling](https://oceanservice.noaa.gov/facts/upwelling.html). The bend at Veh follows the formation of a cut and a stranded loop in the [USGS Mamoré observations](https://eros.usgs.gov/earthshots/oxbow-lakes). For the dish at Keel the question was how a moment of public history might survive beside a missed shift. The [Met's account of a work register](https://www.metmuseum.org/art/collection/search/545194) gives a striking instance. All words on the dish, dates, households, rates and consequences in Orvel are invented.
+
+The [winter descent](inlets.md#the-great-descent) owes two questions to observation at sea. How much daylight does a creature need to change depth? In the polar night, changes in moonlight can suffice, as reported in [Last and colleagues on the vertical movement of zooplankton](https://pubmed.ncbi.nlm.nih.gov/26774785/). Could a sound filling a stretch of sea be peculiar to a single winter? [The University of Washington's account of the Fram Strait study](https://www.washington.edu/news/2018/04/03/bowhead-whales-the-jazz-musicians-of-the-arctic-sing-many-different-songs/) describes variation in bowhead song between years. The yards and their young, the scarlet swimmers and the light beds are inventions. No recording is needed.
