@@ -91,12 +91,39 @@ Readback is specific to these single-shape DE outputs. It compares float32 posit
 [bullet-manifest]: https://deb.debian.org/debian/pool/main/b/bullet/bullet_3.24+dfsg-2.dsc
 [bullet-license]: https://github.com/bulletphysics/bullet3/blob/3.24/LICENSE.txt
 
-## Next isolated editor pass
+## Native rehearsal on 2026-12-31
 
-1. Only with separate authorization, use a clean editor workspace with no matching module or active saves. Preserve the earlier studio separately. Copy this edition's Data into the empty physical `.local/studio/data` in that workspace. Follow the [project link and cleanup procedure](../native.md). Do not run the old tile writer. The card PNGs are already in the level. The seed grids in the working tree are strictly for initial editing.
-2. Stage just the two verified `.bullet` sources under the disposable project's `Public/<module>/Assets/Physics` directory. Import them separately in Resource Manager, allow the editor to cook them, and verify the resulting `.bin` geometry. Never prepopulate an editor test with the offline `.bin` files. Keep the central opening and stair profile. Avoid one convex hull. Inspect each resulting physical resource and bind to its target above. The [compiled check](native.ps1) expects individual PhysicsBank records in the module's existing asset bank. Its expected `Assets/Physics/<name>.bullet` source field and adjacent SEBD `.bin` payload follow local Shared references. Verify the editor's actual output conventions before accepting them. If formats or paths differ, inspect and update the allowlist against observed outputs. Never rename geometry into a physics file or use a different PhysX version to satisfy this check.
-3. Check materials, blade orientation, handle reach and both stair heights. Regenerate all lighting probes. Use full AI generation and the **AI panel's Save** for AI, material, navigation portals and vision. Save the level. Render [the actual 4096-square map](cards.md) from final bounds. Generate story definitions, build and reload with zero diagnostics. Close editor and detach. Preserve the fresh outputs. If saving changed other resources, inspect those differences before packaging.
-4. Use `& ./gm-only/opening/native.ps1 -Import $import -Phase2 ../phase2 -Python $python -Compiled`. The untested compiled route checks registrations, the expected local cook format, native story readback, fresh grids, map and lighting and the 77-entry allowlist. Treat serialization or naming differences as a review stop. The editor must supply real outputs before this can succeed. Inspect the new game-side scene cache before accepting any playable build.
+This rehearsal used production tree f72d8be with the minimap region correction in [native.ps1](native.ps1). The earlier failed picker attempt describes a different build. The successful path used the official command-line cooker and two explicit bank records. No OBJ, DAE or GR2 file went through the physics picker.
+
+### Reproduce the detached build
+
+1. Under approved isolation, copy the candidate Data into a new, empty physical `.local/studio/data` in a disposable workspace. Preserve the pristine import, cards, bindings, goals, tools and Cook inputs separately. Do not run the old tile writer or reuse a live module UUID in someone else's campaign.
+2. Copy just the two verified Bullet files to the new module's `Public/<module>/Assets/Physics` folder. Run the pinned utility with `-i` on that folder, then run `cook.py $inputShells --verify $physics` with the new folder as `$physics`. Stop on any discrepancy. The two SEBD outputs matched all 2,034 vertices and 4,028 oriented triangles.
+3. Use LSLib's DE load/save settings on the detached copy. Create one LSF per ID in `Public/<module>/Content/Assets/[PAK]_VWStage01/<ID>.lsf`. In region and node `PhysicsBank`, add one child `Resource`. For stem `Public/<module>/Assets/Physics/<name>`, use ID (type 22), Localized False (19), Name (23), SourceFile `<stem>.bullet` (30) and Template `<stem>` (22). Set the matching root's empty PhysicsTemplate to that ID. Read both records back. Keep the sibling `.bin` at the same stem. The bullet sources stay outside the PAK.
+
+| Name | PhysicsTemplate | WalkOn |
+| --- | --- | --- |
+| VW_Walk | `b5ecd0c4-fa77-4d8d-af5d-c0d16d22fe13` | true |
+| VW_Barriers | `9052d0f6-c217-4343-b4a3-5dc2414e7602` | false |
+
+4. Follow the [scoped link and cleanup procedure](../native.md). In DE editor 3.6.51.9303 the AI overlay showed the elevated walk area and blocked footprints. Full AI generation reported 169 ms, vision 54 ms and material 7 ms. Explicitly save the AI panel and level. Verify navigation portals and all four regenerated light-probe channels. Use World Map Renderer → Use Level → Render All at 4096 square. The 268-byte LSB exposes `WorldMapMetaData` as the region. Its X/Z centre was (30.26828, 30.41129) with a 68.46343 m span. Check camera coverage separately.
+5. Generate definitions and build story (Ctrl+F7). Require editor reload. After exit and unlinking, run `& ./gm-only/opening/native.ps1 -Import $import -Phase2 ../phase2 -Python $python -Compiled`. The compiled goal matched 422 lines including 11 control IDs and 14 use events. Both editor and preparation story compilers reported zero errors and warnings. Other editor warnings about serialization, CUDA cloth and source paths remain separate. The 77-file readback passed and rebuilding the detached copy produced a byte-identical PAK. In a separate throwaway copy, replacing the LSB region name with the same-length `OtherMapMetaData` stopped packaging with `Missing native WorldMapMetaData region`. Only a checked rehearsal payload may enter a disposable trial. Never install the inspection build.
+
+### Evidence and limits
+
+| Artifact | Observed value |
+| --- | --- |
+| Module version and grid | 268435456, 130 × 130, 544 bytes, SHA-256 `DF447D79C7DAAB4678AE05227899DF29781869E558C802E43B5D122AD2B0EFC2` |
+| Rehearsal PAK built 13:22:51 Central | 14,041,448 bytes, SHA-256 `433AFA6A08867FBC1D8A201169C5F373986CFE75F856501195F681650281FCD3` |
+| Fresh preparation scene cache saved 13:33:25 Central | `VW_A01_e9124fbf-a0a2-71e3-f0ef-f37a955ddd3c.lsf`, 23,506 bytes, SHA-256 `F34424D5ED6F6B94D7E915CD65F9E4449C46F35CAF25E9CB1AA1CA2A6ABCD91D` |
+
+One muted DOS2 DE 3.6.117.3735 instance loaded the new scene twice in Prepare Campaign. The first scene load at 13:31:02 to explicit save took 143 seconds including UI inspection and pauses. A possessed civilian reached the foot of the stairs, stood on the steps, operated the upper lever visibly and returned to the deck by ordinary movement. The lever returned to rest. This is no evidence of an accepted player turn. Check the player predicate and committed flags separately.
+
+After moving back onto the steps, releasing control, saving, returning to the main menu and loading the same campaign and scene, the actor was still on the stairs. A second possessed civilian reached a lower tread while the first remained in place. In the before and after level caches, read each Character's Translate in X/Y/Z metres. A retained (29.378857, 1.25, 18.743423). B moved from (23.15, 0.48, 23.66) to (28.988434, 0.5, 17.702185). Both remained distinct. No GM relocation or reset was used.
+
+**Hold for correction and retest.** The camera initially showed empty ground on both loads. Clicking the small minimap cluster found the set. Fix the initial focus, washed-out ground and small overhead preview. Compare saved Y against the highest walk triangle at local (X − 24, Z − 24). Tops were 1.0015 m and 0.3135 m respectively, leaving +0.2485 m and +0.1865 m differences. Check native cell samples, actor origin and visible soles from the side before changing the steps. Do not infer clipping or clearance from endpoints. Recheck rail and post contact, the alternate exit and the narrow landing with two actual adventurers.
+
+No multiplayer lobby was opened. This measures no player campaign time. Prepare Campaign rewrote the shared level cache and cleared temporary compiler files on exit even with a new profile. Back those up before launch, copy the saved campaign and fresh compiler evidence privately before quitting, and compare against the complete original inventory after restoration. Never reuse this moved-actor cache as the launch state for fresh players.
 
 ## Two-avatar acceptance on the exact compiled revision
 

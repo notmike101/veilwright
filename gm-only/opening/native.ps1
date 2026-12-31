@@ -129,7 +129,8 @@ foreach ($part in 'Ai/aigrid.data','Ai/materialgrid.data','Ai/navigationPortals.
 $dds=[IO.File]::ReadAllBytes("$data/$level/WorldMap/MiniMap.dds")
 if ($dds.Length -lt 128 -or [Text.Encoding]::ASCII.GetString($dds,0,4) -cne 'DDS ' -or
     [BitConverter]::ToUInt32($dds,12) -ne 4096 -or [BitConverter]::ToUInt32($dds,16) -ne 4096) { throw 'Invalid minimap DDS' }
-$map=[LSLib.LS.ResourceUtils]::LoadResource("$data/$level/WorldMap/MiniMap.lsb",$load).Regions['root'].Attributes
+$map=[LSLib.LS.ResourceUtils]::LoadResource("$data/$level/WorldMap/MiniMap.lsb",$load).Regions['WorldMapMetaData'].Attributes
+if (!$map) { throw 'Missing native WorldMapMetaData region' }
 foreach ($axis in 'X','Z') {
     $span=if ($axis -eq 'X') { $map['WorldWidth'].Value } else { $map['WorldHeight'].Value }
     $centre=$map["World$axis"].Value
