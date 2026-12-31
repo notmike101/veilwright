@@ -12,7 +12,7 @@ def check(root):
     anchors = {}
     for shelf, names in (
         (players, "README atlas history index people roads trade wonders"),
-        (referees, "README atlas bell-sand currents forest frontiers index islands north uplands year"),
+        (referees, "README atlas bell-sand currents editorial forest frontiers index islands north uplands year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
@@ -40,6 +40,12 @@ def check(root):
     links = 0
     for page, body in pages.items():
         for link in re.findall(r"\]\(([^)]+)\)", body):
+            if page == referees / "editorial.md" and link in {
+                "https://www.dndbeyond.com/resources/2037-the-forgotten-realms",
+                "https://marketplace.dndbeyond.com/settings/eberron-rising-from-the-last-war",
+                "https://www.dndbeyond.com/sources/dnd/paitm",
+            }:
+                continue
             path, _, anchor = link.partition("#")
             target = (page.parent / path).resolve() if path else page
             assert target in pages or target in charts, (page, link)

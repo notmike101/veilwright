@@ -1,6 +1,6 @@
 # Orvel · Referee guide
 
-**GM only · Setting spoilers.** [Reader’s guide](../../world/README.md) · [Referee atlas](atlas.md) · [Regional volumes](README.md#the-referees-shelf)
+**GM only · Setting spoilers.** [Reader’s guide](../../world/README.md) · [Referee atlas](atlas.md) · [Editorial roadmap and tests](editorial.md) · [Regional volumes](README.md#the-referees-shelf)
 
 ## The referee's shelf
 
