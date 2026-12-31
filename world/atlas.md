@@ -40,6 +40,8 @@ On the old [inner chart](orvel.svg) the red road ends at the outer harbour. The 
 
 ### The empty stretch on the chart
 
+![Roads, boat towns and landings around the 410 crossing, with distances to the horse country](crossing.svg)
+
 The eastern road beyond Ossen is a string of sovereignties about as wide as a water trough. At **Last Pump** a Sair rider has to leave the blue sash on a peg. The old spear villages pool their young stock at **Colt Fair** for the entire winter, sending one outrider per twenty animals. Herding is open to any rider willing to sleep under the same hide as a sick foal. A rider who wins a season's right to breed a fine stallion may be several villages richer by spring. Riders introduce their chief, Lune Halfhand, by name before naming their own village.
 
 **Hesh Ferry** sits at the foot of white rapids in a cedar gorge. Three boat republics share the ferries. Upriver **Dun** controls the release of timber, **Seff** owns the rope walks on both banks and **Ivo** builds the broad boats that can carry a team standing side by side. Adult crew who helped launch the spring boats choose each town's two steers. Four steers can shut the crossing to soldiers. The last time they tried, in 384, the war with Leth ended with the archers still on the eastern bluff. The archers have married locally and collect a small fee from every team led through their garden.

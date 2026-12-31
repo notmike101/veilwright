@@ -18,6 +18,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 
 | If you want to… | Open… |
 | --- | --- |
+| Cross an ocean, or set out from the far end of a river | [The wide chart](wide.svg) · [Namar and the islands](far.md) · [Rainward](rainward.md) |
 | Find a coast, mountain road or harbour | [The regional chart](orvel.svg) and [the road book](roads.md) |
 | Follow a route beyond the coast or check a tide | [The table of crossings](atlas.md) and [the route diagram](routes.svg) |
 | Put a price on a meal, a horse relay or a shipload of grain | [What a road can carry](trade.md) |

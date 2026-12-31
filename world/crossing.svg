@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-labelledby="title desc">
+<title id="title">The Hesh · roads and boat towns</title><desc id="desc">Sketch map of the two banks in 410 with a diagram of distances to neighbouring towns. The gorge runs south into the Sound. Dath is west. The road to Colt Fair leaves from the east bank.</desc>
+<defs>
+<pattern id="tree" width="40" height="42" patternUnits="userSpaceOnUse"><path d="M5 35 17 9 29 35H5M17 35v6" fill="none" stroke="#98a887" stroke-width="2"/></pattern>
+<pattern id="cut" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0 8 8" stroke="#bd8869" stroke-width="3"/></pattern>
+<g id="house"><path d="M-10 8V-4L0-12 10-4V8Z" fill="#a54532" stroke="#ffeac3" stroke-width="3"/></g>
+<g id="dot"><circle r="6" fill="#ffdf9e" stroke="#173844" stroke-width="1.5"/></g>
+<style>text{font:21px Georgia,serif;fill:#183946}.light{fill:#fff0cd}.small{font:16px Arial,sans-serif;letter-spacing:1px}.map{paint-order:stroke;stroke:#efdfbd;stroke-width:5}.sea{font:italic 21px Georgia,serif;fill:#fff0cd}.route{stroke:#c56b44;fill:none;stroke-width:6;stroke-linecap:round}.foot{stroke:#813926;stroke-dasharray:5 7;stroke-width:4;fill:none}</style>
+</defs>
+<path fill="#153944" d="M0 0H1280V760H0Z"/>
+<path fill="#efdfbd" d="M22 95H775V730H22Z"/>
+<text class="light" x="25" y="59" style="font-size:36px;letter-spacing:5px">HESH FERRY</text>
+<text class="light small" x="773" y="56" text-anchor="end">FROM THE GORGE TO THE BOATYARD   /   SUMMER 410</text>
+<path d="M22 95H300L324 168 285 260 190 333 164 293 22 356ZM22 618 90 571 199 560 164 654 122 730H22ZM452 95H775V278L715 252 620 290 556 230 462 217Z" fill="url(#tree)"/>
+<path d="M308 95 362 199 312 290 306 376 245 393 288 245 283 149ZM484 95 437 201 475 302 455 363 525 344 520 246 476 217Z" fill="url(#cut)"/>
+<path fill="#24677a" d="M337 95 370 170 358 223Q303 305 304 384L270 457Q215 490 239 573L204 667 281 730H520L441 650Q413 555 462 499L462 437Q421 386 438 323L405 215 428 95Z"/>
+<path fill="#e5cf9c" d="M354 516Q400 537 366 586L351 688 313 636 313 562Z"/>
+<path d="M366 126l27 14-16 4 15 14m-30 27 21 11-13 9 18 10m-50 107q28 15 47 0m-108 226 5 29-10-9m119 39 7 23-12-6" fill="none" stroke="#afd5c7" stroke-width="3"/>
+<path class="route" d="M24 461Q120 407 204 443L290 433M448 435 550 423Q611 502 590 563T653 728"/>
+<path class="foot" d="M169 432 219 351 315 298 436 298 541 314 550 423M204 443 171 486 188 592 217 648"/>
+<path d="M305 294H445M305 302H445" stroke="#593c30" stroke-width="3"/>
+<path d="M290 433H448" stroke="#ffe7af" stroke-dasharray="13 4" stroke-width="4"/>
+<path d="M437 95V86H330V95" fill="none"/>
+<g><use xlink:href="#house" x="251" y="403"/><use xlink:href="#house" x="484" y="405"/><use xlink:href="#house" x="515" y="460"/><use xlink:href="#house" x="603" y="426"/><use xlink:href="#house" x="195" y="631"/></g>
+<g class="map">
+<text x="38" y="416">To Dath</text><text x="176" y="390">Seff</text><text x="477" y="378">Seff</text>
+<text x="469" y="290">Singing bridge</text><text x="468" y="489">Red shed</text><text x="621" y="433">Longhouse</text>
+<text x="610" y="560">Archers’</text><text x="610" y="584">garden</text><text x="629" y="700">Colt Fair ↓</text>
+<text x="55" y="626">Ivo yard</text><text x="463" y="139">↑ Dun</text>
+<text x="55" y="137" class="small">NORTH ↑</text><text x="50" y="708" class="small">BANKS ENLARGED</text></g>
+<text x="330" y="414" class="sea">Ferry</text><text x="330" y="710" class="sea">↓ Pin Mouth</text>
+<text x="822" y="60" style="font-size:31px" class="light">The longer roads</text><text x="822" y="119" class="light small">KILOMETRES BETWEEN STOPS</text>
+<path d="M993 169V362" stroke="#6aa7b6" stroke-width="9"/>
+<path d="M840 227H1110V680M1110 423H1200" class="route"/>
+<g><use xlink:href="#dot" x="993" y="169"/><use xlink:href="#dot" x="993" y="227"/><use xlink:href="#dot" x="993" y="284"/><use xlink:href="#dot" x="993" y="362"/><use xlink:href="#dot" x="840" y="227"/><use xlink:href="#dot" x="1110" y="345"/><use xlink:href="#dot" x="1110" y="423"/><use xlink:href="#dot" x="1200" y="423"/><use xlink:href="#dot" x="1110" y="501"/><use xlink:href="#dot" x="1110" y="590"/><use xlink:href="#dot" x="1110" y="680"/></g>
+<g class="light"><text class="light" x="1015" y="176">Dun</text><text class="light" x="817" y="260">Dath</text><text class="light" x="1013" y="213">Hesh Ferry</text><text class="light" x="925" y="291">Ivo</text><text class="light" x="868" y="369">Pin Mouth</text>
+<text class="light" x="1128" y="352">Reed Comb</text><text class="light" x="988" y="430">Low Bridle</text><text class="light" x="1214" y="430">Gir</text><text class="light" x="1130" y="508">Colt Fair</text><text class="light" x="1130" y="597">Last Pump</text><text class="light" x="1130" y="687">Ossen</text></g>
+<g text-anchor="end"><text class="light small" x="974" y="201">12</text><text class="light small" x="974" y="261">2</text><text class="light small" x="974" y="327">16</text><text class="light small" x="926" y="214">86</text><text class="light small" x="1094" y="293">48</text><text class="light small" x="1094" y="390">96</text><text class="light small" x="1094" y="470">48</text><text class="light small" x="1094" y="553">216</text><text class="light small" x="1094" y="642">274</text><text class="light small" x="1168" y="410">36</text></g>
+<path d="M22 95H775V730H22Z" fill="none" stroke="#d5b57c" stroke-width="2"/>
+</svg>

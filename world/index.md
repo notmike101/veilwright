@@ -16,7 +16,7 @@
 | Copper, silver, credit, bottom loans | [Money](trade.md#bread-before-silver) · [Promises](trade.md#when-a-promise-has-to-travel) |
 | Death, recognition, spirits, healers | [What returns](wonders.md#what-returns) |
 | Eda, Seven Walkers, the Vast, Unlit Hearth | [Gods at the table](wonders.md#gods-at-the-table) |
-| Eastern road, Hesh Ferry, winter post | [The eastern interior](atlas.md#the-empty-stretch-on-the-chart) |
+| Eastern road, Hesh Ferry, winter post | [The eastern interior](atlas.md#the-empty-stretch-on-the-chart) · [Crossing map](crossing.svg) |
 | Food, beds, clothing, passage, wages | [Bell Sand prices](trade.md#summer-prices-at-bell-sand) |
 | Free ports, Venn, White Spit | [Nine governments](atlas.md#the-nine-hands-of-white-spit) · [Treaty](history.md#year-279--white-spit) |
 | Grain, measures, rent, freight and population | [Who feeds the towns](trade.md#whose-dinner-is-on-that-boat) |
@@ -26,6 +26,9 @@
 | Leth, Reed Parliament, ice | [North through the reeds](roads.md#north-through-the-reeds) · [Bank works](history.md#years-346373--the-long-bank) |
 | Letters, printing, shutters, photography | [News with wet feet](trade.md#news-with-wet-feet) |
 | Names and pronunciation, *mara, mede, velo, tahu* | [Market speech](people.md#making-yourself-understood) · [Households and backgrounds](people.md#a-life-to-bring-with-you) |
+| Namar, Doura, Keel, Veh, Koro, Yaret, sill, sky rites | [River and mountain](far.md#the-long-afternoon-in-namar) · [Sign and kin](far.md#a-grammar-for-the-hands) · [Night of Mending](far.md#the-bowls-of-the-sky) |
 | Orchard rafts, oyster seed and thin eels | [The sailing gardens](history.md#years-304341--the-sailing-gardens) |
 | Pela, Thall and Usk, Sair inheritance | [Three ports](roads.md#a-little-circuit-of-the-deep-mouth) · [Trades](people.md#three-ways-to-make-a-living) |
+| Passage east, Latch, Thumb, distances at sea | [Sailing loops](far.md#out-of-sight-of-a-chimney) · [World chart](wide.svg) |
+| Poru, Ossul, Ulu, Rainward, Toran, Ilaun, Bride | [Reed crossing](rainward.md#where-the-river-unravels) · [Theatres](rainward.md#the-theatres-of-ilaun) · [Baths](rainward.md#a-living-at-the-baths) · [Root towns](rainward.md#the-root-towns) |
 | Plumwood, salt springs and the old valley | [The drowned orchards](history.md#before-the-green-star) |

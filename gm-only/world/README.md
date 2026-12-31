@@ -8,6 +8,9 @@
 
 | Country | Places to take a walk | Where the region has a life of its own |
 | --- | --- | --- |
+| [Aun in 306](first-gardens.md#at-the-gate) | [Early Aloa](first-gardens.md#a-street-still-standing) and [the Vael](first-gardens.md#the-northern-landing) | An orchard to keep or carry, an inheritance measured in mouthfuls and the first night out of sight of home |
+| [Hesh in 384 or 410](hesh.md#start-here) | [Seff to Colt Fair](hesh.md#the-spear-villages) · [map in 410](../../world/crossing.svg) | A timber war, a veteran's garden and a winter on the open range |
+| [Rainward](rainward.md#ossul-at-a-glance) | [The bath yard](rainward.md#the-bath-yard) and [north horn](rainward.md#the-north-horn) | Theatre wages, the care of strangers and a flooded volcanic cup |
 | [Hadran and Issel](uplands.md) | [White Fold](uplands.md#a-walk-through-white-fold) and [Elef](uplands.md#the-walk-to-the-lower-sky) | Sheep on the high chalk, the first blue flower, the trade in faces and the winter rights of the wells |
 | [Sair and Aun](islands.md) | [Ossen](islands.md#ossen--where-the-dragons-kneel) and [Aloa](islands.md#aloa--one-market-in-two-towns) | Salt cutting, migratory dragons, a divided island and an orchard that can set sail |
 | [Leth and Tair](north.md) | [Orra](north.md#orra-where-the-trees-stand-up-again) and [Naul](north.md#naul-from-the-river-to-the-pack) | The autumn herd, the limits of an elected speaker's power, the polar graves and a winter's worth of light |
