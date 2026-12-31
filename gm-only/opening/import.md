@@ -59,17 +59,42 @@ The DE 3.6.51.9303 editor opened the isolated revision on 2026-12-31. Resource M
 
 **Physics blocked.** In Resource Manager select the current module → Assets → VWStage01 → Add Resource → Physics. The only filter, “Physics files”, showed no matches in the verified `Cook` directory for either mesh. No file was forced through that filter. No final grids, lighting, map or installable package were generated. No player client ran. This pass measured zero minutes of gameplay.
 
-Before another isolated run, produce and inspect **two static triangle-mesh Bullet exports** offline. [Larian's resource workflow][larian-physics] separates physics export from resource import. The local DE tools include `LSPakUtilityBulletToPhysX.exe`. Its presence proves neither input compatibility nor a successful conversion. A factory-startup check on Blender 5.2.1 exposed only `world_add` and `world_remove` among its rigid-body world operators. The [community exporter][bullet-exporter] documents a Blender 2.79 game-physics workflow and a default convex hull. It was neither installed nor tested. Reject any exporter that fills the opening or bridges the steps. Compare bounds, pivot, handedness and triangles against each original before testing the DE converter. Verify the actual resource paths after import.
+The missing conversion was resolved in the offline pass below. [Larian's resource workflow][larian-physics] separates physics export from resource import. The local DE tools include `LSPakUtilityBulletToPhysX.exe`. Its presence proves neither input compatibility nor a successful conversion. A factory-startup check on Blender 5.2.1 exposed only `world_add` and `world_remove` among its rigid-body world operators. The [community exporter][bullet-exporter] documents a Blender 2.79 game-physics workflow and a default convex hull. It was neither installed nor tested. Reject any exporter that fills the opening or bridges the steps. Compare bounds, pivot, handedness and triangles against each original before testing the DE converter. Verify the actual resource paths after import.
 
 The guard ran from 12:36:08.721 to 12:44:32.698 Central. Both firewall stores matched the six original application rules. The four editor junctions were detached and the test processes had exited. Nine editor writes were archived and restored. A second full SHA-256 inventory matched all 32,740 original game, editor and user files. All logs, project data and generated binaries stay outside Git.
 
 [larian-physics]: https://docs.larian.com/My_first%3A_Item_-_Lootable_items
 [bullet-exporter]: https://github.com/LaughingLeader-DOS2-Mods/dos2de_bullet_exporter
 
+## Verified offline collision conversion
+
+The original OBJ files remain the comparison standard. Run this **before** the next editor pass. The [exporter](export.cpp) creates one mass-zero body at identity pose per shell using Bullet's static triangle mesh. A direct export through this DE converter reflected Z without reversing triangle order. The exporter therefore negates Z once on input and retains the source winding. No Blender changes, game launch, physics add-on or installed library are needed.
+
+Use a trusted **x64 MSVC developer prompt** with PowerShell 7, Python 3.12 and the local DE editor tools. Tested with MSVC 14.44.35207 and Windows SDK 10.0.26100.0. Set `$archive` to a local copy of [Debian's Bullet source archive][bullet-source] verified against its [source manifest][bullet-manifest]. Set `$utility` to the installed editor's `DefEd/LSPakUtilityBulletToPhysX.exe`. The [build script](cook.py) pins both SHA-256 hashes. It extracts only headers and C++ sources from the verified archive, compiles the core modules with the local compiler and runs no third-party build scripts. The [Bullet core license][bullet-license] is zlib. Preserve all original notices in the source archive. Keep external sources, linked binaries, converter output and build scratch private. The older MIT Blender add-on is unused.
+
+```powershell
+$inputShells = ".local/opening/$import/Cook"
+& $python -B gm-only/opening/cook.py $inputShells --build $archive $utility
+if ($LASTEXITCODE) { throw 'Discard this partial build' }
+# Set $result to the exact printed Physics directory from the successful run.
+& $python -B gm-only/opening/cook.py $inputShells --verify $result
+if ($LASTEXITCODE) { throw 'Cook verification failed' }
+& $python -B gm-only/opening/test_cook.py $inputShells $result
+if ($LASTEXITCODE) { throw 'Negative checks failed' }
+```
+
+The script runs the DE utility once with `-i` against the new two-file directory. On this revision, the resulting SEBD files preserved all 1,104 vertices and 2,204 oriented triangles of VW_Walk and all 930 vertices and 1,824 oriented triangles of VW_Barriers. The Bullet sources reproduced byte for byte across three corrected builds. SEBD metadata varied. Preserve hashes for the specific chosen pair. The [negative tests](test_cook.py) rejected wrong versions, truncation, bad counts, changed poses or scale, reflection, reversed winding and invalid indices in memory for each shell.
+
+Readback is specific to these single-shape DE outputs. It compares float32 positions, orientation and triangle multiplicity despite index reordering, plus observed identity pose and scale fields. It does not validate the entire acceleration tree, simulate contacts, register game resources or prove traversal. A layout change must stop packaging until examined. For a detached editor workspace, include `cook.py` beside `native.ps1`. The compiled package check reuses the same geometry verification on the final installed-format copies.
+
+[bullet-source]: https://deb.debian.org/debian/pool/main/b/bullet/bullet_3.24+dfsg.orig.tar.xz
+[bullet-manifest]: https://deb.debian.org/debian/pool/main/b/bullet/bullet_3.24+dfsg-2.dsc
+[bullet-license]: https://github.com/bulletphysics/bullet3/blob/3.24/LICENSE.txt
+
 ## Next isolated editor pass
 
 1. Only with separate authorization, use a clean editor workspace with no matching module or active saves. Preserve the earlier studio separately. Copy this edition's Data into the empty physical `.local/studio/data` in that workspace. Follow the [project link and cleanup procedure](../native.md). Do not run the old tile writer. The card PNGs are already in the level. The seed grids in the working tree are strictly for initial editing.
-2. Import the two preflighted Bullet files separately and verify the DE cook. Keep the central opening and stair profile. Avoid one convex hull. Inspect each resulting physical resource and bind to its target above. The [compiled check](native.ps1) expects individual PhysicsBank records in the module's existing asset bank. Its expected `Assets/Physics/<name>.bullet` source field and adjacent SEBD `.bin` payload follow local Shared references. Verify the editor's actual output conventions before accepting them. If formats or paths differ, inspect and update the allowlist against observed outputs. Never rename geometry into a physics file or use a different PhysX version to satisfy this check.
+2. Stage just the two verified `.bullet` sources under the disposable project's `Public/<module>/Assets/Physics` directory. Import them separately in Resource Manager, allow the editor to cook them, and verify the resulting `.bin` geometry. Never prepopulate an editor test with the offline `.bin` files. Keep the central opening and stair profile. Avoid one convex hull. Inspect each resulting physical resource and bind to its target above. The [compiled check](native.ps1) expects individual PhysicsBank records in the module's existing asset bank. Its expected `Assets/Physics/<name>.bullet` source field and adjacent SEBD `.bin` payload follow local Shared references. Verify the editor's actual output conventions before accepting them. If formats or paths differ, inspect and update the allowlist against observed outputs. Never rename geometry into a physics file or use a different PhysX version to satisfy this check.
 3. Check materials, blade orientation, handle reach and both stair heights. Regenerate all lighting probes. Use full AI generation and the **AI panel's Save** for AI, material, navigation portals and vision. Save the level. Render [the actual 4096-square map](cards.md) from final bounds. Generate story definitions, build and reload with zero diagnostics. Close editor and detach. Preserve the fresh outputs. If saving changed other resources, inspect those differences before packaging.
 4. Use `& ./gm-only/opening/native.ps1 -Import $import -Phase2 ../phase2 -Python $python -Compiled`. The untested compiled route checks registrations, the expected local cook format, native story readback, fresh grids, map and lighting and the 77-entry allowlist. Treat serialization or naming differences as a review stop. The editor must supply real outputs before this can succeed. Inspect the new game-side scene cache before accepting any playable build.
 

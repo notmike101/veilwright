@@ -13,7 +13,7 @@ $base="$work/$Import"
 foreach ($dir in "$scripts/cards","$work/bindings-v2","$work/goals",$base,"$run/.local/studio") {
     [void][IO.Directory]::CreateDirectory($dir)
 }
-foreach ($name in 'native.ps1','convert.py') { [IO.File]::Copy("$PSScriptRoot/$name","$scripts/$name") }
+foreach ($name in 'native.ps1','convert.py','cook.py') { [IO.File]::Copy("$PSScriptRoot/$name","$scripts/$name") }
 foreach ($name in 'banner','templateThumbnail','thumbnail') {
     [IO.File]::Copy("$PSScriptRoot/cards/$name.png","$scripts/cards/$name.png")
 }

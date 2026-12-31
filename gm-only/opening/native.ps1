@@ -95,15 +95,13 @@ foreach ($part in $physics.parts) {
         $res[0].Attributes['SourceFile'].Value -cne "$stem.bullet") { throw 'Check native physics registration' }
     $paths+=Confirm-VWOutput $bank
     $paths+=Confirm-VWOutput "$stem.bin"
-    $bytes=[IO.File]::ReadAllBytes("$data/$stem.bin")
-    if ($bytes.Length -le 20 -or [Convert]::ToHexString($bytes[0..19]) -cne '5345424400020403000000002E5E6C01575F3634') {
-        throw 'Unexpected cook version. Compare with a local DE control.'
-    }
 }
 if (!$Compiled) {
     Write-Output 'Detached inputs verified. No cooked physics, native story or regenerated scene map claimed.'
     return
 }
+& $Python -B "$PSScriptRoot/cook.py" "$base/Cook" --verify "$data/Public/$seed/Assets/Physics"
+if ($LASTEXITCODE) { throw 'Physics geometry readback failed' }
 $io=[IO.File]::OpenRead("$storyDir/story.div.osi")
 try { $story=[LSLib.LS.Story.StoryReader]::new().Read($io) } finally { $io.Dispose() }
 $goals=@($story.Goals.Values|Where-Object Name -ceq 'VW_Opening')
