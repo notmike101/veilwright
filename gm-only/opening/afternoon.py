@@ -68,7 +68,10 @@ def menu(s, seat):
             choices.remove("sample")
         if not any(s["contacts"].values()):
             choices.remove("contest")
-        if not all(s["contacts"].values()):
+        missing = s["case_overboard"] and not s["case_recovered"]
+        if missing:
+            choices.append("recover")
+        if missing or not all(s["contacts"].values()):
             choices.remove("divide")
     return choices + ["pass"]
 
@@ -145,6 +148,11 @@ def resolve(s, beat, moves):
                 s["seen"][seat].append("frames_and_fire")
         return "claim"
     if beat == "claim":
+        if "recover" in actions:
+            if actions - {"recover", "pass", "away"}:
+                raise ValueError("Finish recovery before negotiating")
+            s["case_recovered"] = True
+            return "claim"
         if "divide" in actions:
             if actions != {"divide"}:
                 raise ValueError("Both must take the bench")
@@ -209,7 +217,8 @@ def resume(db, turn=None):
     s["opening_position"] = s.pop("position")
     s.pop("exchange", None)
     s.update(beat="change" if "A05" in s["next"].values() else "wash",
-             wash=0, secured=None, case_overboard=False, contacts={p: [] for p in SEATS},
+             wash=0, secured=None, case_overboard=False, case_recovered=False,
+             contacts={p: [] for p in SEATS},
              invited=[], located=[], description=False, residents={"east": 4, "west": 4})
     with db:
         db.execute("BEGIN IMMEDIATE")

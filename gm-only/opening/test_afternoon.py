@@ -24,6 +24,13 @@ class Afternoon(unittest.TestCase):
     def setUp(self):
         self.db = self.enterContext(closing(sqlite3.connect(":memory:")))
 
+    def cli_trial(self):
+        trial = "test-" + secrets.token_hex(7)
+        path = path_for(trial)
+        self.assertFalse(path.exists())
+        self.addCleanup(path.unlink, missing_ok=True)
+        return path, [sys.executable, "-B", str(HERE / "afternoon.py"), "--trial", trial]
+
     def play(self, *lines):
         s, _ = resume(self.db)
         for line in lines:
@@ -65,6 +72,7 @@ class Afternoon(unittest.TestCase):
         opening(self.db, "yard yard")
         self.play("change cake orders", "board question plain", "delivery intro errand",
                   "shelf lid wages", "cord promise promise", "wash strain ballast", "door east west")
+        self.reject("claim recover pass")
         self.reject("claim divide guarantee")
         self.play("claim divide divide", "bench coarse-setfine setfine-general",
                   "bench coarse-fine setgeneral-general")
@@ -73,6 +81,40 @@ class Afternoon(unittest.TestCase):
         self.assertEqual([d["works"] for d in s["divisions"]], [False, False, True])
         self.assertTrue(s["iron_loan"])
         self.assertEqual((s["slots"]["shelter"], s["located"]), ("exposed", ["public"]))
+
+    def missing_case(self):
+        opening(self.db, "yard yard")
+        s = self.play("change cake orders", "board question plain", "delivery intro errand",
+                      "shelf lid wages", "cord promise promise", "wash pass pass", "wash pass pass",
+                      "door east west")
+        self.assertTrue(s["case_overboard"])
+        self.reject("claim divide divide")
+        self.reject("bench coarse-setfine setgeneral-general")
+        return s["seq"]
+
+    def test_declined_recovery(self):
+        self.missing_case()
+        s = self.play("claim contest pass", "terms east west")
+        self.assertTrue(s["case_overboard"])
+        self.assertFalse(s["case_recovered"])
+        self.assertEqual(s["settlement"], "buyer_lost")
+        self.assertNotIn("divisions", s)
+
+    def test_recovered_stock(self):
+        seq = self.missing_case()
+        self.reject("claim recover guarantee")
+        s = self.play("claim recover pass")
+        self.assertTrue(s["case_overboard"] and s["case_recovered"])
+        path, cmd = self.cli_trial()
+        with closing(sqlite3.connect(path)) as db:
+            self.db.backup(db)
+        retry = [*cmd, "--record", str(seq + 1), "claim", "recover", "pass"]
+        self.assertEqual(json.loads(subprocess.check_output(retry))["status"], "duplicate")
+        self.db = self.enterContext(closing(sqlite3.connect(path)))
+        self.reject("claim pass recover")
+        end = self.play("claim divide divide", "bench coarse-setfine setgeneral-general", "terms east west")
+        self.assertEqual(end["settlement"], "four_with_guarantor")
+        self.assertEqual(resume(self.db, (seq + 1, "claim", "recover", "pass")), (end, "duplicate"))
 
     def test_distinct_witnesses(self):
         opening(self.db, "yard inlet")
@@ -136,13 +178,9 @@ class Afternoon(unittest.TestCase):
             resume(self.db)
 
     def test_cli(self):
-        trial = "test-" + secrets.token_hex(7)
-        path = path_for(trial)
-        self.assertFalse(path.exists())
-        self.addCleanup(path.unlink, missing_ok=True)
+        path, cmd = self.cli_trial()
         with closing(sqlite3.connect(path)) as db:
             seq = opening(db, "inlet inlet")["seq"] + 1
-        cmd = [sys.executable, "-B", str(HERE / "afternoon.py"), "--trial", trial]
         turn = ["--record", str(seq), "wash", "strain", "ballast"]
         for args, status in ((turn, "recorded"), ([], "loaded"), (turn, "duplicate")):
             out = json.loads(subprocess.check_output(cmd + args))
