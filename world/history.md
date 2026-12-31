@@ -36,7 +36,7 @@ Today sailors use the tables to tell them when the unfamiliar lights of another 
 
 There are three sisters carved over the oldest gate in Sair. One holds a key, one a pair of shears and one the edge of a bowl. A fever travelled on unwashed wool from the winter camps. The sisters kept the sea gates closed and the town alive, fed by crews who towed little covered bowls ashore under cover of darkness.
 
-After the fever, the ships asked permission to bury their dead inside the walls. The town refused. Sailors built a burial island and anchored it beside the gate. One night the island came loose. The eastern channel is still marked for the old anchors.
+After the fever, the ships asked permission to bury their dead inside the walls. The town refused. Sailors built a burial island and anchored it beside the gate. One night the island came loose. The western lane of the Deep Mouth is still marked for the old anchors.
 
 An eastern child is taught the song in praise of the sisters. An island child learns a fourth verse, in which the person singing has come to the gate to bury her brother. At sea a piece of clean wool above the foremast is a request for help. A crew can answer by offering food from a distance, taking the sick aboard or going for a doctor. Turning your own wool upside down is an admission that you are in trouble too.
 
@@ -44,7 +44,7 @@ An eastern child is taught the song in praise of the sisters. An island child le
 
 The glass schools of Issel used to make windows for people who wanted to be able to tell a red sunset from a fire in town. After a gallery fell, an apprentice noticed marks in the broken panes changing long after someone had swept the last fragments off the floor.
 
-The discovery brought healers up the mountain and armies after them. The same fascination with the moment before a thing breaks gave the uplands better splints and a terrible reputation for experiments. A military observatory vanished in a slide. Two hundred years later the quarry households and the school still take different routes to the memorial.
+The discovery brought healers up the mountain and armies after them. The same fascination with the moment before a thing breaks gave the uplands better splints and a terrible reputation for experiments. A military observatory vanished in a slide. Two and a half centuries later the quarry households and the school still take different routes to the memorial.
 
 ### Years 208–250 · The lifting wars
 
@@ -66,7 +66,7 @@ The day of the treaty is the only occasion on which the ports all fly the same f
 
 When sickness darkened the oyster beds in the north, growers carried baskets of living seed across the Sound. They grew fruit on rafts to feed the people tending the baskets. The hard little pears that appear in a sailor's stew descend from those journeys.
 
-Two histories of the expedition can be read in a kitchen. The shellfish came back. The eels that followed the rafts inland became small and thin and never entirely recovered. A cook who serves a northern guest an eel cheek is making an expensive gesture.
+Two histories of the expedition can be read in a kitchen. The shellfish came back. A parasite carried on the rafts spread into the freshwater shallows. Inland eels grew thin and never entirely recovered. A cook who serves a northern guest an eel cheek is making an expensive gesture.
 
 ### Years 346–373 · The long bank
 
