@@ -33,6 +33,7 @@
 | Namar, Doura, Keel, Sut, Oru, Veh, Koro, Yaret, sill, sky rites | [River and mountain](far.md#the-long-afternoon-in-namar) · [Sign and kin](far.md#a-grammar-for-the-hands) · [Night of Mending](far.md#the-bowls-of-the-sky) |
 | Olt, Soot, Keth, Mouths, Mallow, Ulet, Pel, Moth, Nask | [Seven markets](olt.svg) · [Distances](olt.md#the-cuts-on-the-steering-oar) · [A place to sleep](olt.md#under-the-blue-stairs) · [Where to work](olt.md#a-first-job) |
 | Orchard rafts, oyster seed and thin eels | [The sailing gardens](history.md#years-304341--the-sailing-gardens) |
+| Old Teeth, Vast, Verel | [A speech at the shallow steps](roots.md) · [Who plants the plums](wonders.md#gods-at-the-table) |
 | Pela, Thall and Usk, Sair inheritance | [Three ports](roads.md#a-little-circuit-of-the-deep-mouth) · [Trades](people.md#three-ways-to-make-a-living) |
 | Passage east, Latch, Thumb, distances at sea | [Sailing loops](far.md#out-of-sight-of-a-chimney) · [World chart](wide.svg) |
 | Poru, Ossul, Ulu, Rainward, Toran, Ilaun, Bride | [Reed crossing](rainward.md#where-the-river-unravels) · [Theatres](rainward.md#the-theatres-of-ilaun) · [Baths](rainward.md#a-living-at-the-baths) · [Root towns](rainward.md#the-root-towns) |

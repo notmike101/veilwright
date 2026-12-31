@@ -19,6 +19,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 | If you want to… | Open… |
 | --- | --- |
 | Cross an ocean, or set out from the far end of a river | [The wide chart](wide.svg) · [Namar and the islands](far.md) · [Rainward](rainward.md) |
+| Hear two sides of a sermon from a boat | [Verel at Old Teeth](roots.md) |
 | Learn to draw and find a way over the mountains | [A lesson in Danel](danel.md) |
 | Take a room above a mill or go west to the potters | [Sedge Mile](sedge.md) · [Soot and Cuff](cuff.md) · [The lower Olt](olt.md) · [Seven markets](olt.svg) |
 | Go up to the night shore | [Ess of Owit](tair.md) · [Winter trails, landings and the light beds](tair.svg) |

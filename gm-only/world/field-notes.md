@@ -55,3 +55,29 @@ Edition **58d5492c**. Three fresh readers started at the two introductions and i
 **The singer and the exile.** A clerk who gave away conscription names and a puppeteer could sell farewells from a bread bin. Their twelve wakes became eight after a short morning's sales and a night indoors. The reader invented the offence and the pair's connection. Whether they could stage a forbidden history depended entirely on the referee. At Sedge Mile 26 wakes put them in a room and bought breakfast. Was the digging paid that evening? Would a warrant follow them from one bank to another? The reader could get both people through a predator's territory and a generation of change more easily than through their first week as entertainers. See [the two audiences](dancers.md) and [the claims of rival courts](dancers.md#who-can-take-you).
 
 **Limits of the marks.** The three lowest livelihood scores all came from people whose occupation the first writer hadn't chosen. A fine average can hide a household that has nothing left by lunchtime. Some problems of repetition are invisible in a regional score. A reader noticed how often the cook completes a work of art. Another wanted to spend [an evening at Moth](moth.md#a-fine-night-for-the-legs) without adding up any more wages. The route changes and additional material written in response have no retrospective marks.
+
+## Where the work ran out
+
+Edition **3f426cf9**, three more independent readings. The first tried both new companies. The other two followed a person and an occupation the writers had little reason to expect. These are the scores **before** the repairs below.
+
+| Question | Seld performers | Pela to Harrow | Moth and Pel |
+| --- | --- | --- | --- |
+| Identity | 10 | 9 | 10 |
+| Geography | 10 | 9 | 9 |
+| Ecology and exchange | 8 | 8 | 8 |
+| Time | 9 | 9 | 9 |
+| Culture and wonder | 10 | 9 | 9 |
+| Power | 9 | 10 | 8 |
+| Lives and sites | 9 | 7 | 9 |
+| Livelihood | 8 | 7 | 7 |
+| Campaign range | 10 | 10 | 10 |
+| Discovery | 8 | 10 | 10 |
+| Mean | 9.1 | 8.8 | 8.9 |
+
+**Two different seasons.** A player closing the upper road could replace the lost business with six doorstep suppers. A pair indoors all season downriver could see 611 fall to 507 if two pupils stayed home every class. The seasonal totals worked. A week in the goose house left the pair six short for the key. A bed for a song was a day bed and a [court order](dancers.md#who-can-take-you) had to wait on an undated hearing. We followed the first week down to [the last cart afternoon](dancers.md#a-whole-bathing-season), put the [hearings](painters.md#whose-hands-are-clean) into the market calendar and gave the rival at the landing a real claim to the audience.
+
+**A widow's sister.** The reader got from the cover to the right oration in three reads. In 232 she tried to head off the guards with a paid change of horses and by leaving the road short of Harrow. That would work. The date printed in the first account was for a walker. In 410 the cost of hiring eight escorts was clear but there was no way to get them from court in time. See [the branch at the ferry](kings.md#a-war-heard-twice), [the occupation she chose](kings.md#a-quarter-in-yellow), [the hours after work](kings.md#the-room-with-the-open-windows) and [the waiting company](kings.md#who-still-takes-the-salt).
+
+**A failed sighting.** A naturalist with a fourteen-year-old apprentice watched the Pan light up without intervening in the hunt. She wanted to be there when the apprentice came back aged twenty-eight. The reader could feed them in a different town at someone else's rate. It was impossible to say if there was a living in these observations, or who could keep floodwater out of the rooms. See [the broken ridge](moth.md#a-season-of-seeing-nothing) and [the people who keep the keys](moth.md#the-house-where-people-pay-to-be-dry).
+
+**A reading without marks.** A critic could predict where the narrator's sympathies lay from one end of the world to another. A job, a meal, a child and a moving private history could explain almost any public act. Try the [school at Old Teeth](teeth.md#the-last-day-of-the-school) against that complaint. Spend a lifetime disagreeing with somebody who cares at least as much as you about what it means to feel pain. Take their side on [a different island](teeth.md#an-ally-on-thumb) and see what you have agreed to.

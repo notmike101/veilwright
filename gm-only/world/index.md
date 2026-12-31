@@ -13,7 +13,11 @@
 | Person or group | Place and concern | Local authority or next development |
 | --- | --- | --- |
 | Aloa in 306, Back Eight, Inae, Iali, Lessa, Mao, Nol, Olio, Piru, Taloi | [The tenth scrape](first-gardens.md#the-tenth-scrape) · [Gardening](first-gardens.md#keeping-a-bed) | [Older lives](first-gardens.md#long-absences) |
+| Old Teeth, Hesset, Verel, Reive, Orsa | [Harbour](teeth.md#inside-the-jaws) · [Work](teeth.md#a-black-shirt) | [Vast and Eda](teeth.md#the-two-sermons) · [Keleth](teeth.md#first-winter-in-the-loft) |
+| Bresk, Old Harn, Surd, Kiff, Redda, Bosso | [The school](teeth.md#the-last-day-of-the-school) · [The tomb](teeth.md#the-people-with-the-habit-of-going-down) | [Harbour authority](teeth.md#whose-hand-goes-up) · [Tonight](teeth.md#tonight-and-a-full-moon) |
+| Thumb, Karru, Tenne, Grev | [The island](teeth.md#an-ally-on-thumb) · [Two lives](teeth.md#a-house-for-the-other-life) | [Time at sea](teeth.md#how-far-a-voice-can-travel) |
 | Ibb, Wen, Serret, Iss, Burren, Tan, Senn, Caird, Isk, Varrad | [The crown by reign](kings.md#three-reigns-and-a-boat) · [Baret and Luck](kings.md#the-youngest-paymaster) | [First lifting](kings.md#men-who-could-stop-a-ship) · [247](kings.md#the-year-of-one-hand) |
+| Dret, relief clerks, yellow works | [Season in 232](kings.md#a-quarter-in-yellow) | [The quarry in two centuries](kings.md#the-room-with-the-open-windows) |
 | Mair, Narnock, Orol, Vett, Rai, Thim | [Trial in 232](kings.md#the-basin-at-pela) · [Getting to Harrow](kings.md#a-war-heard-twice) | [An escort in 410](kings.md#who-still-takes-the-salt) |
 | Adra, Belen, High Road, Low Court, Axle Houses | [Harrow Court and the pass](currents.md#hadran--two-crowns-on-a-broken-bridge) | [The three staffs](year.md#the-three-staffs) |
 | Ari Rod, Nim, Tel Verry | [Bell Sand](bell-sand.md#one-tide-on-foot) · [The turn](bell-sand.md#the-nurse-with-the-tax-key) | [The war of the empty rooms](bell-sand.md#the-war-of-the-empty-rooms) |
@@ -71,9 +75,10 @@
 | Amen, Tus, Hail, Tallow | [A fitting at Ulet](keth.md#where-to-put-the-thumb) | [Copying work and a change of judge](keth.md#a-copy-made-in-a-different-town) |
 | Cota, Felna, Gat, Dotta, Bess, Ut, Voss, Nask, Horn | [Clay](keth.md#where-the-clay-begins) · [Gates](keth.md#the-gates-of-horn) | [Authority](keth.md#who-may-call-a-judge) |
 | Mallow, Calf Wear, Hett Thistle, Oat Wear, Dill Slope, Boot Fall, Ann, Teck | [Lost cattle](keth.md#lost-cattle) · [Seventh market](keth.md#the-seventh-market) | [Market plan](market.svg) · [Year 201](keth.md#a-year-under-the-awning) |
+| Ett, cage crews, apprentices | [Recording the Pan](moth.md#a-season-of-seeing-nothing) | [Pel lodgings, flood works and post](moth.md#the-house-where-people-pay-to-be-dry) |
 | Moth, Osset Lamp, Uff, Tavva Plume, Old Spit, Lim Gorse | [At the dance](moth.md#a-fine-night-for-the-legs) | [The moons](moth.md#the-men-who-put-out-the-sun) · [The hunt](moth.md#the-horse-in-the-water) |
 | Pel, Baffle, Little Pora, Siss Badger, Sorn, Chock, Elby | [The house of weather](moth.md#the-house-of-weather) · [A walk in autumn](moth.md#as-far-as-you-got) | [The beasts](moth.md#the-first-of-the-new-beasts) |
-| Borrig, Malket, Brive, Ferd, exile | [Perform in Danel](dancers.md#the-yard-at-danel) · [Sanctuary](dancers.md#a-bed-at-the-cutting-door) | [Warrants and refuge](dancers.md#who-can-take-you) |
+| Borrig, Malket, Brive, Ferd, Jutte, exile | [Perform in Danel](dancers.md#the-yard-at-danel) · [Sanctuary](dancers.md#a-bed-at-the-cutting-door) | [Warrants and refuge](dancers.md#who-can-take-you) |
 | Tarvy, Ippet, Ebrin, Glant, Hassat, Iffin | [Oil Steps](dancers.md#the-oil-steps) · [Payday](dancers.md#iffins-cart) | [Making a living](dancers.md#a-whole-bathing-season) · [Road times](dancers.md#one-river) |
 | Tend of the Tick, tilers, combs, thorn roots | [Paper in 417](painters.md#sit-still-for-me) | [Keret shelf](painters.md#the-town-under-the-thorn) |
 | Danel, Teska, Delna, Nett, Rasket, Velde, Vulla, Lennet, Porrel | [Studios](painters.md#the-fort) · [Commissions](painters.md#the-two-offers) | [Pilgrims](painters.md#the-painters-walk) · [Sitters](painters.md#sit-still-for-me) |

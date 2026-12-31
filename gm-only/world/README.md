@@ -14,6 +14,10 @@ You can start in the middle of an ordinary day. Pick the place where you would l
 | [Bell Sand](house.md#open-tonight) | [Rent the room under the stair](house.md#the-offer) and put on a show | [Keep the bar through winter](house.md#who-comes-when) or take a seat in government |
 | [Ink hills of Namar](namar.md#the-brown-company) | [Live on a robbery](namar.md#a-fortnight-outside-the-law) or join the market guard | [Make peace or leave](namar.md#the-blood-wind) · [Marry on the river](namar.md#a-bed-on-the-water) |
 | [Peth Mill, Elef, Low Shoe](incomes.md#start-with-a-trade) | [Carry a load](incomes.md#the-deer-caravan), [buy a press](incomes.md#a-press-at-elef) or [make a barrel](incomes.md#the-barrel-loft) | Found a school, go in with a winter partner or take an apprentice |
+| [The Seld](dancers.md) | [Put on a farce](dancers.md#the-yard-at-danel) or [teach on the barges](dancers.md#the-oil-steps) | [A quarter on the road](dancers.md#a-quarter-on-the-road) · [A second engagement](dancers.md#one-river) |
+| [Pela in 232](kings.md#the-basin-at-pela) | [Take a clerkship at the high works](kings.md#a-quarter-in-yellow) | [Go up the western river](kings.md#a-war-heard-twice) or [return to the quarry in 410](kings.md#the-room-with-the-open-windows) |
+| [Kep](rusk.md#kep) | [Become a dog's first choice](rusk.md#first-choice-of-a-pup) | [A winter there](rusk.md#eating-the-cape) · [Across to Lun](rusk.md#a-hungry-crossing) |
+| [Ulet](keth.md#the-blue-stairs) | [Work at the wheel](keth.md#take-the-wheel) or [fit things to hands](keth.md#where-to-put-the-thumb) | [A long claim](keth.md#a-copy-made-in-a-different-town) · [The lake](keth.md#where-the-clay-begins) |
 | [Kettle](wilds.md#a-day-at-kettle) | [Read the wilderness](wilds.md#the-lake-circuit) or [visit an old dwelling](wilds.md#the-pale-rooms) | [Follow the herd](wilds.md#the-herd-arrives) |
 | [Twelve Doors, 280 years before the tables](annals.md#the-town-of-twelve-doors) | [Start before silver](annals.md#before-silver) | [A lifetime in the valley](annals.md#three-nights-and-a-lifetime) · [Early records](annals.md#old-enough-to-have-no-name) |
 
@@ -23,6 +27,7 @@ You can start in the middle of an ordinary day. Pick the place where you would l
 
 | Country | Places to take a walk | Where the region has a life of its own |
 | --- | --- | --- |
+| [Old Teeth and the Vast](teeth.md) | [The jaws](teeth.md#inside-the-jaws) · [In the loft](teeth.md#first-winter-in-the-loft) · [The orchard](teeth.md#the-white-flower) | [Two sermons](teeth.md#the-two-sermons) · [A fleet](teeth.md#a-fleet-in-the-orchard) · [A life on Thumb](teeth.md#an-ally-on-thumb) |
 | [Four reefs](soundings.md#the-pilots-square) | [Tine](soundings.md#twenty-kitchens), [Hollow](soundings.md#the-mountain-from-below), [Pearl](soundings.md#a-noise-at-pearl) and [Hem](soundings.md#the-loose-end) | [Sea stores](soundings.md#a-days-passage), a floating community and the price of a chart |
 | [Thall](company.md#thall) | [A holy stage](devotions.md#the-other-side-of-the-mirror) and [a working household](company.md#the-tuning-loft) | A performance that crosses three generations and a night in the company of the Lamps |
 | [Yaret](yaret.md#the-three-gardens) | [Bare Walk](yaret.md#the-bare-walk) and [Long Well](yaret.md#down-the-long-well) | [A country in 214](yaret.md#begin-in-214), [the high wet](yaret.md#the-year-without-ships) and [the room of borrowed skins](yaret.md#the-room-of-borrowed-skins) |
