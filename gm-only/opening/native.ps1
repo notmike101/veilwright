@@ -1,9 +1,11 @@
 #requires -Version 7.3
 # Verify detached inputs or, after a native build, read back the isolated editor copy.
 param([Parameter(Mandatory)][ValidatePattern('^import-[a-f0-9]{32}$')][string]$Import,
-      [Parameter(Mandatory)][string]$Phase2,[string]$Python='python',[switch]$Compiled)
+      [Parameter(Mandatory)][string]$Phase2,[string]$Python='python',[switch]$Compiled,
+      [string]$PreparationStory)
 $ErrorActionPreference='Stop'
 if (Get-Process DivinityEngine2,EoCApp -ErrorAction SilentlyContinue) { throw 'Close the editor and game' }
+if ($PreparationStory -and !$Compiled) { throw 'Preparation readback requires -Compiled' }
 $root=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $workRoot="$root/.local/opening"
 $base="$workRoot/$Import"
@@ -37,14 +39,15 @@ foreach ($line in $lines) {
     if ($hash -cnotmatch '^[A-F0-9]{64}$' -or $path.Contains('..') -or
         $path -cnotmatch "^(Mods|Public)/$seed/[-a-zA-Z0-9_./\[\]]+$" -or
         $path -match '/WorldMap/|/Ai/|/Vision/|/LightProbes/.+\.dds$|/35cf856a-') { throw 'Invalid base path' }
+    if ($path -match '/Story/' -and $path -cne "$module/Story/RawFiles/Goals/VW_Opening.txt") { throw 'Unexpected story file' }
     $id=[IO.Path]::GetFileNameWithoutExtension($path)
     $changed=(Get-FileHash -LiteralPath "$data/$path").Hash -cne $hash
     if ($changed -and (!$Compiled -or ($path -notmatch '/meta\.lsb$|/LightProbes/' -and $id -cnotin $physics.parts.root))) {
         throw "Unexpected change $path"
     }
-    if ($path -notmatch '/Story/') { $paths+=$path }
+    $paths+=$path
 }
-if (($paths | Sort-Object -Unique).Count -ne 62) { throw 'Invalid base manifest' }
+if (($paths | Sort-Object -Unique).Count -ne 63 -or $paths -cnotcontains "$module/Story/RawFiles/Goals/VW_Opening.txt") { throw 'Invalid base manifest' }
 foreach ($card in 'thumbnail','templateThumbnail','banner') {
     $path="$level/$card.png"
     if ($path -cnotin $paths -or (Get-FileHash "$data/$path").Hash -cne (Get-FileHash "$PSScriptRoot/cards/$card.png").Hash) {
@@ -102,7 +105,16 @@ if (!$Compiled) {
 }
 & $Python -B "$PSScriptRoot/cook.py" "$base/Cook" --verify "$data/Public/$seed/Assets/Physics"
 if ($LASTEXITCODE) { throw 'Physics geometry readback failed' }
-$io=[IO.File]::OpenRead("$storyDir/story.div.osi")
+# The GM loader recompiles raw add-on goals. Keep the editor binary as private evidence.
+$binary=if ($PreparationStory) {
+    $capture=Get-Item -LiteralPath $PreparationStory
+    if ($capture.Name -cne 'story_generated.div.osi' -or $capture.LinkType) { throw 'Expected a preparation compiler capture' }
+    $capture.FullName
+} else {
+    $compiledPath=Confirm-VWOutput "$module/Story/story.div.osi"
+    "$data/$compiledPath"
+}
+$io=[IO.File]::OpenRead($binary)
 try { $story=[LSLib.LS.Story.StoryReader]::new().Read($io) } finally { $io.Dispose() }
 $goals=@($story.Goals.Values|Where-Object Name -ceq 'VW_Opening')
 if ($goals.Count -ne 1) { throw 'Expected a single opening goal' }
@@ -118,7 +130,10 @@ if ($targets.Count -ne 11 -or ([regex]::Matches($scriptText,'CharacterUsedItemTe
 Write-Output "$($actual.Count) compiled lines agree with authored rules."
 
 if (Compare-Object $targets $controls.id -CaseSensitive) { throw 'Control UUID mismatch' }
-$paths+=Confirm-VWOutput "$module/Story/story.div.osi"
+if ($PreparationStory) {
+    Write-Output 'Preparation goal readback only. No package written or player delivery verified.'
+    return
+}
 foreach ($part in 'Ai/aigrid.data','Ai/materialgrid.data','Ai/navigationPortals.lsf','Vision/visiongrid.data',
                   'WorldMap/MiniMap.dds','WorldMap/MiniMap.lsb') {
     $paths+=Confirm-VWOutput "$level/$part"

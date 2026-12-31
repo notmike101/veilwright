@@ -35,6 +35,14 @@ function Assert-VWRejected([string]$Reason,[switch]$Compiled) {
 & "$scripts/native.ps1" -Import $Import -Phase2 $Phase2 -Python $Python
 Copy-Item -LiteralPath "$base/Data" -Destination "$run/.local/studio/data" -Recurse
 Assert-VWRejected 'Unbound VW_Walk' -Compiled
+$manifest="$base/SHA256SUMS"
+$original=[IO.File]::ReadAllText($manifest)
+try {
+    [IO.File]::WriteAllText($manifest,($original -replace '/Story/RawFiles/Goals/VW_Opening[.]txt','/Story/story.div.osi'))
+    Assert-VWRejected 'Unexpected story file'
+} finally {
+    [IO.File]::WriteAllText($manifest,$original)
+}
 [IO.File]::AppendAllText("$base/Cook/VW_Walk.obj","# test")
 Assert-VWRejected 'Changed cook mesh'
 [IO.File]::AppendAllText("$scripts/cards/thumbnail.png","test")

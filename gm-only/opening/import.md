@@ -125,6 +125,20 @@ After moving back onto the steps, releasing control, saving, returning to the ma
 
 No multiplayer lobby was opened. This measures no player campaign time. Prepare Campaign rewrote the shared level cache and cleared temporary compiler files on exit even with a new profile. Back those up before launch, copy the saved campaign and fresh compiler evidence privately before quitting, and compare against the complete original inventory after restoration. Never reuse this moved-actor cache as the launch state for fresh players.
 
+### Story correction after native readback
+
+**Reject the 433AFA6A build for quest tests.** The saved campaign had the right dependency and the profile enabled the add-on. Nevertheless, the preparation compiler capture contained 72 goals, zero named `VW_Opening` and no opening key registrations in its generated text. A successful compile can omit the entire quest. The earlier rehearsal shipped the editor binary but excluded the goal source. The package count alone cannot catch that substitution.
+
+The revised [validator](native.ps1) checks the editor binary privately, includes the exact `Story/RawFiles/Goals/VW_Opening.txt` required by the manifest and excludes `Story/story.div.osi` from the PAK. This follows the [earlier scene packaging path](../payload.ps1). The other 76 extracted files matched the played build byte for byte. Two detached builds produced 13,640,439 bytes each with SHA-256 `043433308DC7956DEF80B5FD6C9E5D3ECBBB479EB929CADBBDD9DC2F7446E5C4`. This replacement has **not** been loaded in DOS2.
+
+On the next isolated run, first use a clean campaign and verify module, cache and package identity. Copy the fresh Temp/Story directory into private scratch before quitting. Require a clean compiler log, exactly one goal title and matching generated text as in [the earlier preparation check](../../test/preparation.ps1). That script's `-Scene` switch targets the old VW_A01 goal. For this revision set `$capture` to the copied Story folder and run the following from the detached workspace after shutdown.
+
+```powershell
+& ./gm-only/opening/native.ps1 -Import $import -Phase2 ../phase2 -Python $python -Compiled -PreparationStory "$capture/story_generated.div.osi"
+```
+
+This read-only mode checks the captured binary for exactly one opening goal, all 422 lines and the exact control IDs. It does not establish provenance, freshness or a live turn. The failed game capture was rejected. A renamed copy of the editor binary served only as a positive parser control. Do not substitute it for a game capture. Require an actual preparation pass before testing avatar state or replay.
+
 ## Two-avatar acceptance on the exact compiled revision
 
 Record the package SHA-256, module revision, scene-cache ID, AI grid hash and build time. Use two disposable adventurers under local isolation only. Verify [the guarded route and its refusal](goals.md#referee-card), including handoff of a repeated lever to the other character. Reject any inventory UI or unintended loot.
