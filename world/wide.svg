@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1024" width="1600" height="1024" role="img" aria-labelledby="title desc">
+<title id="title">Orvel · the long crossings</title>
+<desc id="desc">Chart of surveyed travel from eighty degrees west to one hundred east. North above. Tair lies above the Istra Sound, Rainward on the west, Aun south. The Mere divides Istra from Namar, where the Oru bends east before it reaches Koro. Dotted limits continue off the survey.</desc>
+<defs>
+  <pattern id="grid" x="80" y="144" width="160" height="160" patternUnits="userSpaceOnUse"><path d="M160 0H0V160" stroke="#52757c" fill="none" stroke-width="1.5"/></pattern>
+  <pattern id="woods" width="13" height="14" patternUnits="userSpaceOnUse"><path d="m2 10 4-6 4 6" stroke="#617863" fill="none" stroke-width="1.5"/></pattern>
+  <pattern id="high" width="30" height="20" patternUnits="userSpaceOnUse"><path d="m0 18 9-13 5 7 4-5 10 11" stroke="#865847" fill="none" stroke-width="2"/></pattern>
+  <g id="p"><circle r="5" fill="#fdf4d9" stroke="#122f39" stroke-width="2.5"/></g>
+  <style>
+  text{font:20px Georgia,serif;fill:#ffefc9}
+  .label{font: bold 20px Georgia,serif;fill:#153440;stroke:#e6cea1;stroke-width:4;paint-order:stroke}
+  .region{font: bold 21px Georgia,serif;letter-spacing:4px;fill:#704334}
+  .fine{font:16px Arial,sans-serif;letter-spacing:1px;fill:#c1d9d0}
+  .sea{font:italic 32px Georgia,serif;letter-spacing:7px;fill:#87bec0}
+  .shore{fill:#e6cea1;stroke:#ffefd0;stroke-width:3;stroke-linejoin:round}
+  .river{fill:none;stroke:#286477;stroke-width:4;stroke-linecap:round}
+  .sail{fill:none;stroke:#ffb28a;stroke-width:3;stroke-dasharray:8 6}
+  .foot{fill:none;stroke:#973529;stroke-width:3.5;stroke-dasharray:4 6}
+  </style>
+</defs>
+<path fill="#103541" d="M0 0h1600v1024H0z"/>
+<path fill="url(#grid)" d="M80 104h1440v850H80z"/>
+<g stroke="#d7b681" fill="none"><path d="M22 22h1556v980H22zM80 104h1440v850H80z"/><path opacity=".6" d="M720 104v850M80 784h1440"/></g>
+<text x="80" y="76" style="font-size:40px;letter-spacing:8px">ORVEL</text><text x="325" y="76" style="font-size:29px;font-style:italic">The long crossings</text>
+<text x="1520" y="72" text-anchor="end" class="fine">THE INHABITED BELTS   /   TABLE YEAR 410   ·   NORTH UP</text>
+<g text-anchor="end"><text class="fine" x="74" y="150">80°</text><text class="fine" x="74" y="310">60°</text><text class="fine" x="74" y="470">40°</text><text class="fine" x="74" y="630">20°</text><text class="fine" x="74" y="790">0°</text><text class="fine" x="74" y="950">20°S</text></g>
+<g text-anchor="middle"><text class="fine" x="240" y="132">60° W</text><text class="fine" x="480" y="132">30° W</text><text class="fine" x="720" y="132">VENN 0°</text><text class="fine" x="960" y="132">30° E</text><text class="fine" x="1200" y="132">60° E</text><text class="fine" x="1440" y="132">90° E</text></g>
+<path class="shore" d="M282 421 269 411 289 396 270 390 252 360 239 344 255 329 246 300 265 277 297 282 360 236 412 255 467 209 510 212 566 181 620 193 660 170 692 200 717 180 737 189 759 176 782 192 821 160 866 174 907 165 894 208 947 232 902 250 932 280 910 302 937 321 895 345 888 366 853 357 827 394 815 373 838 340 804 325 780 328 772 328 748 338 714 350 693 377 720 400 766 402 752 410 721 409 680 441 642 425 608 464 552 456 529 501 486 524 460 487 453 501 430 474 418 510 370 546 352 529 368 502 329 486 315 436 305 450Z"/>
+<path d="M251 348 276 293 369 264 455 301 422 395 355 445 310 410Z" fill="url(#woods)"/>
+<path fill="url(#high)" d="M281 288 413 268 507 308 515 450 477 486 457 377 356 302Z M480 244 580 212 688 240 794 227 873 248 795 278 663 274Z"/>
+<path class="river" d="M502 351Q431 408 398 410T278 413M581 332Q619 341 646 373L693 377M764 267 772 328M775 238 759 176"/>
+<path class="foot" d="M722 400 651 389 607 356 551 342 516 354 502 351M764 267 790 251 775 238M772 328 822 300 855 338 820 390"/>
+<path class="shore" d="m774 405 14-4-3 5z m23-5 12-3 5 12z m26-2 9 8-7 7z M703 445 720 438 727 449 705 454Z M687 456l12-5 3 9-13 4z M659 464l15-2 1 8-14 6z M626 480l7-2 4 12-13 4z M597 494l11-5 3 8-13 3z M595 503l5-2-2 6z"/>
+<path class="shore" d="M1198 260 1225 221 1242 240 1305 204 1329 225 1376 196 1432 217 1491 196 1504 239 1487 289 1500 354 1474 418 1496 463 1468 521 1476 574 1433 628 1450 662 1422 710 1376 694 1352 711 1311 701 1306 721 1276 695 1257 711 1252 677 1215 661 1191 607 1204 572 1164 514 1176 473 1152 448 1166 426 1154 392 1173 386 1166 345 1183 331 1170 302Z"/>
+<path fill="url(#high)" d="M1204 277 1261 243 1274 296 1214 412 1222 539 1192 490 1180 397Z M1395 325 1463 375 1447 540 1405 603 1390 543 1420 461Z"/>
+<path fill="url(#woods)" d="M1200 581 1324 612 1410 595 1409 670 1356 692 1274 672 1215 644Z"/>
+<path class="river" d="M1212 451Q1262 477 1290 562T1351 646L1306 721M1406 497Q1326 527 1290 562M1403 571L1339 619"/>
+<path class="foot" d="M1152 448 1182 444 1212 451M1152 448 1182 392"/>
+<path class="shore" d="M913 394l8-8 2 12z m110 19 9-14 3 14-8 5z M1272 846 1290 838 1289 861 1302 880 1320 847 1362 853 1353 868 1366 905 1336 928 1280 906 1235 935 1197 889 1256 872Z m63-110 5 8-7 5z m-9 48 7 12-9-2z"/>
+<path class="sail" d="M720 400 715 446 693 458 667 468 630 485 604 495 598 504 598 530M823 405 918 393 1028 412 1152 448M1306 721 1335 750 1329 787 1302 841 1302 880M282 419Q219 345 265 277"/>
+<path stroke="#94bab4" stroke-width="2" stroke-dasharray="3 7" fill="none" d="M1198 260Q1325 154 1491 196M1491 196Q1545 520 1422 710M1197 889Q1220 964 1336 928"/>
+<g text-anchor="middle"><text class="region" x="696" y="224">TAIR</text><text class="region" x="1350" y="315">NAMAR</text><text class="region" x="635" y="306">LETH</text><text class="region" x="605" y="414" style="font-size:16px">HADRAN</text><text class="region" x="550" y="325" style="font-size:16px">ISSEL</text><text class="region" transform="translate(323 377)rotate(-70)" style="font-size:16px">RAINWARD</text><text class="region" x="1248" y="899" style="font-size:15px">YARET</text></g>
+<g class="sea"><text class="sea" x="129" y="517">Ulu</text><text class="sea" x="799" y="558">The Mere</text><text class="sea" x="500" y="707" style="font-size:24px">Southern soundings</text></g>
+<g text-anchor="end">
+<text x="248" y="280">White Steps</text><text x="234" y="310">Toran</text><text x="226" y="345">Ossul</text><text x="250" y="388">Ilaun</text><text x="268" y="431">Poru</text>
+<text x="1130" y="476">Doura</text><text x="1143" y="390">Isker</text><text x="576" y="502">Sile</text><text x="583" y="534">Wick</text>
+</g>
+<g><text x="765" y="164">Naul</text><text x="733" y="367" style="font-size:16px">Istra</text><text x="736" y="438">Venn</text><text x="840" y="425">Usk</text><text x="902" y="375">Latch</text><text x="994" y="448">Thumb</text><text x="725" y="475">Mavi</text><text x="618" y="544" style="letter-spacing:6px">AUN</text><text x="897" y="800" class="fine">EQUATOR</text><text x="1370" y="756">Koro</text></g>
+<g><text class="label" x="361" y="442">Mouths</text><text class="label" x="413" y="380">Olt</text><text class="label" x="1167" y="430">Keel</text><text class="label" x="1224" y="458">Sut</text><text class="label" x="1305" y="563">Veh</text><text class="label" x="1340" y="624">Oru</text></g>
+<g>
+<use id="venn" xlink:href="#p" x="720" y="400"/>
+<use id="mavi" xlink:href="#p" x="715" y="446"/>
+<use id="enno" xlink:href="#p" x="693" y="458"/>
+<use id="vaia" xlink:href="#p" x="667" y="468"/>
+<use id="pearhook" xlink:href="#p" x="630" y="485"/>
+<use id="sile" xlink:href="#p" x="604" y="495"/>
+<use id="wick" xlink:href="#p" x="598" y="504"/>
+<use id="usk" xlink:href="#p" x="823" y="405"/>
+<use id="latch" xlink:href="#p" x="918" y="393"/>
+<use id="thumb" xlink:href="#p" x="1028" y="412"/>
+<use id="doura" xlink:href="#p" x="1152" y="448"/>
+<use id="keel" xlink:href="#p" x="1182" y="444"/>
+<use id="sut" xlink:href="#p" x="1212" y="451"/>
+<use id="veh" xlink:href="#p" x="1290" y="562"/>
+<use id="koro" xlink:href="#p" x="1306" y="721"/>
+<use id="yaret" xlink:href="#p" x="1302" y="880"/>
+<use id="steps" xlink:href="#p" x="502" y="351"/>
+<use id="mouths" xlink:href="#p" x="398" y="410"/>
+<use id="bride" xlink:href="#p" x="297" y="414"/>
+<use id="poru" xlink:href="#p" x="282" y="419"/>
+<use id="ilaun" xlink:href="#p" x="266" y="386"/>
+<use id="ossul" xlink:href="#p" x="244" y="344"/>
+<use id="toran" xlink:href="#p" x="246" y="305"/>
+<use id="white-steps" xlink:href="#p" x="265" y="277"/>
+<use id="reed" xlink:href="#p" x="772" y="328"/>
+<use id="naul" xlink:href="#p" x="759" y="176"/>
+<use id="pela" xlink:href="#p" x="815" y="400"/>
+<use id="isker" xlink:href="#p" x="1182" y="392"/>
+</g>
+<g transform="translate(116 638)">
+<path d="M0 0h304v267H0Z" fill="#0d2d38" stroke="#d3b579"/>
+<text x="22" y="38" style="font-size:25px">At the chart table</text>
+<path d="M22 70h48" class="sail"/><path d="M22 102h48" class="foot" style="stroke:#e28568"/><path d="M22 134h48" stroke="#519caf" stroke-width="4"/>
+<g><text x="83" y="76">Sea passage</text><text x="83" y="108">Land or carry</text><text x="83" y="140">River</text></g>
+<text class="fine" x="22" y="180">North stretched east and west.</text><text class="fine" x="22" y="205">Coasts beyond landfalls</text><text class="fine" x="22" y="227">approximate. Use pilot books</text><text class="fine" x="22" y="249">for distances.</text>
+</g>
+<text x="80" y="986" class="fine">CHART SCHOOLS   /   THE VENN MERIDIAN</text><text x="1520" y="986" text-anchor="end" class="fine">ONE DEGREE NORTH   ·   61 KM</text>
+</svg>

@@ -2,7 +2,7 @@
 
 *Orvel • An original fantasy setting for Veilwright • Table Year 410*
 
-**Reader's guide.** Everything in this directory is for players. Follow the links for a traveller’s view of Orvel. The speakers disagree about history and a boatman’s best time is rarely a promise.
+**Reader's guide.** Everything in this directory is for players in 410. Playing in an earlier year? Take only your traveller’s sheet below. The atlas and histories tell what came after. Follow the links for a traveller’s view of Orvel. The speakers disagree about history and a boatman’s best time is rarely a promise.
 
 ![A chart of the inner coast, from the mountains of Issel to the eastern sea passage, with the islands of Aun to the south](orvel.svg)
 
@@ -18,12 +18,16 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 
 | If you want to… | Open… |
 | --- | --- |
+| Cross an ocean, or set out from the far end of a river | [The wide chart](wide.svg) · [Namar and the islands](far.md) · [Rainward](rainward.md) |
 | Find a coast, mountain road or harbour | [The regional chart](orvel.svg) and [the road book](roads.md) |
 | Follow a route beyond the coast or check a tide | [The table of crossings](atlas.md) and [the route diagram](routes.svg) |
+| Rent a room for a business, hire out or seek work abroad | [Notices in the employment rooms](hiring.md) |
 | Put a price on a meal, a horse relay or a shipload of grain | [What a road can carry](trade.md) |
 | Work out why the neighbours disagree | [The short history](history.md) |
 | Choose a name, a trade, a debt or a family | [People and speech](people.md) |
+| Go to the theatre, take a pilgrim cup or visit the dead | [A coat big enough for two](devotions.md) |
 | Play someone with a faith, a craft or an unusual gift | [Hands and wonders](wonders.md) |
+| Visit another time with only what a traveller knew then | [Twelve Doors](doors.md) · [Yaret](second.md) · [Aloa](aloa.md) · [The Hesh](bluff.md) |
 | Find a public custom or a place by name | [The pocket index](index.md) |
 
 ## A world in five journeys
