@@ -1,6 +1,6 @@
 # The opening at the table
 
-**GM only · spoilers through A04.** Use this beside [the first morning](../design/day1.md), [the two-seat procedure](../design/table.md) and [the adaptation notes](../design/handoff.md). The rehearsal answers a narrow question. If two people choose differently, what actually survives the cut? It runs locally with the Python 3.12 standard library, with no clients, speech, model or editor. It has no clock.
+**GM only · spoilers through A08.** Use this beside [the first morning](../design/day1.md), [the two-seat procedure](../design/table.md) and [the adaptation notes](../design/handoff.md). The rehearsal answers a narrow question. If two people choose differently, what actually survives the cut? It runs locally with the Python 3.12 standard library, with no clients, speech, model or editor. It has no clock.
 
 ## Try a turn
 
@@ -43,3 +43,27 @@ The final `depart` commits [Q1](../design/inventory.json) once. Inspect `slots.s
 * The rehearsal fixes both seats within earshot at the initial find, both alone for the quiet tests and Sol with the company for an invited hearing. It uses staged outcomes for pressure and damage. It does not settle open-ended combat, new magic, changed attendance, real testimony or later quests. There are no measured minutes, native saves or player-delivery results here.
 
 The regression suite checks five full example paths, placement and inventory references, rejection and a separate-process CLI restart. The examples include clean cooperation, a costly intervention, complete refusal, a missing object and a contested hearing. An automated route gives no evidence of play duration.
+
+## Continue through the second cut
+
+**GM only · A05–08.** Keep the first CLI for the opening. After a completed `depart`, switch to [afternoon.py](afternoon.py) with the **same** trial. It verifies the opening and adds an `afternoon` table bound to the exact ordered opening choices and continuation source. The opening rows stay unchanged and its CLI still reports the first cut. Keep both source versions with the trial. Run one local referee, use only trusted synthetic histories and stop if either seat disconnects.
+
+```powershell
+python -B gm-only/opening/test_afternoon.py
+python -B gm-only/opening/afternoon.py --trial dress --gm
+```
+
+Use `--record SEQ BEAT P1 P2` as before, continuing the sequence. For example, after turn 20 with two yard visitors try `--record 21 change orders beam`, then `--record 22 board plain grind`. Check the offer again after every turn. The CLI prints only status, sequence and completion unless you explicitly select the private GM view. A loaded trial and an exact duplicate emit no new effect.
+
+| Scene | Run at the table | What carries |
+| --- | --- | --- |
+| A05 | Ask about the lost breakfast and the wrist before offering change. One shared scale. The worker spends the hour while a partner at the board can read a mark or take the clerk's offer. If alone, finish the hour before examining the board. | Track the hour and the borrowed pot separately. Turning the board closes the introduction. An errand or a mark still leads to the steps. The clerk has names, never an address from this alone. |
+| A06 | Start with the clerk in the queue. On the second exchange he walks above the sightline. On the third he comes back. Wait for that opening, draw him away with wages or cover the exchange. If no lid is left, go on by public ground. | A visible exchange earns the clerk a description. A direct walk with him following reveals the doors unless diverted. A promise admits just that speaker. People staying above may see the frames without an invitation. |
+| A07 | Hold strain while a partner uses an apron, ballast or a delivered length. An invited visitor can call for help. If no other repair is named, the visitor supplies an apron while a resident takes the strain. On the first miss lift the ladder. On the second slide the bed and lose the saw case overboard. | Only a completed line repair spends one length. Check the loss before promising tools. Seek an agreement only at a door that actually spoke to that visitor. Treat the original marker positions as historical. |
+| A08 | Offer a witnessed guarantee, an agreed challenge or an authorized sample and a second observer. Otherwise play the search. Each unopposed exchange brings the runner to the shelf, around the turn, then into view. A tipped bundle buys one turn. A screen and disarm together win a yield. | For each household record actual confidence or a refusal. Any unauthorised sighting or public disclosure takes precedence even if someone else agreed. No action here relocates residents. Use the recorded counts until the referee establishes a move. |
+
+**Missing stock.** If the case went overboard, the full division stays unavailable even with both contacts. Show the narrowing gap. Resolve the work of retrieving the case from the shallow gravel at the table. Only after confirming its contents are usable, record a separate `claim recover pass` turn (reverse seats as needed, or use `recover` for both helpers). A withdrawn seat stays `away`. An attempt alone earns nothing. The original loss stays on record. Recovery returns to the claim and does not repair the floor. If the visitors decline or cannot recover it, proceed with another resolution. Use the manuscript for a partial return.
+
+**At the bench.** With two consenting contacts and a willing guarantor, both can choose `divide`. Lay out two coarse, two fine and four general blades. Mark one fine and one general as set. P1 keeps a coarse blade and either the set fine, an unset fine or an unset fine with a borrowed iron. P2 must outfit a pair lacking an iron and a generalist, in that order. Make the players return the other four, including one coarse and one fine. A proposal taking two fines leaves no fine to return. An unset blade without an iron costs a job. Leave the stock intact after a failure, invite a revision or contest the debt and lose today's buyer. Record the completed handover only when the witness and guarantor are real in the fiction.
+
+**Limits.** The paired rehearsal treats the direct visitor as an observer until the shared rescue. Two direct visitors skip A05 and A06. A deliberate withdrawal uses `away`, never a lost connection. Two withdrawals go to [the unattended calendar](../design/wake.md). The stage assumes both groups are still home, the clerk is present and willing contacts can grant the stated permissions. Resolve earlier intervention, new magic, an absent witness, denied consent or an actual move in the [manuscript](../design/day1.md) instead of forcing an option. The ledger stops before A09. It does not run engine movement, native combat, networking, speech or a real-time clock.

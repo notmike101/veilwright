@@ -1,6 +1,6 @@
 # GM only · Opening production book
 
-**Spoilers through A04.** Keep this directory and every render off the player display. Start with [the manuscript](../design/day1.md) for the situation and [the rehearsal](flow.md) for a two-seat run. The scene budget in [the book inventory](../design/inventory.json) is 35 + 45 + 40 + 40 = **160 estimated active minutes** on a developed route. Refusals can be much shorter. Neither rendering nor stepping through the ledger measures playtime.
+**Spoilers through A08.** The native set covers A01–04. The [paired rehearsal continues through A08](flow.md#continue-through-the-second-cut) offline. Keep this directory and every render off the player display. Start with [the manuscript](../design/day1.md) for the situation and [the rehearsal](flow.md) for a two-seat run. The opening's scene budget in [the book inventory](../design/inventory.json) is 35 + 45 + 40 + 40 = **160 estimated active minutes** on a developed route. Refusals can be much shorter. Neither rendering nor stepping through the ledger measures playtime.
 
 ![High Wing, blocking study](views/house.png)
 
@@ -33,11 +33,12 @@ Run from the worktree root with Python 3.12 and assertions enabled.
 
 ```powershell
 python -B gm-only/opening/test_flow.py
+python -B gm-only/opening/test_afternoon.py
 python -B gm-only/opening/foley.py
 python -B gm-only/opening/audit.py
 ```
 
-The first command exercises five example routes plus validation, contention and restart checks. The second recreates missing original mono 48 kHz 16-bit effects and refuses to replace different bytes. The third checks references, positions, abstract connectivity, sound samples and PNGs. The 13 links indicate spatial intent only. Rehearsal does not perform pathfinding. [Follow the CLI walk-through](flow.md#try-a-turn) to inspect a new trial or resume a closed one.
+The first command exercises five example routes plus validation, contention and restart checks. The next rehearses the second cut, including a split route and retries. The third recreates missing original mono 48 kHz 16-bit effects and refuses to replace different bytes. The fourth checks references, positions, abstract connectivity, sound samples and PNGs. The 13 links indicate spatial intent only. Rehearsal does not perform pathfinding. [Follow the CLI walk-through](flow.md#try-a-turn) to inspect a new trial or resume a closed one.
 
 Use Blender 5.2.1 in background mode. Work only in a disposable output tree. The commands replace generated files under `.local/opening/`. Keep hand edits elsewhere. The `save` flag writes `opening.blend` before the alternate outcome.
 
