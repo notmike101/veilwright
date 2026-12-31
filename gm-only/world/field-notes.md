@@ -107,3 +107,29 @@ Edition **5237008a**. Three readers saw the new choices. In each case the intere
 **The painter** could now work 110 days at Pel with an apprentice. In the end neither could buy a ticket to Hands. In a different century the same reader saved a pasture and found hearths two hundred years later. Where was the drawing that should have lasted twenty-five? See [the image that stays behind and the winter that pays for a departure](moth.md#getting-away-with-your-drawings).
 
 These are local readings, including some low marks after substantial changes. The same occupation can be a pleasure to inhabit and a poor way to make a living. The test is whether you can tell that in time. For a second human sitting, let the next referee inherit only what the first group left in writing. The costs of refusing a position, keeping someone fed and getting a warning to the right shore should still be intelligible.
+
+## Looking past the edge of the new chapters
+
+Edition **61267e71**, three fresh readers. The earlier survey reached Aloa and Yaret. This time readers brought questions back to them from a different coast.
+
+| Question | Two schools and Aloa | Two banks of service | Pel and Yaret |
+| --- | --- | --- | --- |
+| Identity | 10 | 10 | 10 |
+| Geography | 9 | 9 | 10 |
+| Ecology and exchange | 9 | 7 | 8 |
+| Time | 10 | 9 | 10 |
+| Culture and wonder | 10 | 8 | 8 |
+| Power | 9 | 9 | 9 |
+| Lives and sites | 8 | 7 | 8 |
+| Livelihood | 9 | 8 | 8 |
+| Campaign range | 10 | 10 | 10 |
+| Discovery | 9 | 9 | 10 |
+| Mean | 9.3 | 8.6 | 9.1 |
+
+**A teacher** followed the new version of the pictures successfully across 204 years. On the other side of the sea 65 shifts gave a surplus of 114 pinches. The unanswered questions came earlier. Who paid for the [trip to Danel](teeth.md#first-winter-in-the-loft) in 201? How much work could [a household already in debt](first-gardens.md#a-year-on-the-strip) count on after the singers went away?
+
+**A hired voice** managed the whole season indoors on the modern river. In 232 the journey on the old road worked down to the last change of horses. The referee still had to invent a foreigner's reception at the end of it. The reader asked for someone willing to hire a speaker of two tongues, an obligation that would put the new hire at odds with the first employer, the date of repayment and a way back. Meet [Tin White](kings.md#the-voice-at-the-south-station) before taking [the willow gut](kings.md#the-quiet-way-back-to-the-coast).
+
+**A junior artist** could now leave, come home and use the old drawings to choose a new inspector. The reader checked a good winter at seventy clear, then tried the early ice and found a hole of 170. See [the rivet maker's second business](moth.md#getting-away-with-your-drawings). At the [second well](yaret.md#begin-in-214) the same reader could protect an older relative with one sheet over in ten days. Travelling together on the raft still required guessing the fare.
+
+The tests cover a choice of starts, with the most persistent uncertainties in the interval between jobs and in territory away from the named towns. A referee can learn more by pressing on one of those margins than by repeating a successful season with the same household. Read the dates in these notes as edition marks. Later changes do not alter what a reader found.

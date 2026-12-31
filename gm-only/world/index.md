@@ -18,7 +18,8 @@
 | Karru, Usk, dog pit | [Turf and the handlers](teeth.md#what-becomes-of-a-mercy) | [A different history for the school](teeth.md#if-the-boy-comes-up) |
 | Thumb, Tenne, Grev | [The island](teeth.md#an-ally-on-thumb) · [Two lives](teeth.md#a-house-for-the-other-life) | [Living through winter](teeth.md#the-low-garden) · [Time at sea](teeth.md#how-far-a-voice-can-travel) |
 | Ibb, Wen, Serret, Iss, Burren, Tan, Senn, Caird, Isk, Varrad | [The crown by reign](kings.md#three-reigns-and-a-boat) · [Baret and Luck](kings.md#the-youngest-paymaster) | [First lifting](kings.md#men-who-could-stop-a-ship) · [247](kings.md#the-year-of-one-hand) |
-| Dret, Erel, Marching House, relief clerks, yellow works | [Season in 232](kings.md#a-quarter-in-yellow) | [The quarry in two centuries](kings.md#the-room-with-the-open-windows) |
+| Dret, Erel, Marching House, relief clerks, yellow works | [Season in 232 and village in 410](kings.md#a-quarter-in-yellow) | [The quarry in two centuries](kings.md#the-room-with-the-open-windows) |
+| Tin White, Honey, bilingual work | [Village hire](kings.md#the-voice-at-the-south-station) | [The three islands and return to Venn](kings.md#the-quiet-way-back-to-the-coast) |
 | Mair, Narnock, Orol, Vett, Rai, Thim | [Trial in 232](kings.md#the-basin-at-pela) · [Getting to Harrow](kings.md#a-war-heard-twice) | [An escort in 410](kings.md#who-still-takes-the-salt) |
 | Adra, Belen, High Road, Low Court, Axle Houses | [Harrow Court and the pass](currents.md#hadran--two-crowns-on-a-broken-bridge) | [The three staffs](year.md#the-three-staffs) |
 | Ari Rod, Nim, Tel Verry | [Bell Sand](bell-sand.md#one-tide-on-foot) · [The turn](bell-sand.md#the-nurse-with-the-tax-key) | [The war of the empty rooms](bell-sand.md#the-war-of-the-empty-rooms) |
