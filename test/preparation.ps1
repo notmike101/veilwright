@@ -4,11 +4,13 @@ param(
     [Parameter(Mandatory)][string] $ToolsPath,
     [switch] $Scene,
     [switch] $Unbound,
-    [switch] $Illustration
+    [switch] $Illustration,
+    [ValidateNotNullOrEmpty()][string] $EarlierCapture
 )
 $ErrorActionPreference = 'Stop'
 if ($Unbound -and !$Scene) { throw 'Unbound requires a scene capture' }
 if ($Illustration -and (!$Scene -or $Unbound)) { throw 'Illustration requires a bound scene' }
+if ($EarlierCapture -and (!$Scene -or $Unbound)) { throw 'Reopening requires a bound scene' }
 $root = Split-Path -Parent $PSScriptRoot
 $divine = (Get-Item -LiteralPath "$ToolsPath/Divine.exe").FullName
 $capture = (Get-Item -LiteralPath $CapturePath).FullName
@@ -59,6 +61,19 @@ if ($Scene -and !$Unbound) {
     $key = $scenes[0].SelectSingleNode("attribute[@id='ID']").value
     if ($key -cnotmatch '^VW_A01_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') { throw 'Unexpected scene ID' }
     $level = Read-CaptureResource "LevelCache/$key.lsf"
+    if ($EarlierCapture) {
+        $before = Get-Item -LiteralPath "$EarlierCapture/Story/Log.txt"
+        if ($before.LastWriteTimeUtc -ge (Get-Item -LiteralPath "$story/Log.txt").LastWriteTimeUtc) {
+            throw 'Expected a later native compilation after reopening'
+        }
+        # Globals.lsf contains runtime state and can change even in preparation.
+        foreach ($file in 'GMScenes.lsf', "LevelCache/$key.lsf") {
+            if ((Get-FileHash -LiteralPath "$EarlierCapture/$file").Hash -ne (Get-FileHash -LiteralPath "$capture/$file").Hash) {
+                throw 'Scene list or authored level changed after reopening'
+            }
+        }
+        Write-Output 'Newer compiler log and identical scene list and authored level. Runtime globals excluded.'
+    }
     $ids = @([regex]::Matches($goal, 'DB_VW_A0[12]\("([a-f0-9-]{36})"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
     $cast = @([regex]::Matches($goal, 'DB_VW_Resident\("([a-f0-9-]{36})"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
     if ($ids.Count -ne 6 -or $cast.Count -ne 2) { throw 'Expected six interaction targets and two residents' }

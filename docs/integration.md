@@ -2,6 +2,29 @@
 
 The [offline preparation test](probe.md) passed in an actual GM scene. A separate [source-built probe](live.md#verify-native-compilation) compiled inside a fresh GM preparation campaign. A [live test](live.md#live-test-record) then confirmed an automatic host response on the adventurer client and a synchronized save reload.
 
+## Checking a saved level twice
+
+Keep the test offline in **Game Master → Prepare Campaign**. Use a dedicated disposable campaign, a fresh level cache and a single verified copy of the package. Store two separate captures outside the game’s discovery paths. Include the saved campaign metadata as `campaign.lsf`, active session metadata as `active.lsf`, `GMScenes.lsf`, `LevelCache/` and that preparation’s generated `Story/` directory. Preserve timestamps. Exit to the main menu between captures. Select the same campaign, open Scenes, then right-click its single card and choose **Load Scene Level**. Check the visual before collecting the second capture.
+
+Run these checks with the matching revision of the level and its staged editor project. The public example has fewer actors than the current private production build. Never mix a saved cache with a revised level just because the name matches.
+
+```powershell
+./test/preparation.ps1 -Scene -ToolsPath $tools -CapturePath $first
+./test/preparation.ps1 -Scene -ToolsPath $tools -CapturePath $second -EarlierCapture $first
+```
+
+Each pass compares the saved and active metadata for that run, checks the expected module and object identities, and matches the generated rules against the source. The second requires a later compiler log and equal SHA-256 hashes for the saved scene list and the named level. The time check guards against accidentally using the first capture twice. Keep the original files and observe the actual reload, since timestamps alone cannot establish a new run.
+
+The six-encounter build passed both checks. Two negative controls failed as expected, one with the same log twice and one with a damaged scene list. The metadata version changed between runs. The global cache also changed, including level references, flags and timer fields. Keep it in each capture for diagnosis. The authored scene comparison deliberately excludes runtime globals. Player decisions, pending movement and one-shot effects require a separate test from a running game save.
+
+## Current offline production test
+
+One level contains three connected areas, six short encounter prototypes and an optional interaction. A fresh 217-file package rebuilt byte for byte. Two original props were visible in DOS2. The official editor recorded 16 actions on the longer route, including an incorrect object and a repeated interaction after completion. Eight movement callbacks arrived. A second fresh preview took a different opening route. Replaying the longer trace through a separate local database recovered six decisions after restart and suppressed all six retries.
+
+The longer route took 278.875 seconds from starting preview to resolution, including automation overhead. The final repeat and the alternate run are excluded. This is a regression measurement with a known solution. For pacing, time two players together from first control to resolution, record their chosen route, and exclude setup, interruptions and retries. Do not add simultaneous player times or alternative paths. The 20–30 minute segment and three full eight-hour sessions remain unverified.
+
+The package includes an original 1.58-second WAV. The official story compiler accepted the named resource literal without an explicit GUIDSTRING cast. A detached compiler had accepted syntax the native compiler rejected. Rebuild the story before previewing so an earlier compiled copy cannot produce a misleading result. One matching HUD sound call appeared on the direct route and none on the control. The run was muted. Check audible output, overlap and recipient isolation separately. Only use party-safe material for native cues.
+
 ## Tools and roles
 
 | Component | Job | Evidence boundary |
