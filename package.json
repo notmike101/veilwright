@@ -5,7 +5,8 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "test": "node test/rehearsal.mjs",
-    "check": "npm run lint && npm test"
+    "test:offline": "python -B test/batch.py && python -B test/receipts.py && python -B test/rejoin.py",
+    "check": "npm run lint && npm test && npm run test:offline"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
