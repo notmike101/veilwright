@@ -1,8 +1,35 @@
 """Check both Orvel shelves and keep the public reading path self-contained."""
 
+from math import acos, cos, degrees, radians, sin
 from pathlib import Path
 import re
 from xml.etree import ElementTree
+
+
+def check_passages(chart):
+    """An actual route may run long, but it cannot beat the great circle."""
+    points = {}
+    for site in chart.iter():
+        if site.get("id") and site.get("x"):
+            # The survey uses eight drawing units per degree.
+            points[site.get("id")] = (radians((784 - float(site.get("y"))) / 8),
+                                      radians((float(site.get("x")) - 720) / 8))
+    routes = (
+        ("venn mavi enno vaia pearhook sile wick", [360, 160, 175, 265, 180, 80]),
+        ("mavi usk reed venn pela usk", [680, 730, 640, 510, 80]),
+        ("usk latch thumb doura keel sut veh koro yaret", [520, 640, 820, 180, 220, 1200, 1700, 1600]),
+        ("steps mouths bride poru ilaun ossul toran white-steps", [840, 650, 120, 280, 390, 340, 240]),
+        ("reed naul", [1480]),
+        ("doura isker", [480]),
+    )
+    for line, lengths in routes:
+        names = line.split()
+        for here, there, limit in zip(names[:-1], names[1:], lengths, strict=True):
+            a, x = points[here]
+            b, y = points[there]
+            angle = acos(sin(a) * sin(b) + cos(a) * cos(b) * cos(x - y))
+            assert 0 < degrees(angle) * 61 <= limit, (here, there, limit)
+    print(f"Verified {sum(len(legs) for _, legs in routes)} passages on the wide chart.")
 
 
 def check(root):
@@ -11,15 +38,20 @@ def check(root):
     pages = {}
     anchors = {}
     for shelf, names in (
-        (players, "README atlas far history index people rainward roads trade wonders"),
-        (referees, "README annals atlas bell-sand currents editorial first-gardens forest frontiers hesh house incomes "
-                   "index islands namar north rainward uplands wilds year"),
+        (players, "README atlas devotions far history index people rainward roads trade wonders"),
+        (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes "
+                   "index islands namar north rainward soundings uplands wilds year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
         for page in sorted(expected):
             body = page.read_text(encoding="utf-8")
             pages[page] = body
+            count = 0
+            for number, line in enumerate(body.splitlines(), 1):
+                cells = line.count("|") if line.startswith("|") else 0
+                assert not cells or not count or count == cells, (page, number)
+                count = cells
             anchors[page] = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
                              for h in re.findall(r"^#+ (.+)$", body, re.M)}
             if shelf == players:
@@ -34,7 +66,10 @@ def check(root):
     assert set(players.rglob("*.svg")) == charts
     for chart in charts:
         tree = ElementTree.parse(chart)
-        ids = {node.get("id") for node in tree.iter()}
+        if chart.name == "wide.svg":
+            check_passages(tree)
+        ids = [node.get("id") for node in tree.iter() if node.get("id")]
+        assert len(ids) == len(set(ids)), chart
         for node in tree.iter():
             for attr, value in node.items():
                 if attr.endswith("href"):

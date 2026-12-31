@@ -2,6 +2,8 @@
 
 **GM only · Setting spoilers.** [Reader’s guide](../../world/README.md) · [Referee atlas](atlas.md) · [Regional volumes](README.md#the-referees-shelf)
 
+[Starting cards](cards.md) · [Working lives and later surveys](#beyond-the-first-survey) · [Social circles](company.md) · [Calendar concordance](annals.md#two-ends-of-a-year)
+
 ## Referee index
 
 **Spoilers below.** Use the left column when you know the person and the right when you know what changed.
@@ -31,6 +33,10 @@
 
 | Find a person, place or creature | Find the people they need | Find what they can lose |
 | --- | --- | --- |
+| Celi, Alat, Yette, Ote, Gann, Lamps | [Supper](company.md#round-the-table) · [Thall](company.md#thall) | [Oil vote](company.md#the-oil-vote) · [Tuning loft](company.md#the-tuning-loft) |
+| Palli, Cors, Rae, Runa, Pau, Ilo, Tio | [Harrow](company.md#harrow-court) · [Reed Parliament](company.md#reed-parliament) | [Aloa](company.md#aloa) · [Keret](company.md#keret) · [Isken, Ived, Yarrel](company.md#a-bed-for-a-hook) |
+| Rack, Vadro, Leshe, Pommi, Damna, Kessa, Ettu, Kissu | [Wide Sleeve](devotions.md#the-other-side-of-the-mirror) · [Family](devotions.md#a-family-in-rehearsal) | [Holy days](devotions.md#elsewhere-on-a-holy-day) |
+| Pavvi, Sorri, Unoi, Alvo, Ebre, Voase | [Tine](soundings.md#twenty-kitchens) · [Pearl](soundings.md#a-noise-at-pearl) · [Hollow](soundings.md#the-mountain-from-below) | [Survey](soundings.md#the-autumn-sale) · [Encounters](soundings.md#the-passing-show) |
 | Amo, Eren, Mil, Sefa, Onne, Rua, pottery houses, Night Wash | [Doura](namar.md#the-three-teeth) · [Keel](namar.md#when-the-ovens-were-young) | [The painted wall](namar.md#the-last-colour) |
 | Aunet, Lel, Narro, Tavi, Tev, bellows, Ink House | [Company](namar.md#the-brown-company) · [Cliff](namar.md#a-fortnight-outside-the-law) | [Prizes](namar.md#another-score) · [Blood wind](namar.md#the-blood-wind) |
 | Bri, Alo, Vit, Blue, Ochre, Low Choir | [Veh](namar.md#a-bed-on-the-water) · [Koro](namar.md#the-houses-that-outlive-a-tree) | [Yaret passage](../../world/far.md#the-long-afternoon-in-namar) |

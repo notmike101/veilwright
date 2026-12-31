@@ -29,7 +29,7 @@ In 247 a western fleet ran out of water after holding a fort for nine days. At A
 This year two people arrive in the tenth coat.
 
 * **Inae**, who owns the ovens, brings three hundred hot pears and the hide of a very small goat. Her mother was aboard the boat that took the thirsty men off the fort. Inae wants the drenched guest to choose a stranger to feed all winter. She can offer the use of the ovens at night to anyone willing. Her own guest has lived upstairs for nineteen years. They exchange perhaps a dozen words a week through the floor.
-* **Olio**, a pilot who spent the lifting wars as a hostage aboard his father's customers' ships, brings the surviving hostage crews and a skin full of sea water. In his version the cooks scraped so their captors would hear how empty the barrels were. He wants everybody on the beach to hear the names of the pilots' families before the drumming. Two of the people he names never came home. Their son wears one name on each sleeve. He is quite certain one of his fathers deserted.
+* **Olio**, a pilot who spent the last summers of the lifting wars as a hostage aboard his father's customers' ships, brings the surviving hostage crews and a skin full of sea water. In his version the cooks scraped so their captors would hear how empty the barrels were. He wants everybody on the beach to hear the names of the pilots' families before the drumming. Two of the people he names never came home. Their son wears one name on each sleeve. He is quite certain one of his fathers deserted.
 
 A guest can call for water twice. If nobody asks, the children eventually roll a barrel downhill through the dinner. Inae goes after it, Olio sings to those left sitting and the two versions part company. In a year there will be a feast on the hill and another on boats. Where the guest eats this winter decides which one the kiln hands can afford to attend.
 
@@ -48,14 +48,14 @@ In a rising sea the swell comes into the gut from alternate ends. A person on a 
 ## A street still standing
 
 ```text
-                            NORTH BASIN
-             A  Cup stones ~~~~~~~~~ B  Deep step
-             |                         |
- bath path   |     public orchard      |    20 min up
-     F ------D----- gate ----- C -------+-------------- E
-  steam    graves            kilns     |             fog wood
-                            under C    |
-                               G       south beach
+                        NORTH BASIN
+        A  Cup stones ~~~~~~~~~~~ B  Deep step
+        |                         |
+  5 min |      public orchard     | 400 m
+        D graves ----- 90 m ----- C kilns ---- 20 min uphill ---- E fog wood
+        |                         |   G lies below C to E
+  200 m | bath path               |
+        F steam              south beach
 ```
 
 **A · Cup stones.** Five minutes north of the graves on foot. A fan of basalt blocks stands above a narrow strip of sand. Six fishing punts shelter under them, upside down. Brace two together with the long kiln poles and you have a steady floor for setting out trees at sea. The punt people will lend a pair for a night if someone brings their traps in at dawn. They keep arriving at the trials with little bags of soil. They want to grow tobacco.
@@ -145,9 +145,13 @@ The daily round is two hours before breakfast and three after the worst heat, lo
 | Help on picking days or minding the child during kiln shifts | 8 |
 | Left after 149 spent | 21 |
 
+The strip lends two hands to the ovens for four mornings each in the slack weeks. In exchange a neighbour turns fruit for all eight days of the pick. The eight wakes buy a child's place in the pot yard on work days. Pay a stranger six a day instead of the exchange and a picking costs another 48. At the summer 10 start the last gardener has the first pick and the right to its sale. Join her crew for six a full day. She needs two more hands through the fourteenth. Tend her plot through summer 91 for the use of the house, food and dog, then take the strip at autumn 1. Put the kiln's summer pay aside for clothes. Expenses in the table begin with the new turn. The cooks advance the winter sale price on standing fruit on winter 1, before the eight days with the baskets. If a tree disappoints them they expect the difference back.
+
 At this rate a sound year leaves 84 wakes before clothing, illness and presents. A new household arriving a quarter before a sale needs the first **59** after wages to get to a picking. Iali will stake that much for 420 fruit, worth 70 at the next sale. As a second choice the old gardener offers the same loan and will take repayment in a winter of carrying her up the hill twice a week to visit her sister. Both can keep their word. The sister is trying to move in with her.
 
 Lose a quarter of the crop to salt spray and there are 960 fruit in all. Keep 200 and give the ovens their 120. The buyers take 636 for 106 wakes. Four left. Across two quarters the house now comes up twelve wakes short, even before a loan. Two extra kiln shifts will cover it if Taloi has kept his crew. Or take over the gatehouse breakfast for one quarter and get the 120 fruit back. The keeper hands over the keys at the first knock every day. The first knock sometimes comes from the dead.
+
+**The first winter on borrowed pears.** With Iali paid in fruit, 540 are left to sell at six to a wake. For winter and spring combined, 90 from the sale and 180 from the kiln fall 28 short of the 298 needed. Five extra shifts leave two. On the salt crop with the same debt there are only 220 to sell. Take 36 and four pears, find 82 more, or fourteen extra shifts. Before spring there is already a hole of 23 in the winter purse. Spend four more days at the kiln in winter or take 24 of the spring roof pay in advance at the gatehouse, witnessed by Iali. The visiting room needs two hands to strip and reset the roof for seven days in spring, six wakes per person per day with the child welcome. The carrier arrangement with the old gardener keeps the whole fruit sale but costs two mornings a week away from the beds. A neighbour left to cover wants to go dancing in turn.
 
 ### Who stays on the land
 

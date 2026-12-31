@@ -2,6 +2,8 @@
 
 **GM only · Setting spoilers.** [Reader’s guide](../../world/README.md) · [Referee atlas](atlas.md) · [Editorial roadmap and tests](editorial.md) · [Regional volumes](README.md#the-referees-shelf)
 
+**Running tonight?** Take [six starting cards and a year away](cards.md), [a place at a table of power](company.md) or [a ship already at sea](soundings.md#on-deck-in-a-minute). [Look up a person](index.md) or [choose a century](annals.md). The player shelf assumes the present year, even when your table goes back in time.
+
 ## A life at a time
 
 You can start in the middle of an ordinary day. Pick the place where you would like to spend the winter. Give each person one thing that has to be kept warm, one name on a door and one good reason to stay in when the big ships come in.
@@ -20,6 +22,8 @@ You can start in the middle of an ordinary day. Pick the place where you would l
 
 | Country | Places to take a walk | Where the region has a life of its own |
 | --- | --- | --- |
+| [Four reefs](soundings.md#the-pilots-square) | [Tine](soundings.md#twenty-kitchens), [Hollow](soundings.md#the-mountain-from-below), [Pearl](soundings.md#a-noise-at-pearl) and [Hem](soundings.md#the-loose-end) | [Sea stores](soundings.md#a-days-passage), a floating community and the price of a chart |
+| [Thall](company.md#thall) | [A holy stage](devotions.md#the-other-side-of-the-mirror) and [a working household](company.md#the-tuning-loft) | A performance that crosses three generations and a night in the company of the Lamps |
 | [Namar](namar.md) | [Doura](namar.md#the-three-teeth), [Veh](namar.md#a-bed-on-the-water) and [Koro](namar.md#the-houses-that-outlive-a-tree) | An election in paint, a broken river and a moving house. [Chronicle](namar.md#when-the-ovens-were-young) |
 | [Aun in 306](first-gardens.md#at-the-gate) | [Early Aloa](first-gardens.md#a-street-still-standing) and [the Vael](first-gardens.md#the-northern-landing) | An orchard to keep or carry, an inheritance measured in mouthfuls and the first night out of sight of home |
 | [Hesh in 384 or 410](hesh.md#start-here) | [Seff to Colt Fair](hesh.md#the-spear-villages) · [map in 410](../../world/crossing.svg) | A timber war, a veteran's garden and a winter on the open range |

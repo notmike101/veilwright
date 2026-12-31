@@ -24,6 +24,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 | Put a price on a meal, a horse relay or a shipload of grain | [What a road can carry](trade.md) |
 | Work out why the neighbours disagree | [The short history](history.md) |
 | Choose a name, a trade, a debt or a family | [People and speech](people.md) |
+| Go to the theatre, take a pilgrim cup or visit the dead | [A coat big enough for two](devotions.md) |
 | Play someone with a faith, a craft or an unusual gift | [Hands and wonders](wonders.md) |
 | Find a public custom or a place by name | [The pocket index](index.md) |
 
