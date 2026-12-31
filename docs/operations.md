@@ -53,6 +53,41 @@ No paid model service is called by the rehearsal. Development time, inference el
 - A checkpoint mismatch means the event sequence or day disagrees with the database. Verify the working directory. Never change sequence numbers simply to force acceptance.
 - If SQLite is locked, stop other writers and retry the original input. If storage is corrupt or full, stop, preserve the database and any companion files together after processes exit, then recover into a new directory from a known-good copy. Avoid active databases in sync folders.
 
+## Before allocating a native trial
+
+Work privately, with the editor, game and sync writers idle. Resolve each destination including junction targets first. The mounted project leaves consume space on the backing volume. Account separately for the installation, Documents, temporary build space, profiles, caches, archives and restore staging. Neither spare room on another volume nor expected cleanup counts towards recovery.
+
+1. Pin a retained recovery manifest and its SHA-256 from the previous successful rollback. Verify the retained originals against it. Check the live game and editor file versions **and** executable hashes. Rebuild the entire live manifest from the same roots and compare paths and hashes, including profiles, settings, saves and dependencies. Stop on extra, missing or changed files, links, unreadable paths, a different version or a missing restore source. A new legitimate save needs a newly reviewed baseline. Never revert it to make the comparison pass.
+2. Before writing anything, budget each physical destination once in integer bytes. Include the maximum simultaneous unpacked build, mutable snapshots, temporary copies, journal and cache growth under staging. Add worst-case archive copies and enough room for verified replacement files alongside their originals. Include allocation overhead and other concurrent writers. Unknown sizes or shared backing capacity mean stop. Use a separate reserve for the backing store if using a virtual volume.
+3. For direct local drive roots run the following in PowerShell 7 once per volume, supplying the three measured upper bounds. Record the output with UTC time in the private trial report. A missing row, unresolved mount, failed check or unknown figure blocks the run. Leave at least 3 GiB after peak, preferably 8 GiB. Do not count existing retained backups again.
+
+```powershell
+function Measure-VeilwrightReserve($Root, $Stage, $Archive, $Restore) {
+    if ($Root -notmatch '^[A-Za-z]:\\$') { throw 'Use a verified local drive root' }
+    foreach ($n in @($Stage, $Archive, $Restore)) {
+        if (($n -isnot [int] -and $n -isnot [long]) -or $n -lt 0) { throw 'Unknown allocation' }
+    }
+    $free = [IO.DriveInfo]::new($Root).AvailableFreeSpace
+    $peak = [decimal]$Stage + $Archive + $Restore
+    $margin = $free - $peak
+    [pscustomobject]@{
+        UTC = [datetime]::UtcNow.ToString('o')
+        Root = $Root
+        Free = $free
+        Staging = $Stage
+        Archives = $Archive
+        Restoration = $Restore
+        Peak = $peak
+        PostPeakMargin = $margin
+    }
+    if ($margin -lt 3GB) { throw 'Insufficient recovery reserve' }
+    if ($margin -lt 8GB) { Write-Warning 'Below preferred reserve' }
+}
+```
+
+4. Only after all checks pass, snapshot just the mutable test targets and current profiles and settings into a fresh private directory. Hash each copy. Reuse the verified immutable baseline read-only. Keep both retained recovery sets. Never start a full-copy backup automatically. Recheck free bytes before staging, build, package, launch, archive and restore with the remaining allocations. Record the minimum sampled free bytes per volume and the sample times. Label unobserved intervals explicitly. Two endpoint readings cannot establish a continuous low-water mark.
+5. Stop new work if headroom falls short. Preserve the rollback window. Close writers, archive only attributable deltas, restore only known test mutations from verified copies and compare the entire inventory again. If an unexpected newer file appears, preserve both versions and investigate before replacing anything. Verify links, processes and both firewall policy stores independently. Keep manifests and reports private.
+
 ## Native save plan
 
 The game owns the actual characters, inventory, combat and geometry. The external GM owns only story facts and delivery history. Prove the following procedure in disposable saves before real play.

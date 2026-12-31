@@ -65,6 +65,8 @@
 !/gm-only/opening/flow.json
 !/gm-only/opening/rehearse.py
 !/gm-only/opening/test_flow.py
+!/gm-only/opening/afternoon.py
+!/gm-only/opening/test_afternoon.py
 !/gm-only/opening/flow.md
 !/gm-only/opening/assemble.py
 !/gm-only/opening/setwork.py
