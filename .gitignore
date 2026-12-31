@@ -4,6 +4,10 @@
 !/README.md
 !/gm.mjs
 !/voice.ps1
+!/assets/
+/assets/*
+!/assets/overview.py
+!/assets/overview.png
 !/docs/
 !/test/
 !/gm-only/

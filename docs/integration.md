@@ -24,6 +24,18 @@ The editor is for the creator. Keep the original installation, saves and player 
 6. First answer with a short [ShowNotification](https://docs.larian.com/Osiris/API/ShowNotification) to the initiating character. Separately test [SetOnStage](https://docs.larian.com/Osiris/API/SetOnStage) on a disposable prop with a known initial state. Compile the story and inspect errors before packaging.
 7. [Publish locally](https://docs.larian.com/Publish_project_window). From **Game Master → Prepare Campaign**, create a new disposable campaign, enable only the test add-on and select the new scene. Never use a personal save for a smoke test. Record the add-on version and load order.
 
+## Overview rehearsal
+
+Use [the clean PNG](../assets/overview.png) for the first overview import. The 1600 × 1000 board has a lower gate, two distinct routes and a shared destination. Try pins around 50% across and 78% down, 22% and 50%, 78% and 50%, then 50% and 20%. These are visual guides relative to the image. Check cropping and pin size in DOS2 before linking a scene. The compass is decorative. Neither ink on a route nor a model choice authorizes movement.
+
+To regenerate the art, use Blender 5.2.1 in a fresh background process from the project root. The script resets its own scene and creates the geometry, materials, camera and lights without external assets.
+
+```sh
+blender --background --factory-startup --threads 6 --python-exit-code 1 --python assets/overview.py
+```
+
+The script replaces `.local/overview.blend`, `.local/render.png` and `assets/overview.png`. Save manual edits separately before rerunning it. Only the last file is the distribution image. Its metadata excludes the local scene path. The Blender scene is editable and reproducible from source. It is a miniature, with no DOS2 collision or pathfinding. For original game props the [official item guide](https://docs.larian.com/My_first%3A_Item) describes GR2 models, DDS textures and editor material assignment. Verify conversion and scale with a single static prop first.
+
 ## Second window test
 
 [Larian support describes the two-instance test](https://forums.larian.com/ubbthreads.php?Number=675903&ubb=showflat) using the DE executable twice and separate profiles. Use an isolated network with no outside participants. LAN discovery can expose a lobby to other devices. Disable online access for the session and verify isolation before hosting. Never post connection details or send invitations during this test.

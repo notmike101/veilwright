@@ -16,6 +16,12 @@ No package install, game, account, model or microphone is required. The test pla
 
 Watch for **Day two recalled the bypass**. One simulated player found another route. A different player saw the consequence on the next day after a process restart. This small test exercises the reason for keeping a world history outside model prompts.
 
+## Rehearsal map
+
+![A miniature gate leads by two bridges through either a colonnade or a grove to the far pavilion.](assets/overview.png)
+
+This original tabletop model is a [test image for the GM overview](docs/integration.md#overview-rehearsal). It is separate from campaign locations. The three-dimensional source can be rebuilt in Blender. Playable terrain and in-game pins still require an editor pass.
+
 ## What runs today
 
 | Capability | Evidence |
