@@ -4,6 +4,8 @@
 
 ![High Wing, blocking study](views/house.png)
 
+For the detached native package, build requirements and evidence limits see [the offline import checkpoint](import.md).
+
 ## From the apron to the breakfast table
 
 The north bank runs left to right on the [plan](views/plan.png), with the low Olt to the south. Start the visitors in the open in front of the footlights. Make the solid backdrop the first thing they learn to distrust. The easy walk round it costs them a view of each other. Let them propose signals and test them before describing what an absent witness could know.
