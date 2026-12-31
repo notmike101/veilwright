@@ -2,7 +2,7 @@
 
 **GM only · Setting spoilers.** The lower Olt and the Keth flats in 410.
 
-[The boatwoman's prices and the potter's directions](../../world/olt.md) · [The upper river](forest.md) · [The older evidence](annals.md#a-hundred-ox-teams-and-one-ferry) · [Beyond the Mouths](rainward.md)
+[The boatwoman's prices and the potter's directions](../../world/olt.md) · [The upper river](forest.md) · [The older evidence](annals.md#a-hundred-ox-teams-and-one-ferry) · [Moth and Pel](moth.md) · [Beyond the Mouths](rainward.md)
 
 There is a little hole through the belly of every cow in the wall at Horn. In the week before the winter division the children feed them. One bean a night, the last one down the throat of the largest beast, high above the eaves of the widow's house.
 

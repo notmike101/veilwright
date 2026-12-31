@@ -2,7 +2,7 @@
 
 **GM only · Setting spoilers.** [Find a person](index.md) · [Public book](../../world/README.md) · [Who moves while you sleep](year.md) · [Earlier centuries](annals.md)
 
-Take one card and open the link in its first line. Read aloud only the description or quoted lines you choose. The public directory is safe to share for the current year. People playing an earlier year can learn what becomes of their neighbours there. Hand over a single loose sheet for [Twelve Doors](../../world/doors.md), [Mallow in 201](../../world/awning.md), [Yaret in 214](../../world/second.md), [Lun in 263](../../world/lun.md), [Aloa in 306](../../world/aloa.md), [Danel in 306](../../world/ledge.md), [the Hesh in 384](../../world/bluff.md) or [the reef crossing](../../world/pilot.md). Each sheet stands alone.
+Take one card and open the link in its first line. Read aloud only the description or quoted lines you choose. The public directory is safe to share for the current year. People playing an earlier year can learn what becomes of their neighbours there. Hand over a single loose sheet for [Twelve Doors](../../world/doors.md), [Mallow in 201](../../world/awning.md), [Yaret in 214](../../world/second.md), [Pela in 232](../../world/escort.md), [Lun in 263](../../world/lun.md), [Aloa in 306](../../world/aloa.md), [Danel in 306](../../world/ledge.md), [the Hesh in 384](../../world/bluff.md) or [the reef crossing](../../world/pilot.md). Each sheet stands alone.
 
 ## A street of your own
 

@@ -1,0 +1,14 @@
+# Travellers’ sheets for earlier tables
+
+Open just the sheet for your place and year. You can send its link to the whole table. The general atlas and the histories look back from 410.
+
+| When | Where | Your sheet |
+| --- | --- | --- |
+| About 280 years before the tables | Twelve Doors | [The high road](doors.md) |
+| 201 | Mallow | [The calling of names](awning.md) |
+| 214 | Yaret | [The lip road](second.md) |
+| 232 | Pela | [An oration in the basin](escort.md) |
+| 263 | Lun | [A morning on the bank](lun.md) |
+| 306 | Aloa | [At the gate](aloa.md) |
+| 306 | Danel | [At the ledge](ledge.md) |
+| 384 | The Hesh | [At the bend](bluff.md) |

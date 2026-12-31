@@ -37,16 +37,17 @@ def check(root):
     referees = root / "gm-only/world"
     pages = {}
     anchors = {}
+    dated = {"doors", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort"}
     for shelf, names in (
-        (players, "README aloa atlas awning bluff cuff danel devotions doors far hiring history index ledge lun olt people pilot rainward roads second sedge tair trade wonders"),
-        (referees, "README annals atlas bell-sand cards company currents devotions editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
-                   "index islands keth mills namar north orra painters rainward readings rusk school soundings uplands wilds yaret year"),
+        (players, "README aloa atlas awning bluff cuff danel devotions doors escort far hiring history index ledge lun olt people pilot rainward roads second sedge sheets tair trade wonders"),
+        (referees, "README annals atlas bell-sand cards company currents dancers devotions editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
+                   "index islands keth kings mills moth namar north orra painters rainward readings rusk school soundings uplands wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
         for page in sorted(expected):
             body = page.read_text(encoding="utf-8")
-            if shelf == players and page.stem in {"doors", "aloa", "bluff", "pilot", "second", "ledge", "awning", "lun"}:
+            if shelf == players and page.stem in dated | {"pilot"}:
                 assert "](" not in body and "https:" not in body, page
             assert r"\n\n" not in body, page
             pages[page] = body
@@ -63,6 +64,10 @@ def check(root):
                                      r"seff wants to keep|by first frost", body, re.I), page
             else:
                 assert re.search(r"GM |referee", body.split("\n\n", 2)[1], re.I), page
+
+    # This directory card is safe to share without opening the present-day atlas.
+    sheet_links = re.findall(r"\]\(([^)]+)\)", pages[players / "sheets.md"])
+    assert sorted(sheet_links) == sorted(name + ".md" for name in dated)
 
     # Route times in the rival boatmen's accounts must still add up to the survey.
     legs = re.findall(r"^\| (\d+) to (\d+) \|[^|]+\| ([0-9–]+) \| ([0-9–]+) \|",

@@ -8,7 +8,7 @@ My youngest sister says another man had to come and finish the room. She is a bu
 
 **Find a century.** [Feasts](#a-year-of-things-to-miss) · [First settlements](#old-enough-to-have-no-name) · [Captives and road crews](#the-people-cut-out-of-a-road) · [1–82](#the-years-you-can-match) · [75–94](#the-years-with-no-brides) · [136–224](#who-could-go-on-strike) · [184–202](#a-hundred-ox-teams-and-one-ferry) · [208–263](#how-to-get-a-spare-arm) · [279–410](#a-century-in-pieces)
 
-**Stand in it.** [Mallow in 201](keth.md#a-year-under-the-awning) · [Lun in 263](rusk.md#lun-in-263) · [Danel in 306](painters.md#a-small-school-of-insolence) · [Sedge Mile in 380](mills.md#the-last-ice-of-380) · [Cuff in 382](school.md#the-first-cut) · [Yaret at the end of the dry in 214](yaret.md#begin-in-214) · [About 280 before the tables](#the-town-of-twelve-doors) · [Aloa in 306](first-gardens.md#at-the-gate) · [Hesh Ferry in 384](hesh.md#the-timber-war) · [A summer in 410](currents.md)
+**Stand in it.** [Mallow in 201](keth.md#a-year-under-the-awning) · [The trial at Pela in 232](kings.md#the-basin-at-pela) · [Lun in 263](rusk.md#lun-in-263) · [Danel in 306](painters.md#a-small-school-of-insolence) · [Sedge Mile in 380](mills.md#the-last-ice-of-380) · [Cuff in 382](school.md#the-first-cut) · [Yaret at the end of the dry in 214](yaret.md#begin-in-214) · [About 280 before the tables](#the-town-of-twelve-doors) · [Aloa in 306](first-gardens.md#at-the-gate) · [Hesh Ferry in 384](hesh.md#the-timber-war) · [A summer in 410](currents.md)
 
 ## Two ends of a year
 
@@ -100,7 +100,7 @@ One of those listeners, **Hef-um** in a wage book at Keret, **Hef-il** to her pu
 
 ### A hundred ox teams and one ferry
 
-**184–202.** A ferry at Harrow held the road rents for the duration of a minority. The nursery argument as to whether a boat can have children takes up three folios in the [charter](../../world/history.md#year-46--the-last-open-choosing) commentaries. A working boatman can put a finger on the difficulty. Every year the ferry was set on a platform and the shipwrights took a little more of her out. By the time the crown came of age there was a serviceable second hull on the beach.
+**[184–202](kings.md#the-youngest-paymaster).** A ferry at Harrow held the road rents for the duration of a minority. The nursery argument as to whether a boat can have children takes up three folios in the [charter](../../world/history.md#year-46--the-last-open-choosing) commentaries. A working boatman can put a finger on the difficulty. Every year the ferry was set on a platform and the shipwrights took a little more of her out. By the time the crown came of age there was a serviceable second hull on the beach.
 
 When the crown came of age the three adult keepers put the old hull back in with their own savings. An apprentice could learn on it free of charge in return for giving a poor passenger the night crossing. For the next fifty years a boat called **Grandmother** appears in the winter tallies under more than one family. You can still get a night crossing for nothing in two villages above Harrow by offering to bail. The men who pay the road rents have been very thorough about burning up their old boards ever since.
 

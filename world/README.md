@@ -2,7 +2,7 @@
 
 *Orvel • An original fantasy setting for Veilwright • Table Year 410*
 
-**Reader's guide.** Everything in this directory is for players in 410. Playing in an earlier year? Take only your traveller’s sheet below. The atlas and histories tell what came after. Follow the links for a traveller’s view of Orvel. The speakers disagree about history and a boatman’s best time is rarely a promise.
+**Reader's guide.** Everything in this directory is for players in 410. Playing in an earlier year? Take only your [traveller’s sheet](sheets.md). The atlas and histories tell what came after. Follow the links for a traveller’s view of Orvel. The speakers disagree about history and a boatman’s best time is rarely a promise.
 
 ![A chart of the inner coast, from the mountains of Issel to the eastern sea passage, with the islands of Aun to the south](orvel.svg)
 
@@ -30,7 +30,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 | Choose a name, a trade, a debt or a family | [People and speech](people.md) |
 | Go to the theatre, take a pilgrim cup or visit the dead | [A coat big enough for two](devotions.md) |
 | Play someone with a faith, a craft or an unusual gift | [Hands and wonders](wonders.md) |
-| Visit another time with only what a traveller knew then | [Twelve Doors](doors.md) · [Mallow](awning.md) · [Yaret](second.md) · [Lun](lun.md) · [Aloa](aloa.md) · [Danel](ledge.md) · [The Hesh](bluff.md) |
+| Visit another time with only what a traveller knew then | [Choose a single sheet by place and year](sheets.md) |
 | Find a public custom or a place by name | [The pocket index](index.md) |
 
 ## A world in five journeys

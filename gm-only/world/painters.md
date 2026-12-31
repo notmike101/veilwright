@@ -94,6 +94,8 @@ Lay out the work together in the kitchen. Vulla wants all the colour from the ha
 
 ### When both houses hear no
 
+For a turn on the boards or a licence to sing, find [the carriers’ audience](dancers.md#the-yard-at-danel).
+
 There's a bench in the morning at the Ladder for two wakes. A seller can stand at the scales till the first weighing for free, or take the dry stall under the arch for three a day from the watch. The post yard belongs to the carriers. They take a sheet of their choosing to let a seller in for the evening. A watchman occasionally tries to charge the dry rate on the wet side of the arch. Ask him for a dry chair. If he gets one the charge stands.
 
 Vulla sells a dozen plain folded farewells for six, with a dab of red and another of blue on a mended saucer. A practised hand can colour the lot in a morning. Sell eight at two and give a ninth to the carriers and there's eight wakes clear after the bench, with three left for tomorrow. In a week of rain everybody goes up to the inn, dabs a wet finger on a sample and complains about the blue coming off. The cook buys the whole wet stack at a wake for six. She makes a cone of each to sell hot nuts in. The taste of the paper always comes back to Teska on that first afternoon of cold when a person's breath shows indoors.
