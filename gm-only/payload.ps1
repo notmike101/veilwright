@@ -16,14 +16,14 @@ foreach ($directory in "$Studio/$module","$Studio/$public") {
     if (Get-ChildItem -LiteralPath $directory -Recurse -Force | Where-Object LinkType) { throw 'Linked input' }
 }
 $paths = @(
-    "$module/meta.lsx", "$level/meta.lsb", "$level/banner.png", "$level/thumbnail.png",
+    "$module/meta.lsx", "$level/meta.lsb", "$level/banner.png", "$level/thumbnail.png", "$level/templateThumbnail.png",
     "$level/Ai/aigrid.data", "$level/Ai/materialgrid.data", "$level/Ai/navigationPortals.lsf",
     "$level/Vision/visiongrid.data", "$level/WorldMap/MiniMap.dds", "$level/WorldMap/MiniMap.lsb",
     "$public/Assets/Models/VW_Dial.GR2",
     "$public/Content/Assets/[PAK]_VWStage01/7247ab22-f690-4da2-b101-aab8920612ec.lsf",
     "$public/RootTemplates/699a6fcb-9046-454b-b292-b9dcaef815ac.lsf"
 )
-$counts = @{Items=53; LightProbes=5; Terrains=4; Triggers=4}
+$counts = @{Items=98; Characters=2; LightProbes=5; Terrains=4; Triggers=4}
 foreach ($dir in $counts.Keys) {
     $entries = @(Get-ChildItem -LiteralPath "$Studio/$level/$dir" -File)
     if ($entries.Count -ne $counts[$dir]) { throw "Unexpected $dir count" }
@@ -39,8 +39,13 @@ foreach ($path in $paths) {
     if ($item.PSIsContainer -or !$item.Length) { throw "Invalid $path" }
     $files[$path] = $item.FullName
 }
-foreach ($id in [regex]::Matches([IO.File]::ReadAllText($Goal), 'DB_VW_A01\("([a-f0-9-]{36})"')) {
-    if (!$files.ContainsKey("$level/Items/$($id.Groups[1].Value).lsf")) { throw 'Missing story target' }
+foreach ($id in [regex]::Matches([IO.File]::ReadAllText($Goal), 'DB_VW_(A0[12]|Resident)\("([a-f0-9-]{36})"')) {
+    $kind = if ($id.Groups[1].Value -eq 'Resident') { 'Characters' } else { 'Items' }
+    if (!$files.ContainsKey("$level/$kind/$($id.Groups[2].Value).lsf")) { throw 'Missing story target' }
+}
+foreach ($card in 'thumbnail','templateThumbnail','banner') {
+    if ((Get-FileHash "$Studio/$level/$card.png").Hash -ne
+        (Get-FileHash "$PSScriptRoot/../.local/studio/sequence/cards/$card.png").Hash) { throw "Stale $card" }
 }
 foreach ($grid in 'Ai/aigrid.data','Vision/visiongrid.data') {
     if ((Get-Item "$Studio/$level/$grid").Length -lt 1024) { throw 'Rebuild and save grids' }

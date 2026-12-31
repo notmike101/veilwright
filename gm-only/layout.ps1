@@ -15,7 +15,7 @@ $visual = '7247ab22-f690-4da2-b101-aab8920612ec'
 foreach ($path in "$root/.local",$local,(Split-Path $base)) {
     if ((Get-Item -LiteralPath $path).LinkType) { throw 'Expected physical studio directories' }
 }
-foreach ($dir in "$payload/$level/Items","$payload/$level/Terrains",$bank,
+foreach ($dir in "$payload/$level/Items","$payload/$level/Characters","$payload/$level/Terrains",$bank,
                 "$payload/$public/Assets/Models","$payload/$public/RootTemplates") {
     [void][IO.Directory]::CreateDirectory($dir)
 }
@@ -96,6 +96,12 @@ if (!$terrain -or $extra) { throw 'Expected one terrain' }
 $land = [LSLib.LS.ResourceUtils]::LoadResource($terrain.FullName,$load)
 $land.Regions['Templates'].Children['GameObjects'][0].Children['Transform'][0].Attributes['Position'].Value = [single[]]@(-8,0,-8)
 [LSLib.LS.ResourceUtils]::SaveResource($land,"$payload/$level/Terrains/$($terrain.Name)",$save)
+$meta = [LSLib.LS.ResourceUtils]::LoadResource("$local/initial/$level/meta.lsb",$load)
+$meta.Regions['LevelData'].Attributes['LevelAtmosphere'].Value = '5f43dd7f-be53-481c-80b9-e3861a322687'
+[LSLib.LS.ResourceUtils]::SaveResource($meta,"$payload/$level/meta.lsb",$save)
+foreach ($image in 'thumbnail','banner','templateThumbnail') {
+    Copy-Item -LiteralPath "$local/sequence/cards/$image.png" -Destination "$payload/$level"
+}
 
 function Add-Placement([int]$Number, [string]$Template, [float]$X, [float]$Z,
                        [float]$Yaw = 0, [float]$Scale = 1, [float]$Y = 0) {
@@ -150,9 +156,70 @@ foreach ($side in 0,1) {
     foreach ($i in 0..4) {
         $s = @(.72,.53,.85,.63,.80)[$i]
         Add-Placement ($n+4+$i) NAT_Rock_Eroded_Organic_A (7.3 + $dir*(9+2*$s)) (1+$i*4) (53*$i) $s -.65
-        Add-Placement ($n+9+$i) NAT_Rock_Eroded_Organic_A (7.3 + $dir*($i+1)*2.3) (17+3*$s) (75*$i) $s -.4
+        # Reserve a central lane wide enough for collision hulls and two followers.
+        $offset = @(5.8,7.6,9.3,11.1,12.9)[$i]
+        Add-Placement ($n+9+$i) NAT_Rock_Eroded_Organic_A (7.3 + $dir*$offset) (17+3*$s) (75*$i) $s -.4
         Add-Placement ($n+14+$i) NAT_Rock_Eroded_Organic_A (7.3 + $dir*($i+.5)*2.4) (-2-2*$s) (62*$i) .57 -1.3
     }
 }
+
+# A continuous second room so the two adventurers can separate without a load.
+Add-Placement 101 PUZ_Lever_Floor_A 2.7 28 25
+Add-Placement 102 PUZ_Lever_Floor_A 12 28 -25
+Add-Placement 103 PUZ_Lever_Floor_A 7.3 35 180
+Add-Placement 104 HAR_Crane_Big_A -1.5 29 68 .48
+Add-Placement 105 HAR_Fishnetpile_A .5 26 40
+Add-Placement 106 CONT_Humans_Citz_Barrel_A .4 24 -11
+Add-Placement 107 FUR_Humans_Blacksmith_Workbench_B 1.3 31 -70 .85
+Add-Placement 108 FUR_Humans_Bench_Stone_A 14 25 -85
+Add-Placement 109 VW_Dial 13 30 145 .85
+Add-Placement 110 FUR_Humans_Rich_Bookcase_A 14.5 31 -90
+Add-Placement 111 FUR_Humans_Carpet_C_Rich_Green 7.3 31 0 .85
+Add-Placement 112 FUR_Humans_Carpet_C_Simple_Blue 3.3 11 90 .78
+Add-Placement 113 FUR_Humans_Carpet_C_Simple_Brown 11.2 11 90 .78
+foreach ($side in 0,1) {
+    $dir = 2*$side - 1
+    $n = 120 + $side*20
+    foreach ($i in 0..2) {
+        Add-Placement ($n+$i) LTS_LanternPole_A (7.3+$dir*5.7) (17+$i*8) (90*$dir)
+        Add-Placement ($n+3+$i) 1m_CastleHouse_A_Pillar_Stone_A (7.3+$dir*2.4) (22+$i*7) 0 .88
+    }
+    foreach ($i in 0..4) {
+        Add-Placement ($n+6+$i) NAT_Rock_Eroded_Organic_A (7.3+$dir*(10.5+.65*($i%2))) (22+$i*3.6) (37*$i) .8 -.28
+        Add-Placement ($n+11+$i) NAT_Rock_Eroded_Organic_A (7.3+$dir*(.8+2*$i)) (39+.42*($i%3)) (73*$i) .73 -.6
+    }
+}
+
+function Add-Resident([int]$Number,[string]$Name,[string]$Template,[float]$X,[float]$Z) {
+    $id = '56c64107-439b-4d39-92eb-{0:d12}' -f $Number
+    $src = "$work/$Name.lsx"
+    $xml = @"
+<save><version major="3" minor="6" revision="6" build="0" lslib_meta="v1,bswap_guids,lsf_keys_adjacency"/>
+<region id="Templates"><node id="Templates"><children><node id="GameObjects">
+<attribute id="Type" type="22" value="character"/>
+<attribute id="MapKey" type="22" value="$id"/>
+<attribute id="Name" type="23" value="VW_$Name"/>
+<attribute id="DisplayName" type="28" handle="ResStr_56c64$Number" value="$Name"/>
+<attribute id="LevelName" type="22" value="VW_A01"/>
+<attribute id="TemplateName" type="22" value="$Template"/>
+<attribute id="IsPlayer" type="19" value="False"/>
+<attribute id="IsGlobal" type="19" value="False"/>
+<children><node id="Transform">
+<attribute id="Scale" type="6" value="1"/>
+<attribute id="Position" type="12" value="$X 0 $Z"/>
+<attribute id="RotationQuat" type="13" value="0 1 0 0"/>
+</node></children></node></children></node></region></save>
+"@
+    [IO.File]::WriteAllText($src,$xml)
+    $file = [LSLib.LS.ResourceUtils]::LoadResource($src,$load)
+    $dest = "$payload/$level/Characters/$id.lsf"
+    [LSLib.LS.ResourceUtils]::SaveResource($file,$dest,$save)
+    $read = [LSLib.LS.ResourceUtils]::LoadResource($dest,$load).Regions['Templates'].Children['GameObjects'][0]
+    if ($read.Attributes['MapKey'].Value -ne $id -or $read.Attributes['DisplayName'].Value.Value -ne $Name) {
+        throw 'Resident did not round trip'
+    }
+}
+Add-Resident 201 Nel 'b17d9a3e-776b-4bc4-b77a-ea0d26590ba3' 2.5 7.8
+Add-Resident 202 Orr 'c58752b1-b22b-48b9-ab8c-5344a9d63bec' 9.4 32.5
 "Verified $(@(Get-ChildItem -LiteralPath "$payload/$level/Items").Count) placements, one mesh and its visual bank."
 $payload

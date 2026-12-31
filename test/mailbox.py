@@ -1,11 +1,15 @@
 """Run the packaged server script's source against fake DOS2 bindings and a real worker."""
 from pathlib import Path
+from unittest.mock import Mock, patch
+import hashlib
+import json
 import shutil
 import stat
 import subprocess
 import sys
 import tempfile
 import time
+import wave
 
 from lupa.lua54 import LuaRuntime
 
@@ -20,7 +24,7 @@ def host(box):
     game = lua.globals()
 
     def path(name):
-        assert name in {"Veilwright/" + stem + ".txt" for stem in ("arm", "request", "reply", "dispatch")}
+        assert name in {"Veilwright/" + stem + ".txt" for stem in ("arm", "request", "reply", "dispatch", "client")}
         return box / name.split("/")[1]
 
     def load(name):
@@ -41,6 +45,11 @@ def host(box):
         local function zero() return 0 end
         local function one() return 1 end
         Ext = {
+            RegisterNetListener=function(channel, fn) _G[channel]=fn end,
+            Net={PostMessageToClient=function(actor,channel,msg)
+                assert(actor=="actor" and channel=="VW_Cue")
+                VW_Cue(channel,msg)
+            end},
             Osiris={RegisterListener=on, IsCallable=function() return true end},
             IO={LoadFile=loadFile, SaveFile=saveFile},
             Events={Tick=event("Tick"), SessionLoading=event("SessionLoading")},
@@ -58,6 +67,9 @@ def host(box):
         }
     """)
     lua.execute(SCRIPT)
+    lua.execute((BASE / "story/BootstrapClient.lua").read_text())
+    game.VW_Cue("VW_Cue", "../")
+    assert not (box / "client.txt").exists()
     game.SessionLoading()
     game.GameModeStarted("GameMaster", 0)
     return game
@@ -143,6 +155,7 @@ def exchange(root, box, kind, mock):
             cue = "A" if mock or kind else "B"
             assert len(game.shown) == 1 and game.shown[1].startswith(f"actor VW-E002 / VW-R002{cue} ")
             assert (box / "dispatch.txt").read_bytes() == (box / "reply.txt").read_bytes()
+            assert (box / "client.txt").read_bytes() == (box / "reply.txt").read_bytes()
             elapsed = game.now
             output, _ = child.communicate(timeout=6)
             assert child.returncode == 0 and "Host dispatched" in output
@@ -159,6 +172,37 @@ def exchange(root, box, kind, mock):
                 child.kill()
                 child.wait()
             (box / "arm.txt").write_text("-")
+            (box / "client.txt").unlink(missing_ok=True)
+
+
+def playback(root):
+    """Check response binding and PCM limits with no sound device or speech engine."""
+    key = "client." + "a" * 32
+    name = hashlib.sha256(key.encode()).hexdigest() + ".wav"
+    voice = root / ".local/voice"
+    voice.mkdir()
+    audio = voice / name
+    with wave.open(str(audio), "wb") as out:
+        out.setparams((1, 2, 24000, 0, "NONE", ""))
+        out.writeframes(b"\xe8\x03" * 32)
+    response = dict(id=key, status="ready", file=name, text="Lift it softly.")
+    device = Mock(SND_MEMORY=4, SND_NODEFAULT=2)
+    with patch.object(bridge, "ROOT", root / ".local/bridge"), patch.dict(sys.modules, winsound=device), \
+            patch.object(subprocess, "run") as process:
+        process.return_value.stdout = json.dumps(response)
+        assert not bridge.speak("a" * 32, "B")
+        device.PlaySound.assert_not_called()
+        assert bridge.speak("a" * 32, "A")
+        pcm, flags = device.PlaySound.call_args.args
+        assert flags == 6 and pcm.endswith(b"\x64\x00" * 32)
+        audio.write_bytes(audio.read_bytes()[:-2])
+        try:
+            bridge.speak("a" * 32, "A")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Truncated audio accepted")
+        device.PlaySound.assert_called_once()
 
 
 def benchmark():
@@ -181,6 +225,7 @@ if __name__ == "__main__":
         shutil.copyfile(BASE / "bridge.py", root / "bridge.py")
         box = root / ".local/bridge/mailbox"
         box.mkdir(parents=True)
+        playback(root)
         failures(box)
         exchange(root, box, 1, True)
         if "--model" in sys.argv:

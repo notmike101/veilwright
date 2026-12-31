@@ -4,11 +4,11 @@ An experimental local Game Master for two people playing **Divinity: Original Si
 
 **Live GM test passed with one adventurer.** In two local DOS2 windows, a player opened a chest placed by the GM. The host's [Osiris rule](story/VeilwrightProbe.txt) immediately displayed a matching notification on the player client. No duplicate appeared on reuse or when opening a different chest after a synchronized save reload. [Test procedure, evidence and limits](docs/live.md#live-test-record).
 
-A separate [live bridge test](docs/bridge.md#live-test-record) sent an adventurer's action to a local CPU model. The model picked one of two authored responses and the player saw the corresponding notification in the same session. No paid API or microphone was involved. Host reload worked, but the game rejected a mid-session rejoin over mod settings. Two adventurers, live generated dialogue and player audio still need verification.
+**Two local adventurers completed a [connected reload](docs/bridge.md#two-adventurers).** A CPU model selected between two authored cues in 157 and 141 ms. Repeating the first character's action after reload produced no duplicate. The other character could still trigger a fresh response. Both screens showed that second subtitle, so all native notifications must be safe for the whole party. One on-demand voice completed a local Windows playback call. Remote audio, private delivery, improvised dialogue and reconnect remain open. No microphone or paid API was used.
 
 No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory contains spoilers.
 
-The first production pass covers 15 main scenes and six optional encounters over three planned sessions. One short branching segment now runs in the official editor. Its packaged level also opened and saved in the game's solo preparation mode. The 12–18 hour budget is a design estimate. Most scenes still need implementation, and the campaign needs timed two-player playtests.
+The first production pass covers 15 main scenes and six optional encounters over three planned sessions. Two connected encounters now run on one level in the official editor. An earlier single encounter opened and saved in the game's solo preparation mode. The expanded package compiled there and still needs a fresh level binding and multiplayer run. The 12–18 hour budget is a design estimate. Most scenes still need implementation, and the campaign needs timed two-player playtests.
 
 ## Try it in under a minute
 
@@ -35,12 +35,12 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 | Inspect, bypass and remember actions | Tested through the command line, including fresh processes |
 | Reject conflicting or out-of-order actions, stop and resume | Tested with replay, racing writers and a pending model call |
 | Reply without spending hosted tokens | Default offline rules. Optional model selects one of two hints |
-| Generate speech on demand | [Two local voices and subtitle fallback](docs/speech.md) verified from the CLI. No in-game playback yet |
+| Generate speech on demand | [Two local voices and subtitle fallback](docs/speech.md) verified from the CLI. One desktop playback call after a game event. No remote delivery yet |
 | Prepare and reload a GM scene | Verified on DE 3.6.117.3735 with a stock level and the [detached file probe](docs/probe.md) |
-| Build a custom level and test choices | [Two editor routes and one packaged level](docs/integration.md#custom-level-checkpoint) in solo preparation. Live multiplayer still pending |
+| Build a custom level and test choices | [Four editor runs and two package revisions](docs/integration.md#custom-level-checkpoint) in solo preparation. Live multiplayer still pending |
 | Package and compile a native event rule | [Verified in Prepare Campaign](docs/live.md#verify-native-compilation). Also verified at live startup |
 | Respond to a live player action and reload a native save | [One controlled adventurer, two local instances](docs/live.md#live-test-record) |
-| Choose a cue in a separate CPU process | [One live exchange](docs/bridge.md#live-test-record) with extender 60. Reconnect failed |
+| Choose a cue in a separate CPU process | [Two adventurers across a connected reload](docs/bridge.md#two-adventurers) with extender 60. Private subtitles failed. Rejoin still open |
 | Run automated encounters and deliver player audio | Integration work remains |
 
 ## Read next

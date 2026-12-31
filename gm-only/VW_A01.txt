@@ -19,6 +19,39 @@ THEN
 DB_VW_A01("90f95ba2-b3c2-43f0-a294-83fa32f5f666", "VW_A01_Launch", "The line bites. The girl rolls clear. The knot is cut clean through.");
 DB_VW_A01("56c64107-439b-4d39-92eb-000000000001", "VW_A01_Ledger", "You catch the case. Under the wet seal is an address in the old channel.");
 DB_VW_A01("56c64107-439b-4d39-92eb-000000000002", "VW_A01_Crossbar", "The bar catches both. The north gate bears the full weight.");
+DB_VW_A02("56c64107-439b-4d39-92eb-000000000101", "VW_A02_West", "The twine stops dead in open air. A drop slides down it, then hangs beside the cup.");
+DB_VW_A02("56c64107-439b-4d39-92eb-000000000102", "VW_A02_East", "Behind the panel, three brass channels. The spring on the houses gate pulls it OPEN.");
+DB_VW_A02("56c64107-439b-4d39-92eb-000000000103", "VW_A02_Closed", "The inspection bell rings. The keeper locks the loft. The counting stair is clear.");
+DB_VW_Resident("56c64107-439b-4d39-92eb-000000000201", "Nel");
+DB_VW_Resident("56c64107-439b-4d39-92eb-000000000202", "Orr");
+
+IF
+CharacterSawCharacter(_Viewer, _Person)
+AND
+CharacterIsPlayer(_Viewer, 1)
+AND
+CharacterGameMaster(_Viewer, 0)
+AND
+GetUUID(_Person, _ID)
+AND
+DB_VW_Resident(_ID, _Name)
+AND
+NOT DB_VW_Cast(_Name, _Person)
+THEN
+DB_VW_Cast(_Name, _Person);
+CharacterSetCustomName(_Person, _Name);
+PROC_VW_Respond(_Name, _Person);
+
+IF
+DB_VW_Cast("Nel", _Pilot)
+AND
+GlobalGetFlag("VW_A01_Launch", 0)
+AND
+GlobalGetFlag("VW_A02_Entered", 0)
+AND
+CharacterIsDead(_Pilot, 0)
+THEN
+DisplayText(_Pilot, "Hold my line! Or drop the bar and catch both!");
 
 IF
 CharacterUsedItem(_Actor, _Prop)
@@ -38,6 +71,8 @@ AND
 GlobalGetFlag(_Flag, 0)
 AND
 GlobalGetFlag("VW_A01_Both", 0)
+AND
+GlobalGetFlag("VW_A02_Entered", 0)
 THEN
 GlobalSetFlag(_Flag);
 ObjectSetFlag(_Actor, _Flag, 0);
@@ -62,6 +97,99 @@ AND
 GlobalGetFlag("VW_A01_Both", 0)
 THEN
 GlobalSetFlag("VW_A01_Both");
+
+IF
+GlobalFlagSet("VW_A01_Launch")
+AND
+DB_VW_Cast("Nel", _Pilot)
+THEN
+PROC_VW_Respond("Nel", _Pilot);
+
+PROC
+PROC_VW_Respond("Nel", (CHARACTERGUID)_Pilot)
+AND
+GlobalGetFlag("VW_A01_Launch", 1)
+AND
+CharacterIsDead(_Pilot, 0)
+AND
+ObjectGetFlag(_Pilot, "VW_PilotResponded", 0)
+THEN
+ObjectSetFlag(_Pilot, "VW_PilotResponded", 0);
+DisplayText(_Pilot, "That rope was sound this morning. Look at the cut.");
+CharacterMoveToPosition(_Pilot, 3.5, 0.0, 12.6, 1, "VW_PilotSafe");
+
+IF
+CharacterUsedItem(_Actor, _Prop)
+AND
+CharacterGameMaster(_Actor, 0)
+AND
+CharacterIsPlayer(_Actor, 1)
+AND
+CharacterIsControlled(_Actor, 1)
+AND
+ItemIsInInventory(_Prop, 0)
+AND
+GetUUID(_Prop, _ID)
+AND
+DB_VW_A02(_ID, _Flag, _Line)
+AND
+GlobalGetFlag("VW_A02_Closed", 0)
+AND
+ObjectGetFlag(_Actor, _Flag, 0)
+THEN
+GlobalSetFlag("VW_A02_Entered");
+GlobalSetFlag(_Flag);
+ObjectSetFlag(_Actor, _Flag, 0);
+ShowNotification(_Actor, _Line);
+
+IF
+GlobalFlagSet("VW_A02_Entered")
+AND
+DB_VW_Cast("Orr", _Keeper)
+THEN
+PROC_VW_Respond("Orr", _Keeper);
+
+PROC
+PROC_VW_Respond("Orr", (CHARACTERGUID)_Keeper)
+AND
+GlobalGetFlag("VW_A02_Entered", 1)
+AND
+GlobalGetFlag("VW_A01_GateHeld", 1)
+AND
+CharacterIsDead(_Keeper, 0)
+AND
+ObjectGetFlag(_Keeper, "VW_KeeperResponded", 0)
+THEN
+ObjectSetFlag(_Keeper, "VW_KeeperResponded", 0);
+DisplayText(_Keeper, "That groan is the gate. Keep to the stairs. I'll go brace it.");
+CharacterMoveToPosition(_Keeper, 11.0, 0.0, 20.0, 1, "VW_Brace");
+
+PROC
+PROC_VW_Respond("Orr", (CHARACTERGUID)_Keeper)
+AND
+GlobalGetFlag("VW_A02_Entered", 1)
+AND
+GlobalGetFlag("VW_A01_GateHeld", 0)
+AND
+CharacterIsDead(_Keeper, 0)
+AND
+ObjectGetFlag(_Keeper, "VW_KeeperResponded", 0)
+THEN
+ObjectSetFlag(_Keeper, "VW_KeeperResponded", 0);
+DisplayText(_Keeper, "You can hear the bell down here. Up there it hasn't rung yet.");
+
+IF
+GlobalFlagSet(_Flag)
+AND
+DB_VW_A02(_, _Flag, _)
+AND
+GlobalGetFlag("VW_A02_West", 1)
+AND
+GlobalGetFlag("VW_A02_East", 1)
+AND
+GlobalGetFlag("VW_A02_Split", 0)
+THEN
+GlobalSetFlag("VW_A02_Split");
 
 EXITSECTION
 ENDEXITSECTION

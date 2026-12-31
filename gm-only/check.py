@@ -83,9 +83,9 @@ def restart():
         assert run()["crew"] == "wreck" and run()["evacuation"] == "rescue"
 
 
-def verify_png(path):
+def verify_png(path, width=1440, height=1080):
     data = path.read_bytes()
-    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[16:24] == bytes.fromhex("000005a000000438")
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[16:24] == width.to_bytes(4, "big") + height.to_bytes(4, "big")
     offset = 8
     while offset < len(data):
         kind = data[offset+4:offset+8]
@@ -104,5 +104,10 @@ for start in range(3):
 for key, section in zip(BEATS, scenes[4::4], strict=True):
     assert set(BEATS[key]) <= set(re.findall(r"`(\w+)`", section)), key
 assert verify_png(here / "room-01.png") != verify_png(here / "room-01b.png")
+cards = here / "cards"
+for name, size in (("thumbnail", 540), ("templateThumbnail", 240)):
+    verify_png(cards / (name + ".png"), size, size)
+verify_png(cards / "banner.png", 1560, 620)
+assert verify_png(cards / "first.png", 1440, 900) != verify_png(cards / "second.png", 1440, 900)
 restart()
-print(f"Passed two original images, fresh process continuity, rejected inputs and {routes()} route combinations.")
+print(f"Passed seven original images, fresh process continuity, rejected inputs and {routes()} route combinations.")

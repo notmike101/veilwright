@@ -1,11 +1,14 @@
 """One local, non-authoritative decision for the disposable GM add-on."""
 import argparse
 import hashlib
+import json
 import math
 from pathlib import Path
 import secrets
 import stat
+import subprocess
 import time
+import wave
 
 ROOT = Path(__file__).resolve().parent / ".local" / "bridge"
 BOX = ROOT / "mailbox"
@@ -92,7 +95,41 @@ def wait_for(name, expected, seconds):
     raise TimeoutError(f"No matching {name}")
 
 
-def serve(model):
+def speak(generation, cue):
+    """Play a quiet diagnostic on this Windows desktop only after a client receipt."""
+    import winsound
+    from array import array
+
+    voice = ROOT.parent / "voice"
+    if voice.is_junction() or voice.is_symlink():
+        raise ValueError("Expected a physical voice directory")
+    key = "client." + generation
+    line = {"A": "Lift it softly.", "B": "Lift it firmly."}[cue]
+    command = [voice / "venv/Scripts/python.exe", "-B", ROOT.parent.parent / "speech.py"]
+    result = subprocess.run(command, input=json.dumps(dict(id=key, voice="a", text=line)) + "\n",
+                            text=True, capture_output=True, check=True, timeout=10)
+    name = hashlib.sha256(key.encode()).hexdigest() + ".wav"
+    if json.loads(result.stdout) != dict(id=key, status="ready", text=line, file=name):
+        return False
+    path = voice / name
+    if path.is_symlink() or path.stat().st_size > 480044:
+        raise ValueError("Unexpected audio file")
+    with wave.open(str(path)) as audio:
+        if audio.getparams()[:3] != (1, 2, 24000) or not 0 < audio.getnframes() <= 240000:
+            raise ValueError("Unexpected audio format")
+        samples = array("h", audio.readframes(audio.getnframes()))
+        if len(samples) != audio.getnframes():
+            raise ValueError("Truncated audio")
+    from io import BytesIO
+    output = BytesIO()
+    with wave.open(output, "wb") as quiet:
+        quiet.setparams((1, 2, 24000, 0, "NONE", ""))
+        quiet.writeframes(array("h", (int(x / 10) for x in samples)).tobytes())
+    winsound.PlaySound(output.getvalue(), winsound.SND_MEMORY | winsound.SND_NODEFAULT)
+    return True
+
+
+def serve(model, play=False):
     generation = secrets.token_hex(16)
     prefix = f"VW1 lab {generation} 1 owner VW-E002 "
     publish("arm.txt", generation)
@@ -105,11 +142,22 @@ def serve(model):
     print(f"VW-E002 cue={cue} decision_ms={(time.monotonic() - start) * 1000:.1f}", flush=True)
     wait_for("dispatch.txt", [reply], 4)
     print("Host dispatched. Check the player display separately.")
+    if play:
+        try:
+            wait_for("client.txt", [reply], 4)
+            print("Matching client receipt", flush=True)
+            if speak(generation, cue):
+                print("Local playback returned")
+                return
+        except (TimeoutError, OSError, ValueError, RuntimeError, subprocess.SubprocessError, wave.Error):
+            pass
+        print("Subtitle only")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mock", action="store_true", help="Use fixed cue A without model files")
+    parser.add_argument("--speak", action="store_true", help="One quiet local Windows cue on verified receipt")
     args = parser.parse_args()
     for directory in (ROOT.parent, ROOT, BOX):
         if directory.is_symlink() or directory.is_junction():
@@ -124,7 +172,7 @@ if __name__ == "__main__":
         start_time = time.monotonic()
         narrator = None if args.mock else Narrator()
         print(f"{'mock' if args.mock else 'CPU'} ready_ms={(time.monotonic()-start_time)*1000:.1f}")
-        serve(narrator)
+        serve(narrator, args.speak)
     finally:
         publish("arm.txt", "-")
         # Windows can mark a directory read-only while the game accesses its parent.

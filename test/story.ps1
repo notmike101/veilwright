@@ -100,6 +100,7 @@ if ($Scene) {
         "Mods/$folder/meta.lsx" = $metadata
         "Mods/$folder/OsiToolsConfig.json" = "$root/story/OsiToolsConfig.json"
         "Mods/$folder/Story/RawFiles/Lua/BootstrapServer.lua" = "$root/story/BootstrapServer.lua"
+        "Mods/$folder/Story/RawFiles/Lua/BootstrapClient.lua" = "$root/story/BootstrapClient.lua"
     }
 } else {
     $files = @{

@@ -2,9 +2,11 @@
 param(
     [Parameter(Mandatory)][string] $CapturePath,
     [Parameter(Mandatory)][string] $ToolsPath,
-    [switch] $Scene
+    [switch] $Scene,
+    [switch] $Unbound
 )
 $ErrorActionPreference = 'Stop'
+if ($Unbound -and !$Scene) { throw 'Unbound requires a scene capture' }
 $root = Split-Path -Parent $PSScriptRoot
 $divine = (Get-Item -LiteralPath "$ToolsPath/Divine.exe").FullName
 $capture = (Get-Item -LiteralPath $CapturePath).FullName
@@ -46,17 +48,23 @@ $goal = Get-Content -LiteralPath $goalPath -Raw
 if ($Scene) {
     $cards = Read-CaptureResource 'GMScenes.lsf'
     $scenes = $cards.SelectNodes("//node[@id='GameMasterScene'][attribute[@id='BasedOnLevel' and @value='$name']]")
-    if ($scenes.Count -ne 1) { throw 'Expected exactly one bound scene' }
+    if ($Unbound) {
+        if ($cards.SelectNodes("//node[@id='GameMasterScene']").Count) { throw 'Expected an empty scene list' }
+        Write-Output 'Unbound preparation. No saved level, object identity or play check.'
+    } elseif ($scenes.Count -ne 1) { throw 'Expected exactly one bound scene' }
+}
+if ($Scene -and !$Unbound) {
     $key = $scenes[0].SelectSingleNode("attribute[@id='ID']").value
     if ($key -cnotmatch '^VW_A01_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') { throw 'Unexpected scene ID' }
     $level = Read-CaptureResource "LevelCache/$key.lsf"
-    $ids = @([regex]::Matches($goal, 'DB_VW_A01\("([a-f0-9-]{36})"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
-    if ($ids.Count -ne 3) { throw 'Expected three distinct interaction targets' }
-    foreach ($target in $ids) {
+    $ids = @([regex]::Matches($goal, 'DB_VW_A0[12]\("([a-f0-9-]{36})"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    $cast = @([regex]::Matches($goal, 'DB_VW_Resident\("([a-f0-9-]{36})"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    if ($ids.Count -ne 6 -or $cast.Count -ne 2) { throw 'Expected six interaction targets and two residents' }
+    foreach ($target in ($ids + $cast)) {
         $creators = $level.SelectNodes("//node[@id='Creator'][attribute[@id='UUID' and @value='$target'] and attribute[@id='TemplateID' and @value='$target']]")
         if ($creators.Count -ne 1) { throw 'Missing, remapped or repeated target in saved level' }
     }
-    Write-Output 'Bound scene matched one cache with all three interaction IDs intact.'
+    Write-Output 'Bound scene matched one cache with six interactions and two residents intact.'
 }
 $kb = [regex]::Match($goal, '(?s)KBSECTION(.+?)EXITSECTION')
 $generated = Get-Content -LiteralPath "$story/story_generated.div" -Raw

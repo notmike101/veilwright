@@ -2,6 +2,10 @@
 
 The [two-instance bridge trial](bridge.md#live-test-record) delivered a cue before disconnection. Rejoining failed twice. In the private copy, the active campaign and the embedded session agree on the main GM module and one bridge dependency. The outer save lists three modules and omits that dependency's UUID. The campaign itself advanced one revision. These observations do not establish why the client was refused.
 
+**Three-process follow-up.** The new save passed the same checker without `--rehearse`. It listed four outer modules, one embedded dependency and a changed campaign revision. The host and first client declared the GM module and bridge. The second client reverted to the base story module on startup. Enabling the bridge in its Mods menu retained the add-on but left the story module in its profile. The checker reported a client 2 GM mismatch both during play and on archived copies. Both characters nevertheless played and reloaded while connected. The subtitle audience failure ended the test before a disconnected rejoin. Do not infer a reconnect fix from the metadata pass.
+
+For the next trial, check profiles after startup, after enabling the package and after returning to the menu. Use the matching client first for the disconnect test, with the other player remaining connected. Check the rejoining character's ownership, then exercise a repeated action and an eligible control. Use no private dialogue or audio.
+
 Run [the offline checker](../test/rejoin.py) with Python 3.12 from the project root. The first command uses only synthetic XML in memory. The second reads three already decoded UTF-8 copies. Keep them under `.local/` and use a new directory for each trial.
 
 ```powershell

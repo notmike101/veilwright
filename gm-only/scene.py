@@ -4,11 +4,15 @@ from math import atan2, cos, hypot, pi, sin, tau
 from mathutils import Vector
 from pathlib import Path
 from random import Random
+import sys
 
 assert bpy.app.background
 bpy.ops.wm.read_factory_settings(use_empty=True)
 root = Path(__file__).resolve().parent
 work = root.parent / ".local" / "campaign"
+cards = "--cards" in sys.argv
+if cards:
+    work = root.parent / ".local/studio/sequence/cards"
 work.mkdir(parents=True, exist_ok=True)
 s = bpy.context.scene
 rng = Random(61)
@@ -293,9 +297,9 @@ s.view_settings.exposure=.85
 assert len(s.objects)>800
 
 
-def render(name, eye, scale):
+def render(name, eye, scale, focus=(0,0,1)):
     camera.location=eye
-    camera.rotation_euler=(Vector((0,0,1))-camera.location).to_track_quat("-Z","Y").to_euler()
+    camera.rotation_euler=(Vector(focus)-camera.location).to_track_quat("-Z","Y").to_euler()
     camera.data.ortho_scale=scale
     s.render.filepath=str(work/(name+".png"))
     bpy.ops.wm.save_as_mainfile(filepath=str(work/(name+".blend")))
@@ -310,9 +314,32 @@ def render(name, eye, scale):
             clean.extend(raw[offset:end])
         offset=end
     assert kind==b"IEND" and offset==len(raw) and len(clean)>10000
-    (root/(name+".png")).write_bytes(clean)
+    ((work if cards else root)/(name+".png")).write_bytes(clean)
 
 
-render("room-01",(11,-41,34),43)
-changed.hide_render=changed.hide_viewport=False
-render("room-01b",(0,-13,49),37)
+if cards:
+    for name, size, eye, scale in (
+        ("thumbnail", (540,540), (7,-26,22), 28),
+        ("templateThumbnail", (240,240), (9,-24,16), 16),
+        ("banner", (1560,620), (-10,-31,13), 31),
+        ("first", (1440,900), (-14,-18,8), 17),
+    ):
+        s.render.resolution_x, s.render.resolution_y = size
+        render(name, eye, scale)
+    layer("08 | The sounding line")
+    for x in (-9.25,-6.75):
+        block(x,2,2.1,.19,.22,4.2,plank)
+        for z in (.45,3.6,4.04):
+            block(x,2,z,.22,.26,.09,bronze)
+    block(-8,2,4,3.1,.27,.22,plank)
+    rod((-8,2,3.95),(-8,2,2.24),.023,tar)
+    drum(-8,2,2.06,.17,.39,bronze,32,.32)
+    arc(-8,2,2.27,.34,.029,bronze)
+    for i in range(7):
+        drum(-8+.03*sin(i),2,1.66-.26*i,.035+.01*cos(i),.093,cool,9,.012)
+    light((-8,1.4,1.9),54,(.12,.85,1))
+    render("second",(-4,-6,4.1),6.4,(-8,2,2.1))
+else:
+    render("room-01",(11,-41,34),43)
+    changed.hide_render=changed.hide_viewport=False
+    render("room-01b",(0,-13,49),37)

@@ -4,6 +4,14 @@
 
 [The native GM test](live.md#live-test-record) displayed text on a second client. Separately, [the speech test](../test/dialogue.py) feeds a real offline decision from `gm.mjs` and newly assembled sentences into [speech.py](../speech.py). It renders private mono PCM files on demand. Neither step connects DOS2 to the external service. The test does not play audio, listen to a microphone, clone a voice or send text to a service. It needs no GPU, model server or hosted tokens.
 
+## Local live diagnostic
+
+After [preparing the bridge](bridge.md#live-acceptance-procedure-and-recovery) and the separate voice environment below, use `& .local/bridge/venv/Scripts/python.exe -B bridge.py --speak` for **one** synthetic test. Default operation is silent. A matched host dispatch starts a four-second wait for the exact client record. The client needs access to the local reply. A remote player has no shared mailbox. Never expose it as a network share.
+
+The worker derives a cue ID from the fresh generation, asks the local speech process to render one of two fixed diagnostic sentences, checks the response and expected filename, validates mono 24 kHz 16-bit PCM and plays it at one tenth amplitude through Windows. The speech process has a ten-second limit. Missing receipts, stale IDs and invalid audio leave the subtitle in place. Generated audio and the receipt database stay in the private voice directory. The silent regression test substitutes the sound device and checks attenuation, mismatched text and truncated audio.
+
+One [live run](bridge.md#two-adventurers) reached the playback return on a shared desktop. There was no microphone, listening verification, external transmission, separate device test or free-form speech generation. A successful Windows call cannot prove who heard it. The notification is party-visible.
+
 ## Measurements
 
 On one Windows desktop with the game closed, each engine synthesized the same five short two-sentence English inputs in each of two stock voices. One process per engine, CPU provider, two inference threads. The first utterance follows model loading. Warm medians exclude that first sample. A callback is the first nonempty chunk returned by the library. It may already contain the entire line. The adapter waits for the complete file. Timings exclude playback, IPC and any in-game delay.

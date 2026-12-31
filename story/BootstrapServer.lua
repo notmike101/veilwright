@@ -18,6 +18,9 @@ local function finish(cue)
     if controlled(job.actor) and Osi.CharacterGetReservedUserID(job.actor) == job.owner then
         Osi.ShowNotification(job.actor, captions[cue])
         Ext.IO.SaveFile(box .. "dispatch.txt", job.request .. " " .. cue)
+        if cue ~= "F" then
+            Ext.Net.PostMessageToClient(job.actor, "VW_Cue", job.request .. " " .. cue)
+        end
     end
 end
 
