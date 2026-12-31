@@ -9,11 +9,17 @@ from uuid import UUID, uuid5
 
 from PIL import Image
 
+from goals import LEVER_TEMPLATE
+
 HERE = Path(__file__).resolve().parent
 WORK = HERE.parents[1]/".local"/"opening"
 NAMESPACE = UUID("3b9b2db1-8faf-48b1-b0a8-33a2e359a301")
-# Ground offsets in east/north metres from the actual target, for the test containers.
-OFFSETS = dict(apron=(0,-1.1),bank=(-.44,-.15),shelf=(.35,.27),drum=(1.28,.04),
+# Offset the operating handles from the action they govern, in east/north metres.
+HANDLES = dict(apron="Call a halt", bank="Brace the bank", shelf="Signal from above",
+               drum="Set the drum brake", fork="Splice the line", stage="Check the painted ring",
+               catch="Check the hauling post", model="Work the model", wardrobe="Keep the bag closed",
+               shoe="Call or confirm a hearing", send="Send the bag by courier")
+OFFSETS = dict(apron=(0,-1.1),bank=(-.44,-.15),shelf=(.35,.27),drum=(1.58,.04),
                fork=(0,0),stage=(-2.3,0),catch=(0,.14),model=(-.06,1.19),
                wardrobe=(-.1,-1.68),shoe=(.16,2.02),send=(-2.65,-1.6))
 CAST = dict(soloist="Soloist",dresser="Dresser",prompter="Prompter",hand="Hand",
@@ -55,7 +61,8 @@ def manifest(block, bounds, goal):
         place("prop",key,root,pos,{"model":3.14,"shoe":.46}.get(key,0))
     for key,(dx,dn) in OFFSETS.items():
         x,n,h = markers["wardrobe" if key in ("send","shoe") else key]
-        place("item",key,"chest",[x+dx,n+dn,h])
+        place("item",key,LEVER_TEMPLATE.rsplit("_",1)[1],[x+dx,n+dn,h],
+              3.14159 if n+dn>1 else 0,HANDLES[key])
     for key,label in CAST.items():
         actor = actors[key]
         pos = actor["at"]
@@ -134,7 +141,7 @@ def write(path, data):
 if __name__=="__main__":
     if not __debug__ or WORK.resolve()!=WORK:
         raise SystemExit("Use physical scratch with assertions enabled")
-    dest=WORK/"bindings"
+    dest=WORK/"bindings-v2"
     if dest.resolve()!=dest:
         raise SystemExit("Linked output")
     dest.mkdir(exist_ok=True)

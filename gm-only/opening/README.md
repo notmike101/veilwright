@@ -4,7 +4,7 @@
 
 ![High Wing, blocking study](views/house.png)
 
-Start with the [editor preview results and next checks](native.md). The [detached import](import.md) prepares the editor inputs. Neither PAK is installable.
+Use the [current import, checks and two-player acceptance route](import.md) with the [new card artwork](cards.md). The [earlier editor preview](native.md) predates the replacement collision and controls. Do not install an inspection PAK.
 
 ## From the apron to the breakfast table
 

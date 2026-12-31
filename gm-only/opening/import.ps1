@@ -6,7 +6,7 @@ $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$false
 $root=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $src="$root/.local/opening"
-foreach ($dir in "$root/.local",$src,"$src/converted","$src/geometry","$src/bindings",
+foreach ($dir in "$root/.local",$src,"$src/converted","$src/geometry","$src/bindings-v2",
                  "$src/deck","$src/goals",$Studio,"$Studio/initial",$Tools,$Cache) {
     if ((Test-Path -LiteralPath $dir) -and (Get-Item -LiteralPath $dir).LinkType) { throw 'Use physical inputs' }
 }
@@ -28,8 +28,8 @@ $bank="$public/Content/Assets/[PAK]_VWStage01"
 $work="$src/import-$([guid]::NewGuid().ToString('N'))"
 $data="$work/Data"
 $seed="$Studio/initial"
-$chest='90f95ba2-b3c2-43f0-a294-83fa32f5f666'
-$chestTemplate='0f1ec892-bb40-4ce0-a751-9105c0a62f62'
+$lever='56c64107-439b-4d39-92eb-000000000002'
+$leverTemplate='b2caaad3-a783-43ea-a371-dcb77628823d'
 function Read-VWResource([string]$File) {
     [LSLib.LS.ResourceUtils]::LoadResource($File,$load)
 }
@@ -54,7 +54,7 @@ foreach ($script in 'goals.py','bindings.py','test_goals.py') {
     & $Python -B "$PSScriptRoot/$script"
     if ($LASTEXITCODE) { throw "Failed $script" }
 }
-$plan=Get-Content "$src/bindings/manifest.json" -Raw | ConvertFrom-Json
+$plan=Get-Content "$src/bindings-v2/manifest.json" -Raw | ConvertFrom-Json
 if ($plan.level -cne 'VW_A01' -or $plan.placements.Count -ne 28) { throw 'Scene manifest' }
 # Copy the pristine editor seed except the replaced item, triggers and readme.
 $originals=@(Get-ChildItem -LiteralPath $seed -Recurse -Force)
@@ -66,7 +66,7 @@ foreach ($file in $originals) {
     $rel=[IO.Path]::GetRelativePath($seed,$file.FullName).Replace('\','/')
     if ($rel -notmatch "^(Mods|Projects|Editor/Mods)/$folder/" -or
         $file.Extension -notin '.lsx','.lsf','.lsb','.txt','.dds','.patch','.bin','.data','.png') { throw "Unexpected seed $rel" }
-    if ($rel -match '/(Items|Triggers)/|\.txt$') { continue }
+    if ($rel -match '/(Items|Triggers)/|\.txt$|\.png$|/LightProbes/.*\.dds$|/WorldMap/') { continue }
     [void][IO.Directory]::CreateDirectory((Split-Path -Parent "$data/$rel"))
     [IO.File]::Copy($file.FullName,"$data/$rel")
 }
@@ -74,6 +74,12 @@ foreach ($rel in "$level/Items","$level/Characters","$level/Triggers",$bank,
         "$public/RootTemplates","$public/Assets/Models","$public/Assets/Textures","$module/Story/RawFiles/Goals") {
     [void][IO.Directory]::CreateDirectory("$data/$rel")
 }
+foreach ($name in 'thumbnail','templateThumbnail','banner') {
+    [IO.File]::Copy("$PSScriptRoot/cards/$name.png","$data/$level/$name.png")
+}
+& $Python -B "$PSScriptRoot/physics.py" "$work/Cook" $phase
+if ($LASTEXITCODE) { throw 'Invalid physics inputs' }
+$physics=Get-Content "$work/Cook/physics.json" -Raw | ConvertFrom-Json
 $goal="$module/Story/RawFiles/Goals/VW_Opening.txt"
 [IO.File]::Copy("$src/goals/VW_Opening.txt","$data/$goal")
 & "$PSScriptRoot/static.ps1" -Cache $Cache -Tools $Tools -Module "$data/$module" -Scratch "$work/compiler"
@@ -100,7 +106,7 @@ foreach ($map in $plan.maps) {
     $a['Name'].Value=$a['Template'].Value=$name
     $a['SourceFile'].Value=$path
     $a['ID'].Value=$slot[0].Attributes['ID'].Value=$map.id
-    [IO.File]::Copy("$src/bindings/$name.dds","$data/$path")
+    [IO.File]::Copy("$src/bindings-v2/$name.dds","$data/$path")
     $a=(Get-VWEntry (Save-VWResource $texFile "$bank/$($map.id).lsf") TextureBank).Attributes
     if ($a['ID'].Value -cne $map.id -or $a['SourceFile'].Value -cne $path -or $a['Streaming'].Value -or
         $a['SRGB'].Value -ne ($map.suffix -eq 'BM')) { throw "Texture link $name" }
@@ -174,14 +180,33 @@ foreach ($mesh in ($plan.models + @([pscustomobject]@{name='VW_DeckCollision'}))
     $a['Name'].Value=$name
     $a['MapKey'].Value=$mesh.root
     $a['VisualTemplate'].Value=$mesh.visual
+    if ($mesh.name -ceq 'VW_Deck') {
+        if ($physics.parts[0].root -cne $mesh.root) { throw 'Wrong walk binding' }
+        $walk=[LSLib.LS.NodeAttribute]::new('Bool')
+        $walk.Value=$true
+        $a.Add('WalkOn',$walk)
+    }
     $a=(Get-VWObject (Save-VWResource $rFile "$public/RootTemplates/$($mesh.root).lsf")).Attributes
     if ($a['MapKey'].Value -cne $mesh.root -or $a['VisualTemplate'].Value -cne $mesh.visual -or
         $a['PhysicsTemplate'].Value -or $a['Type'].Value -cne 'item') { throw 'Root readback' }
 }
 
+# Separate, invisible collision anchor. The editor binds both PhysicsTemplate IDs after cooking.
+$anchor=$physics.parts[1]
+$rFile=Read-VWResource "$Studio/data/$public/RootTemplates/9355a832-38f1-4db4-8c9c-e4e0a1f6bc87.lsf"
+$a=(Get-VWObject $rFile).Attributes
+$a['Name'].Value='VW_Barriers'
+$a['MapKey'].Value=$anchor.root
+$a['VisualTemplate'].Value=''
+$walk=[LSLib.LS.NodeAttribute]::new('Bool')
+$walk.Value=$false
+$a.Add('WalkOn',$walk)
+$a=(Get-VWObject (Save-VWResource $rFile "$public/RootTemplates/$($anchor.root).lsf")).Attributes
+if ($a['VisualTemplate'].Value -or $a['PhysicsTemplate'].Value -or $a['WalkOn'].Value) { throw 'Invalid barrier root' }
+
 $shared=Read-VWResource "$Studio/ref/Public/Shared/RootTemplates/_merged.lsf"
 $external=@{
-    $chestTemplate='CONT_Humans_Citz_Chest_A'
+    $leverTemplate='PUZ_Lever_Floor_A'
     'e1dd1fce-eb20-4824-b232-5a78344351b1'='StartPoint'
     'b17d9a3e-776b-4bc4-b77a-ea0d26590ba3'='Humans_Female_Clothing_Common'
     'c58752b1-b22b-48b9-ab8c-5344a9d63bec'='Humans_Male_Clothing_Common'
@@ -193,7 +218,9 @@ foreach ($obj in $shared.Regions['Templates'].Children['GameObjects']) {
 }
 if ($external.Count) { throw 'Missing shared dependencies' }
 
-foreach ($row in $plan.placements) {
+$barrier=[pscustomobject]@{kind='prop';key='barriers';template=$anchor.root;id=$physics.placement
+    at=$physics.position;rotation=@(0,0,0,1)}
+foreach ($row in ($plan.placements + @($barrier))) {
     $template=$row.template
     switch ($row.kind) {
         'start' {
@@ -211,20 +238,24 @@ foreach ($row in $plan.placements) {
         }
         { $_ -in 'item','prop' } {
             $dir='Items'
-            $file=Read-VWResource "$seed/$level/$dir/$chest.lsf"
-            $a=(Get-VWObject $file).Attributes
-            if ($a['TemplateName'].Value -cne $chestTemplate) { throw 'Incorrect seed' }
+            $file=Read-VWResource "$Studio/data/$level/$dir/$lever.lsf"
+            $obj=Get-VWObject $file
+            $a=$obj.Attributes
+            if ($a['TemplateName'].Value -cne $leverTemplate -or $obj.Children.ContainsKey('InventoryList')) { throw 'Expected prior lever' }
             if ($row.kind -eq 'item') {
-                $template=$chestTemplate
-                # Override RewardSmall on each instance without changing the shared root.
-                $obj=Get-VWObject $file
-                if ($obj.Children.ContainsKey('InventoryList')) { throw 'Unexpected seed inventory' }
-                $list=[LSLib.LS.Node]::new()
-                $list.Name='InventoryList'
-                $list.Parent=$obj
-                $obj.AppendChild($list)
+                if ($template -cne $leverTemplate -or !$row.label) { throw 'Unknown control' }
+                $label=[LSLib.LS.NodeAttribute]::new('TranslatedString')
+                $label.Value=[LSLib.LS.TranslatedString]::new()
+                $label.Value.Handle="ResStr_$($row.id.Replace('-',''))"
+                $label.Value.Value=$row.label
+                $a.Add('DisplayName',$label)
+                foreach ($key in 'CanBeMoved','CanBePickedUp') {
+                    $fixed=[LSLib.LS.NodeAttribute]::new('Bool')
+                    $fixed.Value=$false
+                    $a.Add($key,$fixed)
+                }
             }
-            elseif ($template -cnotin $plan.models.root) { throw 'Unknown root' }
+            elseif ($template -cnotin $plan.models.root -and $template -cne $anchor.root) { throw 'Unknown root' }
         }
         default { throw 'Bad instance' }
     }
@@ -234,11 +265,14 @@ foreach ($row in $plan.placements) {
     $tf=(Get-VWObject $file).Children['Transform'][0].Attributes
     $tf['Position'].Value=[single[]]$row.at
     $tf['RotationQuat'].Value=[single[]]$row.rotation
-    $tf['Scale'].Value=if ($row.kind -eq 'item') { [single]0.52 } else { [single]1.0 }
+    $tf['Scale'].Value=if ($row.kind -eq 'item') { [single]0.78 } else { [single]1.0 }
     $relative="$level/$dir/$($row.id).lsf"
     $copy=Get-VWObject (Save-VWResource $file $relative)
-    if ($row.kind -eq 'item' -and ($copy.Children['InventoryList'].Count -ne 1 -or
-        $copy.Children['InventoryList'][0].Children.Count)) { throw 'Lost empty inventory override' }
+    if ($row.kind -eq 'item' -and ($copy.Children.ContainsKey('InventoryList') -or
+        $copy.Attributes['DisplayName'].Value.Value -cne $row.label -or
+        $copy.Attributes['CanBeMoved'].Value -ne $false -or $copy.Attributes['CanBePickedUp'].Value -ne $false)) {
+        throw 'Lost fixed control settings'
+    }
     $attr=$copy.Attributes
     $saved=$copy.Children['Transform'][0].Attributes
     if ($attr['MapKey'].Value -cne $row.id -or $attr['LevelName'].Value -cne $plan.level -or
@@ -252,15 +286,17 @@ $targets=[regex]::Matches([IO.File]::ReadAllText("$data/$goal"),'DB_VW_Open_Key\
 if ($targets.Count -ne 11) { throw 'Goal registration' }
 foreach ($target in $targets) {
     $a=(Get-VWObject (Read-VWResource "$data/$level/Items/$($target.Groups[1].Value).lsf")).Attributes
-    if ($a['TemplateName'].Value -cne $chestTemplate) { throw 'Goal bound to non-container' }
+    if ($a['TemplateName'].Value -cne $leverTemplate) { throw 'Goal bound to non-lever' }
 }
-Write-Output 'Verified 8 residents, 4 starts, 5 scenery items, 11 interactable controls and their registrations.'
+Write-Output 'Verified 8 residents, 4 starts, 5 scenery items, 1 barrier anchor, 11 lever controls and their registrations.'
 
 # Inspection PAK only. Always omit Editor, Projects and compiler inputs.
 $paths=@(foreach ($tree in $module,$public) {
     foreach ($f in Get-ChildItem -LiteralPath "$data/$tree" -Recurse -File) {
-        [IO.Path]::GetRelativePath($data,$f.FullName).Replace('\','/')
+        $path=[IO.Path]::GetRelativePath($data,$f.FullName).Replace('\','/')
+        if ($path -notmatch '/(Ai|Vision)/') { $path }
     }
 })
-if ($paths.Count -ne 70) { throw "Unexpected package inventory $($paths.Count)" }
+if ($paths.Count -ne 63) { throw "Unexpected package inventory $($paths.Count)" }
 & "$PSScriptRoot/pack.ps1" -Tools $Tools -data $data -work $work -paths $paths -Name inspection-only
+& "$PSScriptRoot/native.ps1" -Import (Split-Path $work -Leaf) -Phase2 $phase -Python $Python

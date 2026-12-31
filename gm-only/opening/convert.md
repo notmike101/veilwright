@@ -24,7 +24,7 @@ The mesh name and readback node name equal the file stem. Readback XML IDs use `
 | VW_Model | 9,836 | 5,890 | 1.810 × 1.250 × 0.979 |
 | VW_Shoe | 9,584 | 8,276 | 0.129581 × 0.243918 × 0.314964 |
 | VW_Stool | 10,687 | 6,756 | 0.436 × 0.450768 × 0.436 |
-| VW_Deck | 6,072 | 3,036 | 15.705 × 5.920 × 10.1665 |
+| VW_Deck | 6,984 | 3,540 | 15.705 × 5.920 × 10.1665 |
 | VW_DeckCollision | 888 | 444 | 15.705 × 5.920 × 10.1665 |
 
 Direct inspection with LSLib GR2Utils reported one unit per metre, Y up, and identity initial placement. With X east, Y up and Z south, the deck runs from (−8.67, 0, −6.764) to (7.035, 5.92, 3.4025). These are model-space measurements. The returned XML omits the explicit up-axis and uses default units, so the script compares positions directly. The collision candidate is geometry only. It has no physics binding or verified walkability.
@@ -35,6 +35,6 @@ A direct Divine round trip mirrored the asymmetric X bounds and reversed triangl
 
 In the unadjusted conversion, half-float UV storage collapsed 212 narrow triangles on two scribed rings and reversed one triangle on the bench. The script predicts the effect of storing U and 1−V at that precision. For each affected triangle it splits just one UV corner and chooses the smallest successful shift among four neighbouring samples. This preserves the neighbouring faces, original texture tile and geometry. It changes the vertex counts on those two meshes. The source DAEs remain unchanged.
 
-All 42,304 triangles passed an ordered corner comparison on a repeat run. The largest absolute component errors were below 0.00000051 m for positions, 0.000265 for normals and 0.000395 for UVs. The script rejects errors above 0.000002 m, 0.005 and 0.0007 respectively. It also checks finite streams, triangle counts, index ranges, positive UV area and unchanged atlas cell. An in-memory test with a bad triangle count failed as expected. The checks assume the project's single-mesh, single-UV layout.
+All 42,808 triangles passed an ordered corner comparison on a repeat run. The largest absolute component errors were below 0.00000051 m for positions, 0.000265 for normals and 0.000395 for UVs. The script rejects errors above 0.000002 m, 0.005 and 0.0007 respectively. It also checks finite streams, triangle counts, index ranges, positive UV area and unchanged atlas cell. An in-memory test with a bad triangle count failed as expected. The checks assume the project's single-mesh, single-UV layout.
 
 Native shader bindings, physics, model placement and player visibility still require separate testing. A successful file conversion cannot establish any of them.

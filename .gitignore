@@ -100,6 +100,16 @@
 !/gm-only/opening/pack.ps1
 !/gm-only/opening/native.ps1
 !/gm-only/opening/native.md
+!/gm-only/opening/test_native.ps1
+!/gm-only/opening/physics.py
+!/gm-only/opening/cards.py
+!/gm-only/opening/cards.md
+!/gm-only/opening/cards/
+/gm-only/opening/cards/*
+!/gm-only/opening/cards/thumbnail.png
+!/gm-only/opening/cards/templateThumbnail.png
+!/gm-only/opening/cards/banner.png
+!/gm-only/opening/cards/plan.png
 !/gm-only/scene.py
 !/gm-only/room-01.png
 !/gm-only/room-01b.png

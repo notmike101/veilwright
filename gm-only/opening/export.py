@@ -10,6 +10,7 @@ from mathutils import Vector
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 import props
+from convert import collada
 
 # Stable UV0 tile order, left to right from lower left. Keep in sync with export.md.
 tiles = ('Walnut', 'Oak', 'Soot', 'Flat cut', 'Peacock',
@@ -51,30 +52,6 @@ def geometry():
                 key = (*yup(obj.matrix_world @ p), *yup(normal.normalized()), s, t)
                 indices.append(corners.setdefault(key, len(corners)))
     return list(corners), indices
-
-
-def collada(name, corners, indices):
-    # The three streams use the same corner index, as in ../dial.py.
-    def source(key, start, axes):
-        stride = len(axes)
-        values = ' '.join(f'{x:.9g}' for row in corners for x in row[start:start+stride])
-        params = ''.join(f'<param name="{axis}" type="float"/>' for axis in axes)
-        return (f'<source id="{key}"><float_array id="{key}-data" count="{len(corners)*stride}">{values}</float_array>'
-                f'<technique_common><accessor source="#{key}-data" count="{len(corners)}" stride="{stride}">'
-                f'{params}</accessor></technique_common></source>')
-
-    p = ' '.join(f'{i} {i} {i}' for i in indices)
-    return f"""<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
-<asset><unit name="meter" meter="1"/><up_axis>Y_UP</up_axis></asset>
-<library_geometries><geometry id="{name}-mesh" name="{name}"><mesh>
-{source('pos',0,'XYZ')}{source('norm',3,'XYZ')}{source('uv',6,'ST')}
-<vertices id="verts"><input semantic="POSITION" source="#pos"/></vertices>
-<triangles count="{len(indices)//3}"><input semantic="VERTEX" source="#verts" offset="0"/>
-<input semantic="NORMAL" source="#norm" offset="1"/><input semantic="TEXCOORD" source="#uv" offset="2" set="0"/>
-<p>{p}</p></triangles></mesh></geometry></library_geometries>
-<library_visual_scenes><visual_scene id="Scene"><node id="{name}" name="{name}" type="NODE">
-<instance_geometry url="#{name}-mesh"/></node></visual_scene></library_visual_scenes>
-<scene><instance_visual_scene url="#Scene"/></scene></COLLADA>"""
 
 
 def check(path, size, count):

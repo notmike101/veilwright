@@ -1,5 +1,6 @@
 """GM only. Extract low-detail structural geometry and matching bank-grade boxes."""
 import json
+from math import radians, sin, cos
 from pathlib import Path
 import sys
 
@@ -24,6 +25,57 @@ def write(name, text):
     out.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
     return path
+
+
+def blocked_views():
+    """Trace from a point of interest towards six camera headings above bank grade."""
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    targets = [(0,-1,.72), (0,.45,.72), (.95,.4,2), (-.85,.34,2)]
+    hits = []
+    for pitch in range(40,76,5):
+        p = radians(pitch)
+        for yaw in (-20,0,20,160,180,200):
+            a = radians(yaw)
+            direction = (sin(a)*cos(p), cos(a)*cos(p), sin(p))
+            for target in targets:
+                result = bpy.context.scene.ray_cast(graph, target, direction, distance=15)
+                if result[0]:
+                    hits.append((target, pitch, yaw, result[4].name))
+    print("Blocked deck views", len(hits), "of", len(targets)*8*6)
+    return hits
+
+
+def open_frame(spans):
+    """Turn the two long ties into paired, knee-braced lifting jibs."""
+    assert len(spans) == 2
+    before = blocked_views()
+    assert {hit[3] for hit in before} == {beam.name for beam in spans}, before
+    for beam in spans:
+        _, y, z = beam.location
+        bpy.data.objects.remove(beam, do_unlink=True)
+        for side in (-1,1):
+            # The existing diagonal lands at |x| 2.76 under the new end binding.
+            x = side*2.76
+            props._box("Jib", "Walnut", side*3.54, y,z, 2.04,.25,.25, bevel=0)
+            props._box("End band", "Iron", x,y,z, .13,.31,.31, bevel=0)
+            props._box("End grain", "Flat cut", side*2.51,y,z, .025,.21,.21, bevel=0)
+            for offset in (-.11,.11):
+                props._box("Cheek", "Iron", x,y+offset,z-.255, .106,.04,.32, bevel=0)
+            props._rod("Sheave","Oak", (x,y-.08,z-.39),(x,y+.08,z-.39), .17, n=12)
+            props._rod("Pin","Brass", (x,y-.15,z-.39),(x,y+.15,z-.39), .057, n=8)
+    after = blocked_views()
+    assert not after, after
+
+
+def check_slot():
+    """Check both the visible and proxy openings within a centimetre of each edge."""
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    for x in (-.30,-.28,0,.28,.30):
+        for z in (1.69,1.71,1.91,2.12,2.138):
+            blocked = bpy.context.scene.ray_cast(graph, (x,5,z), (0,-1,0), distance=1.4)[0]
+            assert blocked == (abs(x)>.29 or not 1.6995<z<2.1285), (x,z)
 
 
 def visual():
@@ -57,9 +109,12 @@ def visual():
                       tuple(obj.location), tuple(obj.dimensions), tuple(obj.rotation_euler)))
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    spans = []
     for part, paint, pos, size, rotation in stock:
         box = props._box(part, paint, *pos, *size, bevel=0)
         box.rotation_euler = rotation
+        if part == "Strut" and size[2] > 9:
+            spans.append(box)
         # A few feet and the last tread were buried in the render ground.
         for vertex in box.data.vertices:
             delta = vertex.co.copy()
@@ -77,6 +132,7 @@ def visual():
         for end in (-1, 1):
             props._box("Leg", "Walnut", x+side*.47, y+end*.53, (top-.1)/2,
                        .11, .11, top-.1, bevel=0)
+    open_frame(spans)
     return [(pos[0], pos[1], pos[2]+size[2]/2)
             for part, _, pos, size, _ in stock
             if part in {"Stair","Side stair","Rise","Shelf","Descent"}]
@@ -87,9 +143,12 @@ def collision():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     boxes = []
 
-    def box(key, x1, x2, y1, y2, z1, z2):
+    def box(key, x1, x2, y1, y2, z1, z2, kind="walk"):
         assert x1 < x2 and y1 < y2 and 0 <= z1 < z2
-        boxes.append(dict(id=key, min=[x1,z1,-y2], max=[x2,z2,-y1]))
+        low, high = [x1,z1,-y2], [x2,z2,-y1]
+        boxes.append(dict(id=key, kind=kind, blocker=kind!="walk", min=low, max=high,
+                          centre=[(a+b)/2 for a,b in zip(low,high)],
+                          size=[b-a for a,b in zip(low,high)]))
         props._box(key, "Flint", (x1+x2)/2, (y1+y2)/2, (z1+z2)/2,
                    x2-x1, y2-y1, z2-z1, bevel=0)
 
@@ -108,23 +167,23 @@ def collision():
         box(f"down{j}", 4.37,5.91,4.183+.287*j,min(6.764,4.47+.287*j),0,1.5175-.172*j)
     for x, label in ((-4.13,"west"), (4.13,"east")):
         for y, end in ((1.65,"front"), (3.71,"back")):
-            box(label+end, x-.155,x+.155,y-.155,y+.155,.48,5.92)
-    # Four blocks keep the central sound slot open. The stone feet hide inside the stage.
-    box("lower", -3.16,3.16,3.955,4.345,0,1.704)
-    box("upper", -3.16,3.16,3.955,4.345,2.125,3.07)
-    box("left", -3.16,-.285,3.955,4.345,1.704,2.125)
-    box("right", .285,3.16,3.955,4.345,1.704,2.125)
-    box("pier", 2.67,3.11,4.44,5.93,0,2.49)
+            box(label+end, x-.155,x+.155,y-.155,y+.155,.46,5.92,"post")
+    # Fill mortar seams and bound the two staggered courses on either side of the opening.
+    box("lower", -3.16,3.31,3.955,4.345,.0035,1.6995,"wall")
+    box("upper", -3.29,3.53,3.87,4.43,2.1285,3.07,"wall")
+    box("left", -3.16,-.29,3.955,4.345,1.6995,2.1285,"wall")
+    box("right", .29,3.16,3.955,4.345,1.6995,2.1285,"wall")
+    box("pier", 2.67,3.11,4.44,5.93,.01,2.49,"pier")
     x, y, h = markers["shoe"]
-    box("table", x-.57,x+.57,y-.66,y+.66,0,h)
+    box("table", x-.57,x+.57,y-.66,y+.66,0,h,"table")
     for item in boxes:
-        for bound in ("min", "max"):
-            item[bound] = [round(v,5) for v in item[bound]]
+        for bound in ("min", "max", "centre", "size"):
+            item[bound] = [round(v,6) for v in item[bound]]
     return boxes
 
 
 def save(name):
-    bpy.context.view_layer.update()
+    check_slot()
     corners, indices = export.geometry()
     path = write(name+".dae", export.collada(name, corners, indices))
     export.check(path, (15.705,5.92,10.1665), len(indices)//3)
@@ -141,7 +200,8 @@ def save(name):
 
 def check_route(boxes, treads):
     by_id = {b["id"]: b for b in boxes}
-    assert len(boxes) == len(by_id)
+    assert len(boxes) == len(by_id) == 37
+    assert sum(b["blocker"] for b in boxes) == 10
 
     def height(x,y):
         return max((b["max"][1] for b in boxes if b["min"][0]<=x<=b["max"][0]

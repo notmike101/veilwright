@@ -14,17 +14,21 @@ class OpeningGoal(unittest.TestCase):
         self.bindings = dict(re.findall(r'DB_VW_Open_Key\("([a-f0-9-]+)", "(\w+)"\);', self.text))
         self.rules = {}
         # Read the generated conditions and calls, independently of the author's Use rows.
-        for section in self.text.split("\nIF\nCharacterUsedItem(_Actor, _Prop)\nAND\n")[1:]:
+        self.triggers = {}
+        for section in self.text.split("\nIF\nCharacterUsedItemTemplate(")[1:]:
+            event, section = section.split("\nAND\n", 1)
+            template = re.fullmatch(r'_Actor, "([^"]+)", _Prop\)', event)[1]
             tests, calls = section.split("\n\n", 1)[0].split("\nTHEN\n")
             parts = tests.split("\nAND\n")
-            self.assertEqual(parts[:7], [
+            self.assertEqual(parts[:6], [
                 "CharacterGameMaster(_Actor, 0)", "CharacterIsPlayer(_Actor, 1)",
-                "CharacterIsControlled(_Actor, 1)", "ItemIsContainer(_Prop, 1)",
+                "CharacterIsControlled(_Actor, 1)",
                 "ItemIsInInventory(_Prop, 0)", "ItemIsLocked(_Prop, 0)", "GetUUID(_Prop, _ID)",
             ])
-            marker = re.fullmatch(r'DB_VW_Open_Key\(_ID, "(\w+)"\)', parts[7])[1]
+            marker = re.fullmatch(r'DB_VW_Open_Key\(_ID, "(\w+)"\)', parts[6])[1]
+            self.triggers.setdefault(marker, set()).add(template)
             guards = []
-            for line in parts[8:]:
+            for line in parts[7:]:
                 kind, name, value = re.fullmatch(
                     r'(GlobalGetFlag\(|ObjectGetFlag\(_Actor, )"VW_Open_(\w+)", ([01])\)', line).groups()
                 guards.append((kind.startswith("Object"), name, value == "1"))
@@ -55,7 +59,9 @@ class OpeningGoal(unittest.TestCase):
             self.assertEqual(OUTPUT.read_text(encoding="ascii"), self.text)
         self.assertEqual(self.text, source())
         self.assertIn('GameStarted("VW_A01", 1)', self.text)
-        self.assertEqual(self.text.count("CharacterUsedItem("), 14)
+        self.assertEqual(self.text.count("CharacterUsedItemTemplate("), 14)
+        self.assertNotIn("CharacterUsedItem(", self.text)
+        self.assertNotIn("ItemIsContainer(", self.text)
         self.assertEqual(self.text.count("ShowNotification("), 14)
         namespace = UUID("3b9b2db1-8faf-48b1-b0a8-33a2e359a301")
         controls = "apron bank shelf drum fork stage catch model wardrobe shoe send".split()
@@ -65,6 +71,15 @@ class OpeningGoal(unittest.TestCase):
         self.assertEqual((q["cut"], q["slot"]), ("A04", "shoe"))
         self.assertEqual({f"Q1_{v.title()}" for v in q["values"]},
                          set(re.findall(r'GlobalSetFlag\("VW_Open_(Q1_\w+)"\);', self.text)))
+
+    def test_levers(self):
+        lever = "PUZ_Lever_Floor_A_b2caaad3-a783-43ea-a371-dcb77628823d"
+        accepted = {(template, uid): marker for uid, marker in self.bindings.items()
+                    for template in self.triggers[marker]}
+        self.assertEqual(accepted, {(lever, uid): marker for uid, marker in self.bindings.items()})
+        self.assertNotIn((lever, str(UUID(int=0))), accepted)
+        for uid in self.bindings:
+            self.assertNotIn(("wrong_template", uid), accepted)
 
     def test_paths(self):
         outcomes = {"wardrobe":"Held", "shoe":"Shared", "send":"Lost",

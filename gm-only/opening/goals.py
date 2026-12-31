@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parents[1] / ".local/opening/goals/VW_Opening.txt"
 NAMESPACE = UUID("3b9b2db1-8faf-48b1-b0a8-33a2e359a301")
 PREFIX = "VW_Open_"
+LEVER_TEMPLATE = "PUZ_Lever_Floor_A_b2caaad3-a783-43ea-a371-dcb77628823d"
 
 
 def item_id(marker):
@@ -66,11 +67,10 @@ def checks(flags, actor=False):
 
 def rule_text(rule):
     tests = [
-        "CharacterUsedItem(_Actor, _Prop)",
+        f'CharacterUsedItemTemplate(_Actor, "{LEVER_TEMPLATE}", _Prop)',
         "CharacterGameMaster(_Actor, 0)",
         "CharacterIsPlayer(_Actor, 1)",
         "CharacterIsControlled(_Actor, 1)",
-        "ItemIsContainer(_Prop, 1)",
         "ItemIsInInventory(_Prop, 0)",
         "ItemIsLocked(_Prop, 0)",
         "GetUUID(_Prop, _ID)",

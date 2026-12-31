@@ -1,5 +1,7 @@
 # GM only · Native rehearsal
 
+**Historical preview at 04cab9c.** Use [the current import and two-player acceptance route](import.md) for the revised build. The tile, inventory and 242-file instructions below apply only to a separate checkout of that historical commit.
+
 **Spoilers. Keep this off the player display.** This records the first official DE editor preview of the opening. Neither PAK belongs in the game. The physical level and module still reuse disposable IDs. A real release needs its own IDs and a clean scene cache.
 
 ## Observed in the engine
