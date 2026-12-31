@@ -2,7 +2,7 @@
 
 [Inner survey](atlas.md) · [Western theatre road](rainward.md) · [Pocket index](index.md)
 
-![The inhabited belts of Orvel. Rainward lies west of the inland Sound, Tair to its north, Aun to the southwest. Across the Mere the river provinces of Namar reach south past the equator.](wide.svg)
+![The inhabited belts of Orvel. Rainward lies west of the inland Sound, Tair to its north, Aun to the southwest. Across the Mere the Oru drains Namar. A crossing south from Koro leads past the equator to independent Yaret.](wide.svg)
 
 My aunt used to make the world out of an orange. When she came to the end of her travels she held a candle close up under the fruit and turned it till a little oil caught fire. We could smell the place she meant.
 

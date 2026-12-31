@@ -4,7 +4,7 @@
 
 [Starting cards](cards.md) · [Working lives and later surveys](#beyond-the-first-survey) · [Social circles](company.md) · [Calendar concordance](annals.md#two-ends-of-a-year)
 
-**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Aloa in 306](../../world/aloa.md) · [Hesh in 384](../../world/bluff.md) · [Four reefs](../../world/pilot.md)
+**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Yaret in 214](../../world/second.md) · [Aloa in 306](../../world/aloa.md) · [Hesh in 384](../../world/bluff.md) · [Four reefs](../../world/pilot.md)
 
 ## Referee index
 
@@ -17,7 +17,7 @@
 | Ari Rod, Nim, Tel Verry | [Bell Sand](bell-sand.md#one-tide-on-foot) · [The turn](bell-sand.md#the-nurse-with-the-tax-key) | [The war of the empty rooms](bell-sand.md#the-war-of-the-empty-rooms) |
 | Briam, Enna, Cors, Lady Solken | [White Fold](uplands.md#a-walk-through-white-fold) | [The sweeps](uplands.md#the-summer-of-the-sweeps) |
 | Esh, Fai, Dry Needle, the Wake | [Mavi and Lulo](currents.md#aun--the-listening-islands) | [The household petition](year.md#who-sails-home) · [Reef courts](islands.md#how-a-small-island-keeps-its-independence) |
-| Illa, Odel, Roon, Sannel, Berru, Vele, Arven, Tennor, Shet, Sima, Tess | [Timber war](hesh.md#the-timber-war) · [Seff](hesh.md#the-ferry) · [Low Bridle](hesh.md#the-spear-villages) | [Horse country](hesh.md#the-empty-halters) · [Farmer](hesh.md#a-plot-of-land) · [The shed skin](hesh.md#the-shed-skin) |
+| Illa, Odel, Roon, Erka, Torren, Sannel, Berru, Vele, Arven, Tennor, Shet, Sima, Tess | [Timber war](hesh.md#the-timber-war) · [Seff](hesh.md#the-ferry) · [Low Bridle](hesh.md#the-spear-villages) | [Horse country](hesh.md#the-empty-halters) · [Farmer](hesh.md#a-plot-of-land) · [The shed skin](hesh.md#the-shed-skin) |
 | Ilo, Pau, Tio, Wax Church | [Aloa on Vaia](islands.md#aloa--one-market-in-two-towns) | [The parting of the groves](islands.md#the-parting-of-the-groves) |
 | Ismet, Friends Below, Revai and Tiral | [Elef](uplands.md#the-walk-to-the-lower-sky) | [The faces in the pit](uplands.md#the-faces-in-the-pit) · [The Well Towns](uplands.md#who-can-close-a-door) |
 | Jorel, Open Table, Pale Chair, Hollow | [Keret](currents.md#issel--the-dispute-inside-the-mountain) | [The travelling hospital](year.md#the-travelling-hospital) |
@@ -40,14 +40,16 @@
 | Rack, Vadro, Leshe, Pommi, Damna, Kessa, Ettu, Kissu | [Wide Sleeve](devotions.md#the-other-side-of-the-mirror) · [Family](devotions.md#a-family-in-rehearsal) | [Holy days](devotions.md#elsewhere-on-a-holy-day) |
 | Hem, Wick, Pavvi, Sorri, Unoi, Alvo, Ebre, Voase | [Pilot](../../world/pilot.md) · [Stores](soundings.md#a-days-passage) · [Tine](soundings.md#twenty-kitchens) · [Pearl](soundings.md#a-noise-at-pearl) · [Hollow](soundings.md#the-mountain-from-below) | [Survey](soundings.md#the-autumn-sale) · [Encounters](soundings.md#the-passing-show) |
 | Amo, Eren, Mil, Sefa, Onne, Rua, pottery houses, Night Wash | [Doura](namar.md#the-three-teeth) · [Keel](namar.md#when-the-ovens-were-young) | [The painted wall](namar.md#the-last-colour) |
-| Aunet, Lel, Narro, Tavi, Tev, Kel, Yit, Siv, bellows, Ink House | [Company](namar.md#the-brown-company) · [Cliff](namar.md#a-fortnight-outside-the-law) | [Winter](namar.md#a-winter-of-bad-money) · [Prizes](namar.md#another-score) · [Blood wind](namar.md#the-blood-wind) |
+| Dimple, Nine Chimneys, Aunet, Lel, Narro, Tavi, Tev, Kel, Yit, Siv, bellows, Ink House | [Company](namar.md#the-brown-company) · [Cliff](namar.md#a-fortnight-outside-the-law) | [Winter](namar.md#a-winter-of-bad-money) · [Prizes](namar.md#another-score) · [Blood wind](namar.md#the-blood-wind) |
 | Ippan, Pessu, Okk, Itku, Effet | [Lift](yaret.md#the-lift-on-the-wrong-side) · [The lungs](yaret.md#a-walk-in-the-lungs) | [Low village](yaret.md#people-who-are-through-with-us) · [Vacancies](yaret.md#leave-a-place-vacant) |
+| Sili, Kiribi crag called the Nail, Panni, Jeva, Arrek | [Bare Walk](yaret.md#the-bare-walk) | [High ground](yaret.md#down-the-long-well) |
+| Luda, Tessik, Urrit, Akkai, Early One | [Shop](yaret.md#the-room-of-borrowed-skins) · [Old sea](yaret.md#the-missing-hundred) | [The second well](yaret.md#begin-in-214) · [Faith](yaret.md#leave-a-place-vacant) |
 | Yaret, Tuvan, Tevek, Paun, Kiribi | [Three gardens](yaret.md#the-three-gardens) · [Scent](yaret.md#the-room-of-borrowed-skins) | [Fire](yaret.md#the-bare-walk) · [Long Well](yaret.md#down-the-long-well) · [Year 214](yaret.md#begin-in-214) |
 | Bri, Alo, Vit, Blue, Ochre, Low Choir | [Veh](namar.md#a-bed-on-the-water) · [Koro](namar.md#the-houses-that-outlive-a-tree) | [Yaret passage](../../world/far.md#the-long-afternoon-in-namar) |
 | Ammet, Dussu, Hunni, Pivik, Mella | [Peth Mill](incomes.md#the-deer-caravan) | [Three Sisters](north.md#across-the-pleats) |
 | Elki, Rassa, Ullem, Doma · Borre, Etan, Neme | [Elef](incomes.md#a-press-at-elef) · [Low Shoe](incomes.md#the-barrel-loft) | [Workshops](uplands.md#the-walk-to-the-lower-sky) · [Coopers](../../world/atlas.md#the-nine-hands-of-white-spit) |
 | Orra tavern, Ede, Senn, Ilka, Ro, Dit, the Nail | [Lease, public fire and beer](orra.md#getting-a-door-open) · [Staff](orra.md#hire-a-stranger) | [Red days and timber](orra.md#the-next-bad-week) |
-| Bell Sand tavern, Meddo, Otti, Pella, Cay, Yarri, Ussi, cup mouths | [Tavern](house.md#open-tonight) · [Patrons](house.md#the-rooms-behind-the-show) | [Lease](house.md#the-offer) · [Accounts](house.md#a-night-on-paper) |
+| Bell Sand tavern, Meddo, Otti, Pella, Lotti, Cay, Yarri, Ussi, cup mouths | [Tavern](house.md#open-tonight) · [Patrons](house.md#the-rooms-behind-the-show) | [Lease](house.md#the-offer) · [Accounts](house.md#a-night-on-paper) |
 | Ith Under, Old Drest, Men with the Bar, lap heron | [Twelve Doors](annals.md#the-town-of-twelve-doors) | [Borrowing](annals.md#three-nights-and-a-lifetime) · [Feasts](annals.md#a-year-of-things-to-miss) |
 | Kettle, Little Milk, Hona, Liss, Teb, Renna, Urn, Lali | [Lake circuit](wilds.md#the-lake-circuit) · [Pale rooms](wilds.md#the-pale-rooms) | [Under the reeds](wilds.md#under-the-reeds) · [Herd](wilds.md#the-herd-arrives) |
 | Downhorse, belly mill, bowl swifts, foldwing, cinder pig | [Lake](wilds.md#a-day-at-kettle) · [Migration](wilds.md#following-a-single-white-back) | [Short Sky](wilds.md#the-slope-that-eats-a-shadow) · [Danel](wilds.md#the-country-of-small-fires) |
