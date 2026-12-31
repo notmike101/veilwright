@@ -38,16 +38,17 @@ def check(root):
     pages = {}
     anchors = {}
     for shelf, names in (
-        (players, "README aloa atlas bluff danel devotions doors far hiring history index olt people pilot rainward roads second sedge tair trade wonders"),
+        (players, "README aloa atlas awning bluff danel devotions doors far hiring history index ledge olt people pilot rainward roads second sedge tair trade wonders"),
         (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes inlets "
-                   "index islands keth mills namar north orra painters rainward readings soundings uplands wilds yaret year"),
+                   "index islands keth mills namar north orra painters rainward readings school soundings uplands wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
         for page in sorted(expected):
             body = page.read_text(encoding="utf-8")
-            if shelf == players and page.stem in {"doors", "aloa", "bluff", "pilot", "second"}:
+            if shelf == players and page.stem in {"doors", "aloa", "bluff", "pilot", "second", "ledge", "awning"}:
                 assert "](" not in body and "https:" not in body, page
+            assert r"\n\n" not in body, page
             pages[page] = body
             count = 0
             for number, line in enumerate(body.splitlines(), 1):
@@ -62,6 +63,21 @@ def check(root):
                                      r"seff wants to keep|by first frost", body, re.I), page
             else:
                 assert re.search(r"GM |referee", body.split("\n\n", 2)[1], re.I), page
+
+    # Route times in the rival boatmen's accounts must still add up to the survey.
+    legs = re.findall(r"^\| (\d+) to (\d+) \|[^|]+\| ([0-9–]+) \| ([0-9–]+) \|",
+                      pages[players / "olt.md"], re.M)
+    assert [a for a, _, _, _ in legs] == ["0", "54", "114", "168", "224", "282", "342"]
+    assert [b for _, b, _, _ in legs] == [a for a, _, _, _ in legs[1:]] + ["420"]
+    survey = next(row for row in pages[referees / "forest.md"].splitlines()
+                  if row.startswith("| The Mouths,"))
+    diagram = (players / "olt.svg").read_text(encoding="utf-8")
+    for direction, totals in ((2, (8, 12)), (3, (20, 30))):
+        costs = [leg[direction].split("–") for leg in legs]
+        assert tuple(sum(int(pair[i]) for pair in costs) for i in (0, -1)) == totals
+        span = "–".join(map(str, totals))
+        assert span + " days" in survey.split("|")[direction]
+        assert span + " moving days" in diagram
 
     charts = {players / "orvel.svg", players / "routes.svg",
               players / "wide.svg", players / "crossing.svg", players / "tair.svg",

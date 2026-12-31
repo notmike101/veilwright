@@ -4,7 +4,7 @@
 
 [Starting cards](cards.md) · [Working lives and later surveys](#beyond-the-first-survey) · [Social circles](company.md) · [Calendar concordance](annals.md#two-ends-of-a-year)
 
-**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Yaret in 214](../../world/second.md) · [Aloa in 306](../../world/aloa.md) · [Hesh in 384](../../world/bluff.md) · [Four reefs](../../world/pilot.md)
+**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Mallow in 201](../../world/awning.md) · [Yaret in 214](../../world/second.md) · [Aloa in 306](../../world/aloa.md) · [Danel in 306](../../world/ledge.md) · [Hesh in 384](../../world/bluff.md) · [Four reefs](../../world/pilot.md)
 
 ## Referee index
 
@@ -58,10 +58,13 @@
 | Ith Under, Old Drest, Men with the Bar, lap heron | [Twelve Doors](annals.md#the-town-of-twelve-doors) | [Borrowing](annals.md#three-nights-and-a-lifetime) · [Feasts](annals.md#a-year-of-things-to-miss) |
 | Kettle, Little Milk, Hona, Liss, Teb, Renna, Urn, Lali | [Lake circuit](wilds.md#the-lake-circuit) · [Pale rooms](wilds.md#the-pale-rooms) | [Under the reeds](wilds.md#under-the-reeds) · [Herd](wilds.md#the-herd-arrives) |
 | Sedge Mile, Cadda, Rett, Ettel, Sem | [The ice of 380](mills.md#the-last-ice-of-380) · [Care and hire](mills.md#half-days) | [A free house](mills.md#a-free-house) · [Long absence](mills.md#the-long-absence) |
-| Clote, Saffen, Orret, Mayne, apron fish, planers | [Granary](mills.md#the-granary) · [Work](mills.md#one-turn-under-clote) · [Money](mills.md#money-in-the-water) | [Four sacks](mills.md#the-four-sacks) · [Black Cradle](mills.md#at-black-cradle) |
+| Benna, Werrit, Saffen, Orret | [Free house](mills.md#a-free-house) · [Toll bed](mills.md#the-last-ice-of-380) | [Boat and hut](mills.md#two-people-with-a-boat) · [A night out](mills.md#at-black-cradle) |
+| Clote, Mayne, apron fish, planers | [Granary](mills.md#the-granary) · [Work](mills.md#one-turn-under-clote) · [Money](mills.md#money-in-the-water) | [Four sacks](mills.md#the-four-sacks) · [Black Cradle](mills.md#at-black-cradle) |
+| Soot, Cuff, Ula Foot, Marli, Nell, Clay Nine, Heff, Vol, Bann, Tull, Plin | [Unfinished span](school.md#the-cuff) · [School](school.md#six-breakfasts) · [Saw blades](school.md#the-coat-on-the-ladder) | [Nio](school.md#a-floor-of-brick) · [Representation](school.md#two-more-mouths) · [423 and 435](school.md#the-next-generation) |
 | Keth, Ulet, Weth and Epp Tip, Juss, Sia Burr, Pell Shade, Iff, Dross Rain | [Blue stairs](keth.md#the-blue-stairs) · [Work](keth.md#take-the-wheel) | [Departure](keth.md#a-father-on-a-boat) · [River chart](../../world/olt.svg) |
 | Cota, Felna, Gat, Dotta, Bess, Ut, Voss, Nask, Horn | [Clay](keth.md#where-the-clay-begins) · [Gates](keth.md#the-gates-of-horn) | [Authority](keth.md#who-may-call-a-judge) |
-| Calf Wear, Hett Thistle, Oat Wear, Dill Slope, Boot Fall, Ann, Teck | [Lost cattle](keth.md#lost-cattle) · [Seventh market](keth.md#the-seventh-market) | [Market plan](market.svg) · [Year 201](keth.md#a-year-under-the-awning) |
+| Mallow, Calf Wear, Hett Thistle, Oat Wear, Dill Slope, Boot Fall, Ann, Teck | [Lost cattle](keth.md#lost-cattle) · [Seventh market](keth.md#the-seventh-market) | [Market plan](market.svg) · [Year 201](keth.md#a-year-under-the-awning) |
+| Tend of the Tick, tilers, combs, thorn roots | [Paper in 417](painters.md#sit-still-for-me) | [Keret shelf](painters.md#the-town-under-the-thorn) |
 | Danel, Teska, Delna, Nett, Rasket, Velde, Vulla, Lennet, Porrel | [Studios](painters.md#the-fort) · [Commissions](painters.md#the-two-offers) | [Pilgrims](painters.md#the-painters-walk) · [Sitters](painters.md#sit-still-for-me) |
 | Downhorse, belly mill, bowl swifts, foldwing, cinder pig | [Lake](wilds.md#a-day-at-kettle) · [Migration](wilds.md#following-a-single-white-back) | [Danel, foldwing](wilds.md#the-slope-that-eats-a-shadow) · [Short Sky, cinder pig](wilds.md#the-country-of-small-fires) |
 

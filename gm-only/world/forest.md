@@ -22,7 +22,7 @@ This is the **Olt**. On western charts it is a rope with a great many loose ends
 | The Steps, head of navigation | 82 km in four days down a broken stair in the rain shadow. The last twenty are through cloud. Trade an edge tool for help lowering a pack | Six days up. In thaw both stairs can be out at once |
 | Rill, first of the Hinge houses | 156 km in three days by fast dugout with one carry across the neck of an old fall | Eight days on the towpath or poled between the islands |
 | Soot, the crossing town | 264 km in six days by cargo canoe. Sleep in the loops above the fog | Twelve days by pole and tow to Rill, longer with a heavy boat |
-| The Mouths, three lowland mouths of the Keth joining the Olt | 420 km in eight to twelve days past the red banks. Take a pilot who knows which way the logs turn | Twenty to thirty days. A walking track on the north bank bypasses two reaches of rapids |
+| The Mouths, three lowland mouths of the Keth joining the Olt | 420 km in 8–12 days past the red banks. Take a pilot who knows which way the logs turn | 20–30 days. A walking track on the north bank bypasses two reaches of rapids |
 | Far water | Thirteen to nineteen further days with the current to the last inhabited islands on the Rill boat charts | Wait for a west wind and ask at the island called Bride. The three recorded round trips from the Steps, all by one family, each took more than a year |
 
 The Far Water people drink from the surface and bring up bitter water in weighted jars. They trade red shell, thick cotton and the skins of flat fish with both eyes on one side. Their own account puts an ocean beyond a long sill of reeds. Nobody at Soot knows the width of the sill. Downstream of Bride you need a different boat, a different set of friends and time for the west wind to return. The boat charts run out there. People go on living on both sides of the paper.
@@ -76,6 +76,8 @@ Names come in pairs, one given at the first bath and one by a person from the ot
 The dead are laid on frames above the river for a night so that the birds can learn a last word from them. On the second day kin bury them in the oldest garden they worked. People who follow Eda open a little breathing hole at the foot. The bird keepers cover it with a flat feather. A century of marriage between the rites has produced a very pretty revolving lid.
 
 ## A day in Soot
+
+For the life of a household upstream take [the Cuff](school.md#the-cuff). For travel downriver see [the seven markets](../../world/olt.svg) and [the clay country](keth.md).
 
 Soot's nine thousand residents live on the two banks of a river a hundred and forty metres wide. A brush fire in 341 left black soil where the red town had been. The town on the south bank still appears in Keth accounts as Red Soot. A person asleep on the north bank is said to be keeping their head out of the fire.
 
