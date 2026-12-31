@@ -36,5 +36,6 @@
 | Poru, Ossul, Ulu, Rainward, Toran, Ilaun, Bride | [Reed crossing](rainward.md#where-the-river-unravels) · [Theatres](rainward.md#the-theatres-of-ilaun) · [Baths](rainward.md#a-living-at-the-baths) · [Root towns](rainward.md#the-root-towns) |
 | Yaret, Tevek, Paun, Kiribi, Et | [South of the equator](hiring.md#three-gardens-on-the-far-side-of-the-sun) |
 | Sile, Wick, Hem, Pearl, Hollow, Tine | [Four reefs](far.md#after-the-last-light) · [Wick pilot](pilot.md) |
+| Tair, Rusk, Owit, Naul, Kep, Lun, Asta, Olu, Annen | [Boats and sleds](tair.md#bearings) · [Shell work](tair.md#what-to-wear-at-a-shell-bed) · [Summer ports](tair.md#annen) · [North coast chart](tair.svg) |
 | Thall, Wide Sleeve, temple sign, Tol, mourning and baths | [A holy drama](devotions.md#the-wide-sleeve) · [Pilgrimage](devotions.md#the-long-drink-at-tol) · [Vaia](devotions.md#half-an-ocean-at-the-bath) |
 | Plumwood, salt springs and the old valley | [The drowned orchards](history.md#before-the-green-star) |

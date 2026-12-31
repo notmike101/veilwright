@@ -38,7 +38,7 @@ def check(root):
     pages = {}
     anchors = {}
     for shelf, names in (
-        (players, "README aloa atlas bluff devotions doors far hiring history index people pilot rainward roads second trade wonders"),
+        (players, "README aloa atlas bluff devotions doors far hiring history index people pilot rainward roads second tair trade wonders"),
         (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes "
                    "index islands namar north orra rainward readings soundings uplands wilds yaret year"),
     ):
@@ -64,7 +64,7 @@ def check(root):
                 assert re.search(r"GM |referee", body.split("\n\n", 2)[1], re.I), page
 
     charts = {players / "orvel.svg", players / "routes.svg",
-              players / "wide.svg", players / "crossing.svg"}
+              players / "wide.svg", players / "crossing.svg", players / "tair.svg"}
     assert set(players.rglob("*.svg")) == charts
     for chart in charts:
         tree = ElementTree.parse(chart)
