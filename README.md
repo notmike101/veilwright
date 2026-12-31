@@ -45,6 +45,7 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 
 ## Read next
 
+- [Engineering guide](docs/engineering.md) maps the offline batch planner, receipt checks and native workflows to their test evidence.
 - [Development checks](docs/operations.md#javascript-checks) explains the clean install, both ESLint presets, JSDoc and CI.
 - [Players and hosts](docs/players.md) explains roles and what to expect.
 - [Runtime and event protocol](docs/runtime.md) covers examples, validated actions, local model setup and limits.
