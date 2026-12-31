@@ -10,6 +10,8 @@ Veilwright aims to take that host role so both humans can play characters. Budge
 
 No player setup is required for the rehearsal. It uses fictional input and a standalone database. It will never appear in the game's Mods list. You can leave your game closed. The test commands are for the person building the campaign.
 
+A separate host test successfully changed the weather in a saved test room. There is no player build yet. The next multiplayer test will use disposable local characters before anyone invites real players.
+
 ## Planned session flow
 
 1. The host checks that the game build, add-on version, checkpoint and player count match. A local stop control must work even if the model server is offline.

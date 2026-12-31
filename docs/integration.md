@@ -1,20 +1,23 @@
 # From a rehearsal to a DOS2 Game Master
 
-This is the integration plan. No game add-on is shipped yet. The minimum useful test is a real player action reaching a GM rule and a response reaching that same player.
+The [offline preparation test](probe.md) passed in an actual GM scene. No game add-on is shipped yet. The next live test needs a real player action reaching a GM rule and a response reaching that same player.
 
 ## Tools and roles
 
 | Component | Job | Evidence boundary |
 | --- | --- | --- |
-| DOS2 Definitive Edition | Host the GM campaign and run the adventurer clients | Verified the installed DE menu. Hosting remains to be tested |
+| DOS2 Definitive Edition | Host the GM campaign and run the adventurer clients | Verified preparation, scene reload and a second save. Multiplayer hosting remains to be tested |
+| Norbyte LSLib | Convert detached GM resources between binary, JSON and XML formats | Confirmed conversion and game readback on a single stock room. No live connection |
 | The Divinity Engine 2 Definitive Edition | Build a GM add-on, playable levels, story goals and sound resources | [Steam editor setup](https://docs.larian.com/Setup:_Editor_Steam). Separate tool and editor data required |
 | Osiris | Match events and conditions to game actions on the server | [DE scripting support](https://docs.larian.com/Definitive_Edition#GM_Story_Scripting). Verify each event in GM play |
 | Norbyte Script Extender for DOS2 | Candidate bridge between game scripting and an external local process | [DOS2 Lua documentation](https://github.com/Norbyte/ositools/blob/master/Docs/LuaAPIDocs.md). Compatibility and client requirements untested |
-| Veilwright | Maintain campaign facts, handle rules and choose authored cues | Working on simulated events only |
+| Veilwright | Maintain campaign facts, handle rules and choose authored cues | Synthetic sessions and one host action observed from native snapshots |
 
 The editor is for the creator. Keep the original installation, saves and player profiles separate from development. Never install a second game's extender. A native extension affects the whole game process, including ordinary campaigns, so establish rollback and verify the release against the exact game build before installing one.
 
 ## Build a disposable room
+
+The installation surveyed for the probe lacked the separate editor, its data depot and a loaded Script Extender. Disk space was sufficient. Steam lists the [editor tool](https://steamdb.info/app/664400/depots/) at about 411 MiB on disk and the [editor data](https://steamdb.info/depot/717550/) at about 6.98 GiB. Allow extra space for installation, project sources and builds. Verify actual sizes in Steam. The [DE launch option](https://steamdb.info/app/664400/config/) uses the editor under DefEd. Confirm access through the owner's Steam library before downloading. The preparation probe needs neither component.
 
 1. In Steam, check the game's DLC list for **Divinity Engine 2 Data** and the Tools library for **The Divinity Engine 2 Definitive Edition**. Check available disk space before downloading. Point the DE editor at the game's `DefEd/Data` folder. Opening Classic data by mistake invalidates the test.
 2. Create a new [add-on project](https://docs.larian.com/Working_with_projects) with **Game Master** as its target. Keep the new project ID and version stable while testing. Avoid overrides to shared game data.

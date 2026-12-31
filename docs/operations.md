@@ -1,5 +1,20 @@
 # Testing, limits and recovery
 
+## JavaScript checks
+
+Use Node 24.22.1 and npm. From the repository root run
+
+```sh
+npm ci --ignore-scripts
+npm run check
+```
+
+The lockfile pins the development tools. Both `@notmike101/eslint-config-js` and `@notmike101/eslint-config-jsdoc` apply to all JavaScript including tests and the config itself. Use named JSDoc types for records. `npm run lint` runs `eslint . --max-warnings 0`. Any warning fails the check. The only project-specific exclusion is the private scratch directory `.local/`. Keep all authored JavaScript outside it.
+
+ESLint 9.39.5 satisfies the shared presets and the declared peer range of eslint-plugin-import 2.32.0. npm marks this ESLint version unsupported. Recheck that plugin's peer range before upgrading the set. The runtime itself uses only Node built-ins.
+
+The read-only GitHub Actions job runs lint and the synthetic rehearsal on pushes and pull requests. It never needs game data, player inputs or a live inference service. The [native regression test](probe.md#verify-the-native-save) runs separately with private, locally captured files. A green CI run alone cannot verify DOS2.
+
 ## Repeat the checks
 
 Run `node test/rehearsal.mjs` from the repository root. Every action starts the real CLI in a separate process. The test uses a unique temporary directory and clears the optional model configuration for its child processes. A mock HTTP listener binds only to loopback. No DOS2 install is required.
@@ -13,6 +28,8 @@ powershell.exe -NoProfile -NonInteractive -File .\voice.ps1
 The script writes or replaces only `.local/voice-test.wav`. It uses the default installed Windows desktop voice and checks the WAV header and minimum length. It does not play sound or open a microphone. If the speech engine is unavailable, use the text cues and check installed desktop voices in a normal interactive Windows account. Keep speech test files local. Use only original voices or voices licensed for the intended distribution.
 
 ## Initial evidence
+
+These are the original baseline measurements. [The second milestone](probe.md) adds native scene preparation, reload and readback.
 
 | Check | Result | Limits |
 | --- | --- | --- |

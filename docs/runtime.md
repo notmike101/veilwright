@@ -27,7 +27,9 @@ One process accepts one command. The event argument is a JSON object up to 256 J
 | seq | Positive safe integer | Starts at 1 and increases by one across days |
 | day | 1, 2, 3 | Current simulated play session |
 | actor | p1, p2, host | Two synthetic participants and a controller |
-| action | inspect, bypass, other, close | Only the host can close a day. Only participants can use the other actions |
+| action | inspect, bypass, other, close, reinforce | The host can close a day or signal a reinforcement. Participants can inspect, bypass or use other |
+
+The [preparation probe](probe.md) sends `reinforce` only after verifying a single new NPC alongside the original one. The host rule returns `storm` with a short scene title in the text field. This special rehearsal cue is a label for the GM scene list. It has no player recipient. The probe uses a separate temporary history per build, so stopping a different rehearsal database has no effect on the probe.
 
 Success prints a single JSON line on stdout. An event includes its sequence, an authored cue ID and text, a source label, resulting state and internal elapsed milliseconds. An exact replay returns only sequence, duplicate flag and timing. An invalid request exits nonzero with a diagnostic on stderr. Never treat a diagnostic as a game command.
 

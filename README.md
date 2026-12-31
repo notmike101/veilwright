@@ -2,7 +2,9 @@
 
 An experimental local Game Master for two people playing **Divinity: Original Sin 2 — Definitive Edition**. The goal is an original campaign with playable maps, spoken dialogue, and choices that change later sessions.
 
-**Current milestone · offline rehearsal.** You can run a two-player simulation today. The game does not yet send events to Veilwright or receive its cues. No playable campaign or installer is included. Players can stay on this page and in [the player guide](docs/players.md). The `gm-only/` directory is public and reserved for spoilers.
+**Current milestone · a scene changed in DOS2.** In a disposable Game Master campaign, Veilwright detected an added character in two saved snapshots. Its offline rule staged a storm. After a supervised file swap and restart, the host displayed the new scene title and rain with both characters present. DOS2 saved the result again. [Read the test record](docs/probe.md).
+
+This works in **Prepare Campaign**. Live player events, automatic delivery during play and multiplayer saves remain untested. No playable campaign or installer is included. Players can stay on this page and in [the player guide](docs/players.md). The `gm-only/` directory is public and reserved for spoilers.
 
 ## Try it in under a minute
 
@@ -30,11 +32,12 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 | Reject conflicting or out-of-order actions, stop and resume | Tested with replay, racing writers and a pending model call |
 | Reply without spending hosted tokens | Default offline rules. Optional model selects one of two hints |
 | Generate speech without a microphone | Separate Windows WAV test, local file only |
-| Open DOS2 Game Master | Verified the menu in DE 3.6.117.3735 |
+| Prepare and reload a GM scene | Verified on DE 3.6.117.3735 with a stock level and the [detached file probe](docs/probe.md) |
 | Observe players in DOS2, run encounters, deliver audio on another client, resume a native save | Integration work remains |
 
 ## Read next
 
+- [Development checks](docs/operations.md#javascript-checks) explains the clean install, both ESLint presets, JSDoc and CI.
 - [Players and hosts](docs/players.md) explains roles and what to expect.
 - [Runtime and event protocol](docs/runtime.md) covers examples, validated actions, local model setup and limits.
 - [Game and editor guide](docs/integration.md) covers the official editor, GM scripting, maps, sound and the first two-instance test.

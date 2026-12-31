@@ -1,0 +1,6 @@
+# Veilwright contributor instructions
+
+- Apply both `@notmike101/eslint-config-js` and `@notmike101/eslint-config-jsdoc` to **every** project JavaScript file, including .js, .mjs, .cjs, tests, configuration and tooling. Keep dependencies pinned. Use named JSDoc types for structured data and precise primitive types. Do not suppress warnings, weaken the presets, hide project JavaScript in ignored paths or use generic object or any types.
+- Use Node 24.22.1 and run `npm ci --ignore-scripts`, then `npm run check`. The lint command must retain `--max-warnings 0`. For changes to the scene probe, also run the [native replay](docs/probe.md) locally when the private snapshots are available. Report which checks ran.
+- Keep campaign spoilers in `gm-only/` and out of player guides, issue titles, commits, pull requests and release notes. The repository is public. Only publish original source, rights-cleared original assets, tests and documentation. Never commit game files, generated native resources, local saves, player data, credentials, endpoints or recordings.
+- Use disposable test material with backups. Do not change ordinary saves. Distinguish a preparation-mode test from a live player test in every report.

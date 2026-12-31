@@ -2,7 +2,17 @@
 /*
 !/.gitignore
 !/README.md
+!/AGENTS.md
+!/eslint.config.mjs
+!/package.json
+!/package-lock.json
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/check.yml
 !/gm.mjs
+!/probe.mjs
 !/voice.ps1
 !/assets/
 /assets/*
