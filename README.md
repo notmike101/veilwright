@@ -8,7 +8,7 @@ An experimental local Game Master for two people playing **Divinity: Original Si
 
 The replacement [client-only caption path](docs/bridge.md#client-only-captions) passed an offline test with two simulated clients. It still needs live verification. No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory contains spoilers.
 
-The first production pass covers 15 main scenes and six optional encounters over three planned sessions. Two connected encounters now run on one level in the official editor. The game opened and saved both in solo preparation mode. All six interaction targets and two NPCs kept their IDs. The native preview image, terrain lighting and multiplayer playthrough still need work. The 12–18 hour budget is a design estimate. Most scenes still need implementation, and the campaign needs timed two-player playtests.
+The first production pass covers 15 main scenes and six optional encounters over three planned sessions. Two connected encounters now run on one level in the official editor. The game opened and saved both in solo preparation mode. All six interaction targets and two NPCs kept their IDs. The scene card and GM map now show the rendered terrain. The GM also saved an original illustration with a test caption. Player presentation and multiplayer progression remain unverified. The 12–18 hour budget is a design estimate. Most scenes still need implementation, and the campaign needs timed two-player playtests.
 
 ## Try it in under a minute
 

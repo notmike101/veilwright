@@ -97,7 +97,7 @@ $land = [LSLib.LS.ResourceUtils]::LoadResource($terrain.FullName,$load)
 $land.Regions['Templates'].Children['GameObjects'][0].Children['Transform'][0].Attributes['Position'].Value = [single[]]@(-8,0,-8)
 [LSLib.LS.ResourceUtils]::SaveResource($land,"$payload/$level/Terrains/$($terrain.Name)",$save)
 $meta = [LSLib.LS.ResourceUtils]::LoadResource("$local/initial/$level/meta.lsb",$load)
-$meta.Regions['LevelData'].Attributes['LevelAtmosphere'].Value = '5f43dd7f-be53-481c-80b9-e3861a322687'
+$meta.Regions['LevelData'].Attributes['LevelAtmosphere'].Value = '88e8bb21-4974-4327-bbf1-fe508575a630'
 [LSLib.LS.ResourceUtils]::SaveResource($meta,"$payload/$level/meta.lsb",$save)
 foreach ($image in 'thumbnail','banner','templateThumbnail') {
     Copy-Item -LiteralPath "$local/sequence/cards/$image.png" -Destination "$payload/$level"

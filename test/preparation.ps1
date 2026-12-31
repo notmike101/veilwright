@@ -3,10 +3,12 @@ param(
     [Parameter(Mandatory)][string] $CapturePath,
     [Parameter(Mandatory)][string] $ToolsPath,
     [switch] $Scene,
-    [switch] $Unbound
+    [switch] $Unbound,
+    [switch] $Illustration
 )
 $ErrorActionPreference = 'Stop'
 if ($Unbound -and !$Scene) { throw 'Unbound requires a scene capture' }
+if ($Illustration -and (!$Scene -or $Unbound)) { throw 'Illustration requires a bound scene' }
 $root = Split-Path -Parent $PSScriptRoot
 $divine = (Get-Item -LiteralPath "$ToolsPath/Divine.exe").FullName
 $capture = (Get-Item -LiteralPath $CapturePath).FullName
@@ -65,6 +67,18 @@ if ($Scene -and !$Unbound) {
         if ($creators.Count -ne 1) { throw 'Missing, remapped or repeated target in saved level' }
     }
     Write-Output 'Bound scene matched one cache with six interactions and two residents intact.'
+}
+if ($Illustration) {
+    $pages = Read-CaptureResource 'Vignettes.lsf'
+    $page = $pages.SelectNodes("//node[@id='Vignette'][attribute[@id='VignetteImage' and @value='first.png'] and attribute[@id='VignetteText' and @value='VW 01'] and attribute[@id='VignetteImageModule' and @value='']]")
+    if ($page.Count -ne 1) { throw 'Expected one local illustration with its diagnostic caption' }
+    $original = (Get-FileHash -LiteralPath "$root/gm-only/cards/first.png").Hash
+    foreach ($image in 'first.png','Previews/first.png') {
+        if ((Get-FileHash -LiteralPath "$capture/Vignettes/Illustrations/$image").Hash -ne $original) {
+            throw 'Illustration or preview changed'
+        }
+    }
+    Write-Output 'Matched saved illustration, preview and caption in GM preparation.'
 }
 $kb = [regex]::Match($goal, '(?s)KBSECTION(.+?)EXITSECTION')
 $generated = Get-Content -LiteralPath "$story/story_generated.div" -Raw

@@ -25,3 +25,15 @@ The original mechanical effect lasts 0.8 seconds. It combines filtered noise and
 1. Use the DE editor to create a [Sound Resource from the external WAV](https://docs.larian.com/Definitive_Edition#Sound_Modding) in a disposable GM add-on. Save, reopen and check that the GUID resolves to the intended asset after local publishing. The official guide documents WAV support without specifying this exact PCM configuration. A filename alone cannot replace a resource GUID.
 2. Use [CharacterPlayHUDSoundResource](https://docs.larian.com/Osiris/API/CharacterPlayHUDSoundResource) with that GUID and one controlled adventurer. Compare [PlaySoundResource](https://docs.larian.com/Osiris/API/PlaySoundResource) separately. Both names exist in the installed DE story header. Verify actual playback, recipient isolation, mute behavior, reload and repeat suppression on clients. Do not infer spatial behavior from the second call's name.
 3. In a disposable campaign, open [Vignettes](https://docs.larian.com/Vignettes), right-click the image, choose **Change Image → Browse** and select the extracted PNG. Inspect the crop and save the vignette. Reopen it and verify the intended player's view in an isolated session. The documented physical image importer has not been shown to resolve a PAK path directly. The image supplies no terrain or collision.
+
+## Saved GM illustration
+
+In solo preparation, two loose PNGs survived a save but did not appear as selectable illustrations. Use the Browse step above with [the original still](cards/first.png). Select the newly imported tile, choose **OK**, enter `VW 01` in the right text field and use **Save Campaign**. Both the image and caption appeared in the GM view. Review the washed-out appearance on a player client before approving the grade.
+
+Add `Vignettes.lsf` and the `Vignettes/Illustrations` subtree to the private [bound scene capture](native.md#package-bind-and-verify). Keep the relative paths. Run this check only for the diagnostic page.
+
+```powershell
+./test/preparation.ps1 -CapturePath $capture -ToolsPath $tools -Scene -Illustration
+```
+
+Exactly one page referenced `first.png` with an empty image module and the expected text. The saved illustration and its copy under `Previews` each matched all 1,613,747 bytes of the original by SHA-256. Replacing just the preview in a detached copy failed validation. This tests native import and saved metadata on the GM. It leaves the player view, sound resource and live delivery checks open.

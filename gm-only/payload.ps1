@@ -47,6 +47,14 @@ foreach ($card in 'thumbnail','templateThumbnail','banner') {
     if ((Get-FileHash "$Studio/$level/$card.png").Hash -ne
         (Get-FileHash "$PSScriptRoot/../.local/studio/sequence/cards/$card.png").Hash) { throw "Stale $card" }
 }
+# The game uses the rendered map on the scene card, independently of the editor PNGs.
+foreach ($map in 'MiniMap.dds','MiniMap.lsb') {
+    $relative = "$level/WorldMap/$map"
+    if ((Get-FileHash -LiteralPath $files[$relative]).Hash -eq
+        (Get-FileHash -LiteralPath "$Studio/../initial/$relative").Hash) {
+        throw "Render the level map before packaging. Seed file remains in $map"
+    }
+}
 foreach ($grid in 'Ai/aigrid.data','Vision/visiongrid.data') {
     if ((Get-Item "$Studio/$level/$grid").Length -lt 1024) { throw 'Rebuild and save grids' }
 }
