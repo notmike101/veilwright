@@ -20,7 +20,7 @@ There is no player build yet. One local adventurer left and returned to the same
 4. At a break, the host saves the game in a new slot and checks the matching GM checkpoint. At the next session the group should get a short recap based only on what the party has discovered.
 5. If events repeat, a location is wrong or either player sees information the other should not see, stop the GM and pause play. Keep the last good save. Follow [recovery](operations.md).
 
-Allow three substantial sittings of roughly four to six hours each. That is the design budget. Real playtime requires timed tests and will vary with choices and exploration.
+The goal is **eight hours of active play on each of three days**, with breaks outside those hours. No full two-player session has been timed yet. The design budget excludes optional encounters, alternative solutions and repeated attempts. Decisions can shorten a route.
 
 The written campaign supports splitting up, avoiding fights and living with failed plans. The offline tool tracks what each character witnessed. These features still need a two-player game test. To stay spoiler-free, avoid the GM-only directory and its file diffs. You do not need to read the campaign or prepare a character sheet outside the game.
 
