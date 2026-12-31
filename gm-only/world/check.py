@@ -39,7 +39,7 @@ def check(root):
     anchors = {}
     for shelf, names in (
         (players, "README aloa atlas awning bluff cuff danel devotions doors far hiring history index ledge lun olt people pilot rainward roads second sedge tair trade wonders"),
-        (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes inlets "
+        (referees, "README annals atlas bell-sand cards company currents devotions editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
                    "index islands keth mills namar north orra painters rainward readings rusk school soundings uplands wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}

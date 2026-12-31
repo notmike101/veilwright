@@ -39,6 +39,8 @@ Run at least three geographically separate starts and two periods. Include an en
 
 ## A second survey
 
+[Reader evidence for the fieldbook](field-notes.md) includes the frozen editions, the failed cases and what changed.
+
 One reader could retire on a war road but could barely start without tools. Another could pay the last rent yet miss the first deposit. Several found two excellent examples of a thing and no evidence for it in their chosen town. The [first reading reports](readings.md) leave the numerical result attached to those samples.
 
 For this pass three new readers began without the score sheet. They wanted to follow a buried river road, replace a founder after a quarter century and find a place where the usual charming traveller would be unwelcome. They found a great many cases in which we had paid for a building and forgotten the teacher. They also noticed how often a delightful stranger appears, an audience gathers and the household gets the last joke. A book in which that happens everywhere has only one country.

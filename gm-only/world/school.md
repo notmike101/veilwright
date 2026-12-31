@@ -279,7 +279,7 @@ Vol is sixty-nine if she has lived. She can go down to the plums with Tull for t
 
 ### Trying a leaf in 435
 
-**Spring 435, fifty-three winters since the first planting.** This is a year to try the leaf if the work still warrants it. Give the choice of day to the gardeners. Perhaps the crossing has worked for years. Try it after a repair. Perhaps a new pair twenty years younger is just learning to close a shelling jaw. A teacher can do the exercise with that pair in front of the class. In a place that has taken up the ferry trade, the same morning can be spent taking a living arm out of service for good.
+**Spring 435, fifty-three winters since the first planting.** [A cargo from below](keth.md#a-copy-made-in-a-different-town) may arrive in time for the trial. This is a year to try the leaf if the work still warrants it. Give the choice of day to the gardeners. Perhaps the crossing has worked for years. Try it after a repair. Perhaps a new pair twenty years younger is just learning to close a shelling jaw. A teacher can do the exercise with that pair in front of the class. In a place that has taken up the ferry trade, the same morning can be spent taking a living arm out of service for good.
 
 At the first clean rise there is a dark streak down the middle of the Olt. The two sides of it are moving at different speeds. The people who've stuck with the trees are watching the foam on the slow side. Flowers and seeds come drifting past the feet of the people on the shore. Under the middle of the north arm the water has started to run **back**. There is a fish in there keeping quite still with its head towards Soot.
 

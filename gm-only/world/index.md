@@ -4,7 +4,7 @@
 
 [Starting cards](cards.md) · [Working lives and later surveys](#beyond-the-first-survey) · [Social circles](company.md) · [Calendar concordance](annals.md#two-ends-of-a-year)
 
-**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Mallow in 201](../../world/awning.md) · [Yaret in 214](../../world/second.md) · [Aloa in 306](../../world/aloa.md) · [Danel in 306](../../world/ledge.md) · [Hesh in 384](../../world/bluff.md) · [Four reefs](../../world/pilot.md)
+**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Mallow in 201](../../world/awning.md) · [Yaret in 214](../../world/second.md) · [Lun in 263](../../world/lun.md) · [Aloa in 306](../../world/aloa.md) · [Danel in 306](../../world/ledge.md) · [Hesh in 384](../../world/bluff.md) · [Four reefs](../../world/pilot.md)
 
 ## Referee index
 
@@ -31,7 +31,7 @@
 | Sev, Arret, Veko, Lenni, Avit, Idda, Meri | [Naul](north.md#naul-from-the-river-to-the-pack) · [Surgeon's pupil](inlets.md#avit-at-work) | [Boat service](inlets.md#a-turn-of-fifty-days) · [Next crew](inlets.md#the-next-crew) · [Hull inheritance](inlets.md#one-morning-in-420) · [Ney and Ullu](inlets.md#the-two-people-nobody-agrees-about) |
 | Owit, Ess, Rani, Nath, Kuth, Otka, Jai, Asri | [Setting a bed](inlets.md#put-down-a-bed) · [Winter trail](inlets.md#nine-nights-on-the-ice) | [Succession in 420](inlets.md#one-morning-in-420) · [The yards](inlets.md#the-great-descent) |
 | Rusk, Oyan, Evek, Onno, Yone, Veska | [A shore job](rusk.md#under-the-rail) · [The pot](rusk.md#a-soul-at-the-wrong-end-of-the-house) | [The girls in the water](rusk.md#the-girls-in-the-water) |
-| Kep, Piit, Alra, Stenn, Olsi, Whip | [High walk](rusk.md#the-day-on-the-hill) · [First choice](rusk.md#first-choice-of-a-pup) | [Crossing](rusk.md#a-hungry-crossing) |
+| Kep, Piit, Alra, Stenn, Olsi, Whip, [Rull](rusk.md#eating-the-cape) | [High walk](rusk.md#the-day-on-the-hill) · [First choice](rusk.md#first-choice-of-a-pup) | [Crossing](rusk.md#a-hungry-crossing) |
 | Lun, Tuhu, Ulli, Yorla, Unlo, Juri, Ikkun | [Summer 263](rusk.md#lun-in-263) · [Testimony](rusk.md#out-at-the-back) | [Through 276](rusk.md#thirteen-winters) · [Summer 410](rusk.md#in-the-mouth-of-the-well) |
 | Asta, Olu, Raik, Tassi, Silve, Oyo, Kari, Moen | [Moving town](inlets.md#a-town-you-can-lose-in-one-night) | [Lun](inlets.md#a-plank-of-a-house-at-lun) |
 | Sor, Yedda, Annen, Agreement of Oars | [Naul](north.md#naul-from-the-river-to-the-pack) · [Five inlets](north.md#five-inlets-and-one-fleet) | [The empty boats](north.md#the-summer-of-the-empty-boats) |
@@ -66,6 +66,7 @@
 | Cuff, White Fan, Nell, Welt, Sepp, Kes, Rutt | [Road sheet](../../world/cuff.md) · [Behind the fall](school.md#the-hollow-behind-white-fan) | [Wrestlers](school.md#the-backs) · [Winter](school.md#the-first-winter-below-the-roof) |
 | Soot, Cuff, Ula Foot, Marli, Nell, Clay Nine, Heff, Vol, Bann, Tull, Plin | [Unfinished span](school.md#the-cuff) · [School](school.md#six-breakfasts) · [Saw blades](school.md#the-coat-on-the-ladder) | [Nio](school.md#a-floor-of-brick) · [Representation](school.md#two-more-mouths) · [423 and 435](school.md#the-next-generation) |
 | Keth, Ulet, Weth and Epp Tip, Juss, Sia Burr, Pell Shade, Iff, Dross Rain | [Blue stairs](keth.md#the-blue-stairs) · [Work](keth.md#take-the-wheel) | [Departure](keth.md#a-father-on-a-boat) · [River chart](../../world/olt.svg) |
+| Amen, Tus, Hail, Tallow | [A fitting at Ulet](keth.md#where-to-put-the-thumb) | [Copying work and a change of judge](keth.md#a-copy-made-in-a-different-town) |
 | Cota, Felna, Gat, Dotta, Bess, Ut, Voss, Nask, Horn | [Clay](keth.md#where-the-clay-begins) · [Gates](keth.md#the-gates-of-horn) | [Authority](keth.md#who-may-call-a-judge) |
 | Mallow, Calf Wear, Hett Thistle, Oat Wear, Dill Slope, Boot Fall, Ann, Teck | [Lost cattle](keth.md#lost-cattle) · [Seventh market](keth.md#the-seventh-market) | [Market plan](market.svg) · [Year 201](keth.md#a-year-under-the-awning) |
 | Tend of the Tick, tilers, combs, thorn roots | [Paper in 417](painters.md#sit-still-for-me) | [Keret shelf](painters.md#the-town-under-the-thorn) |

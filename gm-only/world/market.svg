@@ -17,7 +17,7 @@
 <path d="M50 79H1390" stroke="#734934" stroke-width="3"/>
 <rect x="80" y="160" width="960" height="720" fill="#e5d2a6"/>
 <rect x="80" y="160" width="960" height="720" fill="url(#tile)"/>
-<path d="M20 103 63 159 52 288 90 370 186 423" class="road"/>
+<path d="M20 103 50 159 50 245 Q50 263 72 263 H116 Q140 263 140 288 V360 L186 423" class="road"/>
 <path d="M898 265 982 117" class="road"/>
 <path d="M1040 560H1171" class="road"/>
 <path class="wall" d="M80 288V880H510M610 880H1040V596M1040 523V160H985M923 160H80V236"/>

@@ -1,0 +1,57 @@
+# What could you still do on a wet morning?
+
+**GM only · Setting spoilers and editorial notes.** [Referee guide](README.md) · [Earlier readers](readings.md) · [Ten questions](editorial.md#ten-questions-for-a-cold-reading)
+
+The most useful failure in this survey was a painter who had plenty of money on the last day of the job and couldn't afford to go to work on the first. Try reading an account from left to right, paying for each bed before getting into it. Give the largest buyer a good reason to go home. If the work can still go on, try to imagine what the neighbours would keep of it in a different year.
+
+## Five first visits
+
+These are separate AI readers working from frozen editions. Each column is one route through part of the book. A high mark means that reader found evidence twice for most of the things they tried. It says little about other trades on the same street. The [first expedition](readings.md) went to different places. There has been no human table test here.
+
+| Question | Tair | Danel | Sedge Mile | Keth | Cuff |
+| --- | --- | --- | --- | --- | --- |
+| Identity | 10 | 10 | 10 | 10 | 10 |
+| Geography | 8 | 9 | 10 | 10 | 10 |
+| Ecology and exchange | 9 | 8 | 9 | 10 | 9 |
+| Time | 9 | 9 | 9 | 9 | 10 |
+| Culture and wonder | 10 | 9 | 10 | 9 | 9 |
+| Power | 8 | 9 | 9 | 9 | 10 |
+| Lives and sites | 8 | 8 | 9 | 10 | 8 |
+| Livelihood | 9 | 9 | 8 | 9 | 8 |
+| Campaign range | 10 | 10 | 10 | 9 | 10 |
+| Discovery | 9 | 9 | 8 | 8 | 8 |
+| Mean | 9.0 | 9.0 | 9.2 | 9.3 | 9.2 |
+
+**49047c99, a shore practice and a travelling artist.** Eighteen trips and seven smoke nights paid for fifty days. Who could take the oar the following year? Where did those people sleep? The chart even put two parts of an island on opposite sides of a strait. See [the next crew](inlets.md#the-next-crew), [the winter trail](inlets.md#nine-nights-on-the-ice) and [the other inlets](rusk.md). The artist walked back into a cave after a refusal and could come back in person from 306. Six wakes after two days' sorting bought the sheets to start work. There was no board. The mountain road could swallow the whole commission. See [Nett's bread bin](painters.md#when-both-houses-hear-no), [the carrier](painters.md#a-winter-missing) and [the printer in 417](painters.md#sit-still-for-me).
+
+**45eda100, a wedding dress and a set of dishes.** A dress that grows its own cuffs, 24 for a room and 56 to start. A pair of dressers could nearly make it pay. Whose frame would it be in winter? Who would give them leave to come ashore after a night among the wrecks? See [the trade](mills.md#a-trade-to-keep) and [the other bank](mills.md#at-black-cradle). A maker of tableware for people with a weak grip found three prices for a start and five days' footing on the Old Back. In 201 the eleven other beasts travelling with Teck’s ox could still come to grief without anyone knowing whose wages to dock. The first warning under the market arrived too late for a retreat. See [the old pens](keth.md#the-seventh-market), [liability](keth.md#the-high-grass-201203) and [the single sheet for 201](../../world/awning.md).
+
+**d23e2d83, a school with four breakfasts.** Twelve plus five fell short of the 24 for a teacher. Even 39 fed the children only four mornings when pressing failed. The reader could make a case at Soot but could find neither fuel nor a successor on the far bank. See [the first winter](school.md#the-first-winter-below-the-roof), [White Fan](school.md#the-hollow-behind-white-fan) and [a visitor's account](../../world/cuff.md).
+
+**A separate continuity reading** caught the painter's missing advance, two guards charged to a holder for work owed by each wheel, a relative missing his first boat and an old bend in the river in the wrong part of the country. Compare [the printed river](../../world/olt.svg) to [the walk from Tack](keth.md#the-seventh-market). The places have separate names now.
+
+## Three attempts to live differently
+
+Edition **58d5492c**. Three fresh readers started at the two introductions and indexes, using text search and following local links. They saw the questions after choosing how to play. Tool-assisted lookup took roughly a minute each. A person trying to keep five friends interested while looking up a name may have a different experience.
+
+| Question | Lun and Kep | Two banks of the Olt | Danel and the Mile |
+| --- | --- | --- | --- |
+| Identity | 10 | 10 | 10 |
+| Geography | 10 | 8 | 10 |
+| Ecology and exchange | 9 | 9 | 9 |
+| Time | 9 | 9 | 9 |
+| Culture and wonder | 10 | 10 | 10 |
+| Power | 9 | 10 | 8 |
+| Lives and sites | 9 | 10 | 10 |
+| Livelihood | 8 | 8 | 7 |
+| Campaign range | 10 | 10 | 10 |
+| Discovery | 10 | 10 | 9 |
+| Mean | 9.4 | 9.4 | 9.2 |
+
+**The dog.** In 263 the reader wanted to give the morning Tuhu owed to her sister and turn fish for a passage west. In 276 they went to see her at the gardens. In 410 a pair of workers selling two bags of grass for six folds might put away two after food and lodging. They wanted to buy another person's work towards a pup and bring it back to school. Who could sell? Where would it sleep? The reader used the price of dog food from another inlet. See [the chip count](rusk.md#first-choice-of-a-pup), [a year in the kennels](rusk.md#eating-the-cape) and [the first boat west](rusk.md#out-at-the-back).
+
+**The grip.** Two people who fit things to hands found separate routes to Soot and a boat downstream for 40 to 56 wakes between them. They could survive on the screen and the water shed, assuming two openings at once. No price for the work they wanted. Their return in 435 with a design copied from inside a jar raised a second question. Did a claim survive the death of a prince? See [Amen](keth.md#where-to-put-the-thumb) and [the next room](keth.md#a-copy-made-in-a-different-town). The carter in autumn 201 could contest an improper charge or go upriver. The approaching road on the [later plan](market.svg) went straight through a wall. It now enters below the bean house.
+
+**The singer and the exile.** A clerk who gave away conscription names and a puppeteer could sell farewells from a bread bin. Their twelve wakes became eight after a short morning's sales and a night indoors. The reader invented the offence and the pair's connection. Whether they could stage a forbidden history depended entirely on the referee. At Sedge Mile 26 wakes put them in a room and bought breakfast. Was the digging paid that evening? Would a warrant follow them from one bank to another? The reader could get both people through a predator's territory and a generation of change more easily than through their first week as entertainers.
+
+**Limits of the marks.** The three lowest livelihood scores all came from people whose occupation the first writer hadn't chosen. A fine average can hide a household that has nothing left by lunchtime. Some problems of repetition are invisible in a regional score. A reader noticed how often the cook completes a work of art. Another wanted to spend an evening at Moth without adding up any more wages. The route changes and additional material written in response have no retrospective marks.
