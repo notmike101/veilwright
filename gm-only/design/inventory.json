@@ -1,0 +1,159 @@
+{
+  "edition": 1,
+  "sourcebook": "178aeeaa77d511b5f036ce585e6e4e58ff80d614",
+  "seats": 2,
+  "unit": "estimated active minutes",
+  "sites": {
+    "wing": "High Wing and old rope walk",
+    "mill": "Grinding yard and lower beach",
+    "north_steps": "North ferry landing and bluff",
+    "palm": "Inlet, low gravel and sheds",
+    "inn": "Singers' inn and south steps",
+    "theatre": "Green theatre",
+    "pier": "Old brick pier",
+    "first": "First house and upper walk",
+    "ridge": "Relay stands and towpath",
+    "boom": "Moorings 3 km east",
+    "gardens": "Separate gardens on the north bank",
+    "hillside": "Folding house above the first stand",
+    "quarry": "Star quarry north of the mill",
+    "lodging": "Lodging on the occupied bank"
+  },
+  "roles": {
+    "cast": "Benefit company",
+    "iri": "Iri Sling",
+    "sol": "Sol Braid",
+    "tenni": "Tenni Pail",
+    "pella": "Pella Rush",
+    "jori": "Jori Wick",
+    "kett": "Kett Lime",
+    "osh": "Osh Reed",
+    "nio": "Prince Nio",
+    "crew": "Raft and landing hands",
+    "gardeners": "Competent crossing gardeners",
+    "growers": "Local growers",
+    "ulli": "Ulli Cup",
+    "bess": "Bess Heel",
+    "etti": "Etti Moss",
+    "hesh": "Hesh Flint",
+    "merrit": "Merrit"
+  },
+  "shortcuts": [
+    {
+      "day": 1,
+      "omit": [
+        "A05",
+        "A06"
+      ],
+      "skip": {
+        "A01": "rescue",
+        "A02": "combat",
+        "A08": "combat",
+        "A11": "combat"
+      },
+      "replace": [
+        "X01",
+        "X02",
+        "X03"
+      ]
+    },
+    {
+      "day": 2,
+      "omit": [
+        "B03",
+        "B09",
+        "B10"
+      ],
+      "skip": {
+        "B07": "combat"
+      },
+      "replace": [
+        "Y01",
+        "Y02",
+        "Y03"
+      ]
+    },
+    {
+      "day": 3,
+      "omit": [
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "skip": {},
+      "replace": [
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z04"
+      ]
+    }
+  ],
+  "quests": [
+    {"id":"Q1","cut":"A04","slot":"shoe","values":["shared","held","lost"],"aim":"Establish what can be heard and who holds the relic.","unattended":"held","affected":["B02","B04","C09","C12"]},
+    {"id":"Q2","cut":"A08","slot":"shelter","values":["trusted","exposed","hidden"],"aim":"Determine who can find the workers and who may approach.","unattended":"hidden","affected":["B09","B10","B11","C07"]},
+    {"id":"Q3","cut":"A12","slot":"warning","values":["crew","town","none"],"aim":"Get a practical preparation underway or leave the warning unanswered.","unattended":"none","affected":["B01","B05","C01"]},
+    {"id":"Q4","cut":"B04","slot":"proof","values":["sealed","open","thin"],"aim":"Test the old account and settle custody and permission.","unattended":"thin","affected":["C09","C11","C12"]},
+    {"id":"Q5","cut":"B08","slot":"rig","values":["split","wing","shoe","bare"],"aim":"Prepare a way to handle the tow while work is reversible.","unattended":"shoe","affected":["C02","C03","C04","C05"]},
+    {"id":"Q6","cut":"B12","slot":"refuge","values":["clear","half","full"],"aim":"Secure a destination and record who remains at risk.","unattended":"half","affected":["C01","C05","C07","C08"]},
+    {"id":"Q7","cut":"C04","slot":"line","values":["split","wing","shoe","wild"],"aim":"Commit to a response during the last usable interval.","unattended":"shoe","affected":["C05","C06","C10","C11"]},
+    {"id":"Q8","cut":"C08","slot":"loss","values":["none","scattered","missing"],"aim":"Count people, care needs and unresolved searches.","unattended":"missing","affected":["C09","C10","C12"]},
+    {"id":"Q9","cut":"C12","slot":"account","values":["pair","single","silent","chorus"],"aim":"Decide what the listeners may carry.","unattended":"single","affected":["wake"]}
+  ],
+  "scenes": [
+    {"id":"A01","day":1,"file":"day1.md","quest":"Q1","site":"wing","role":"cast","objective":"Catch the scenery or redirect the rehearsal","minutes":{"social":10,"field":10,"rescue":15}},
+    {"id":"A02","day":1,"file":"day1.md","quest":"Q1","site":"wing","role":"cast","objective":"Settle the missing rope and its ownership","minutes":{"field":10,"combat":20,"social":15}},
+    {"id":"A03","day":1,"file":"day1.md","quest":"Q1","site":"wing","role":"iri","objective":"Test visibility and sound at the operating post","minutes":{"field":10,"puzzle":20,"social":10}},
+    {"id":"A04","day":1,"file":"day1.md","quest":"Q1","site":"wing","role":"sol","objective":"Agree access to the relic","minutes":{"social":20,"puzzle":10,"field":10}},
+    {"id":"A05","day":1,"file":"day1.md","quest":"Q2","site":"mill","role":"tenni","objective":"Trace meals without surrendering a confidence","minutes":{"social":15,"field":15,"puzzle":10}},
+    {"id":"A06","day":1,"file":"day1.md","quest":"Q2","site":"north_steps","role":"pella","objective":"Open a channel at an unwatched shelf","minutes":{"field":10,"stealth":15,"social":10}},
+    {"id":"A07","day":1,"file":"day1.md","quest":"Q2","site":"palm","role":"jori","objective":"Secure the two sleeping floors","minutes":{"social":15,"field":10,"rescue":15}},
+    {"id":"A08","day":1,"file":"day1.md","quest":"Q2","site":"palm","role":"jori","objective":"Resolve who learns where the workers are","minutes":{"social":15,"combat":20,"field":10}},
+    {"id":"A09","day":1,"file":"day1.md","quest":"Q3","site":"wing","role":"iri","objective":"Test the three proposed landings","minutes":{"field":10,"puzzle":20,"social":10}},
+    {"id":"A10","day":1,"file":"day1.md","quest":"Q3","site":"inn","role":"sol","objective":"Locate an omitted room in the painted view","minutes":{"social":15,"field":10,"puzzle":10}},
+    {"id":"A11","day":1,"file":"day1.md","quest":"Q3","site":"north_steps","role":"kett","objective":"Contest or accept the outdated clearance","minutes":{"field":10,"combat":20,"social":15}},
+    {"id":"A12","day":1,"file":"day1.md","quest":"Q3","site":"wing","role":"iri","objective":"Assign the first useful watch","minutes":{"social":15,"puzzle":10,"field":15}},
+    {"id":"A13","day":1,"file":"day1.md","quest":null,"site":"theatre","role":"osh","objective":"Free the actor beneath the unexpected perch","minutes":{"field":10,"puzzle":15,"rescue":15}},
+    {"id":"A14","day":1,"file":"day1.md","quest":null,"site":"pier","role":"nio","objective":"Determine who may sell a double meaning","minutes":{"social":15,"puzzle":15,"field":10}},
+    {"id":"B01","day":2,"file":"day2.md","quest":"Q4","site":"north_steps","role":"crew","objective":"Divide relief hands and inspect a recovered flat","minutes":{"social":10,"field":15,"puzzle":10}},
+    {"id":"B02","day":2,"file":"day2.md","quest":"Q4","site":"wing","role":"cast","objective":"Reconstruct the fly calls from a dismantled puppet","minutes":{"field":10,"puzzle":20,"social":10}},
+    {"id":"B03","day":2,"file":"day2.md","quest":"Q4","site":"wing","role":"cast","objective":"Preserve or lose a pay record during a sale","minutes":{"stealth":10,"combat":25,"rescue":10}},
+    {"id":"B04","day":2,"file":"day2.md","quest":"Q4","site":"first","role":"pella","objective":"Separate what can be established from what can be shared","minutes":{"puzzle":15,"social":15,"field":10}},
+    {"id":"B05","day":2,"file":"day2.md","quest":"Q5","site":"ridge","role":"crew","objective":"Establish a relay and the limits of the weather","minutes":{"field":15,"rescue":10,"puzzle":10}},
+    {"id":"B06","day":2,"file":"day2.md","quest":"Q5","site":"boom","role":"iri","objective":"Identify the impending failure and secondary loads","minutes":{"field":10,"puzzle":20,"rescue":15}},
+    {"id":"B07","day":2,"file":"day2.md","quest":"Q5","site":"boom","role":"kett","objective":"Fund and equip a willing work party","minutes":{"social":10,"combat":25,"field":10}},
+    {"id":"B08","day":2,"file":"day2.md","quest":"Q5","site":"boom","role":"crew","objective":"Deliver and test an order for the next morning","minutes":{"puzzle":10,"social":15,"field":10}},
+    {"id":"B09","day":2,"file":"day2.md","quest":"Q6","site":"palm","role":"jori","objective":"Negotiate a meeting under observation","minutes":{"field":10,"social":20,"stealth":10}},
+    {"id":"B10","day":2,"file":"day2.md","quest":"Q6","site":"first","role":"jori","objective":"Secure a path and distribute beds","minutes":{"puzzle":10,"rescue":15,"field":15}},
+    {"id":"B11","day":2,"file":"day2.md","quest":"Q6","site":"mill","role":"tenni","objective":"Test a repair claim and defend the household record","minutes":{"social":10,"combat":25,"stealth":10}},
+    {"id":"B12","day":2,"file":"day2.md","quest":"Q6","site":"palm","role":"pella","objective":"Record actual positions before the rise","minutes":{"field":10,"puzzle":10,"social":15}},
+    {"id":"B13","day":2,"file":"day2.md","quest":null,"site":"gardens","role":"growers","objective":"Track the heavy print across responsive clay","minutes":{"field":10,"puzzle":15,"rescue":15}},
+    {"id":"B14","day":2,"file":"day2.md","quest":null,"site":"gardens","role":"growers","objective":"Preserve grafts or harvest through a temperature change","minutes":{"social":15,"puzzle":10,"field":15}},
+    {"id":"C01","day":3,"file":"day3.md","quest":"Q7","site":"north_steps","role":"crew","objective":"Clear the approach and decide who crosses","minutes":{"social":10,"field":15,"rescue":10}},
+    {"id":"C02","day":3,"file":"day3.md","quest":"Q7","site":"ridge","role":"gardeners","objective":"Close the span and relay a verifiable order","minutes":{"field":10,"puzzle":15,"social":10}},
+    {"id":"C03","day":3,"file":"day3.md","quest":"Q7","site":"wing","role":"kett","objective":"Secure or concede control of the lane","minutes":{"social":10,"combat":20,"field":15}},
+    {"id":"C04","day":3,"file":"day3.md","quest":"Q7","site":"wing","role":"iri","objective":"Commit before the three sections come under load","minutes":{"puzzle":15,"field":20,"social":15}},
+    {"id":"C05","day":3,"file":"day3.md","quest":"Q8","site":"palm","role":"crew","objective":"Direct the moving load and protect the people present","minutes":{"rescue":20,"field":15,"social":10}},
+    {"id":"C06","day":3,"file":"day3.md","quest":"Q8","site":"mill","role":"crew","objective":"Release the floating barrier before the wash turns lethal","minutes":{"stealth":10,"combat":20,"rescue":15}},
+    {"id":"C07","day":3,"file":"day3.md","quest":"Q8","site":"first","role":"tenni","objective":"Allocate accessible care without double booking","minutes":{"rescue":15,"puzzle":10,"social":10}},
+    {"id":"C08","day":3,"file":"day3.md","quest":"Q8","site":"first","role":"crew","objective":"Account for missing people across separated banks","minutes":{"puzzle":15,"rescue":15,"social":10}},
+    {"id":"C09","day":3,"file":"day3.md","quest":"Q9","site":"first","role":"sol","objective":"Choose a return for a bereaved household","minutes":{"social":15,"field":10,"puzzle":10}},
+    {"id":"C10","day":3,"file":"day3.md","quest":"Q9","site":"first","role":"kett","objective":"Reconcile obligations against the actual landing","minutes":{"social":20,"puzzle":10,"field":10}},
+    {"id":"C11","day":3,"file":"day3.md","quest":"Q9","site":"wing","role":"iri","objective":"Test the right to stop a dangerous order","minutes":{"field":10,"puzzle":15,"social":10}},
+    {"id":"C12","day":3,"file":"day3.md","quest":"Q9","site":"first","role":"cast","objective":"Choose an audience and tell or withhold the ending","minutes":{"social":15,"field":10,"puzzle":15}},
+    {"id":"C13","day":3,"file":"day3.md","quest":null,"site":"inn","role":"crew","objective":"Aid a guest without demanding an explanation","minutes":{"field":10,"rescue":20,"social":10}},
+    {"id":"C14","day":3,"file":"day3.md","quest":null,"site":"gardens","role":"growers","objective":"Evade a hunting cat and empty a living nut press","minutes":{"field":10,"combat":15,"puzzle":15}},
+    {"id":"X01","day":1,"file":"first-crossing.md","quest":null,"site":"gardens","role":"ulli","objective":"Uncouple a performer and a runaway at breakfast","minutes":{"social":15,"field":20,"rescue":15}},
+    {"id":"X02","day":1,"file":"first-crossing.md","quest":null,"site":"gardens","role":"bess","objective":"Negotiate the performance with the family","minutes":{"field":15,"puzzle":20,"social":15}},
+    {"id":"X03","day":1,"file":"first-crossing.md","quest":null,"site":"gardens","role":"ulli","objective":"Move the herd and choose who takes each part","minutes":{"field":15,"social":15,"puzzle":20}},
+    {"id":"Y01","day":2,"file":"house.md","quest":null,"site":"hillside","role":"etti","objective":"Enter a folded house and secure the school floor","minutes":{"field":15,"puzzle":20,"social":15}},
+    {"id":"Y02","day":2,"file":"house.md","quest":null,"site":"hillside","role":"etti","objective":"Protect a trapped visitor as the walls move","minutes":{"stealth":10,"combat":25,"rescue":15}},
+    {"id":"Y03","day":2,"file":"house.md","quest":null,"site":"hillside","role":"etti","objective":"Settle the garden and choose where the class meets","minutes":{"field":15,"puzzle":20,"social":15}},
+    {"id":"Z01","day":3,"file":"afterwater.md","quest":null,"site":"quarry","role":"hesh","objective":"Locate a concealed entrance and test the printing hand","minutes":{"field":15,"stealth":15,"puzzle":20}},
+    {"id":"Z02","day":3,"file":"afterwater.md","quest":null,"site":"quarry","role":"hesh","objective":"Draw the raiders apart in the drying racks","minutes":{"stealth":10,"combat":25,"social":15}},
+    {"id":"Z03","day":3,"file":"afterwater.md","quest":null,"site":"quarry","role":"hesh","objective":"Keep or alter a tactile sky","minutes":{"field":10,"combat":30,"social":10}},
+    {"id":"Z04","day":3,"file":"cuts.md","quest":null,"site":"lodging","role":"merrit","objective":"Test the origin of a likeness and choose what to keep","minutes":{"social":20,"puzzle":20,"field":20}}
+  ]
+}

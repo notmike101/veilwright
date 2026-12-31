@@ -58,7 +58,7 @@ A person in these pages speaks only if alive, willing, present and informed. A m
    If defeated, let the cart go. Seek the purchaser at the market, use witnesses to the chalk mark or proceed with an incomplete case. Kin may claim the attacker's work until the injured can work again. A killing goes to three unconnected houses. Even a permanent exile must be escorted alive to an agreed landing. A paid shift establishes presence at work. It cannot identify the operator in a particular minute.
 
 ## B04 | One empty place in the song
-`puzzle 15 / social 25`
+`puzzle 15 / social 15 / field 10`
 
 *The north-bank first house, before the eastward walk. Agree what can be said of the summer of 404 and who will keep the rest.*
 
@@ -70,7 +70,7 @@ A person in these pages speaks only if alive, willing, present and informed. A m
 
    Privately Pella Rush can attest that Tavi arranged hiding for six and got five out. Fen went back for a snag. She can authorize a count without identifying herself. Asked why they were still there, she draws a rain door in spilled meal. “A fine one. We bought it for his mother. He was going to pay the boatman out of tomorrow.” She had offered to row. Iri, shown the sightline or asked what she heard, can admit pulling on her brother's cry, believing he wanted the stone down. “I could hear him taking breath to say it again.” She signed the false scene to draw attention off the five and keep her employment. She may volunteer one reason and withhold the other. If someone threatens publication over her, she asks for separate listeners. If Sol is gone, burial gardeners may still attest to a double carry. Let her walk away. Without either witness the visitors may have only a credible challenge. Nobody inherits a right to the survivors' names.
 
-   Ask one visitor to draft a line and the other to test whether an employer could use it to find somebody. Give the owners a chance to edit, keep or refuse it. Record `proof=sealed|open|thin`. Use **sealed** for a supportable correction kept with a consenting custodian, **open** for a supportable correction already made public without needing living names, **thin** for uncorroborated claims, lost support or corroboration refused for use and left without a consenting custodian. Specify exactly which claim, any separate private material and any harmful disclosure. A public false charge is still thin. Carry the actual words forward.
+3. **Find the listeners.** Put the words where the owner intends. A corner in the first house can be heard from the stair, a shuttered room has a serving hatch and a public board stays in view after the speaker leaves. Let one visitor walk the sightlines and the other choose or close an opening. Choose no site if every one is unsafe. Ask one visitor to draft a line and the other to test whether an employer could use it to find somebody. Give the owners a chance to edit, keep or refuse it. Record `proof=sealed|open|thin`. Use **sealed** for a supportable correction kept with a consenting custodian, **open** for a supportable correction already made public without needing living names, **thin** for uncorroborated claims, lost support or corroboration refused for use and left without a consenting custodian. Specify exactly which claim, any separate private material and any harmful disclosure. A public false charge is still thin. Carry the actual words forward.
 
 ## B05 | How far a handkerchief goes
 `field 15 / rescue 10 / puzzle 10`
