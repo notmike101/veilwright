@@ -40,7 +40,7 @@ def check(root):
     for shelf, names in (
         (players, "README aloa atlas bluff devotions doors far hiring history index people pilot rainward roads second trade wonders"),
         (referees, "README annals atlas bell-sand cards company currents devotions editorial first-gardens forest frontiers hesh house incomes "
-                   "index islands namar north orra rainward soundings uplands wilds yaret year"),
+                   "index islands namar north orra rainward readings soundings uplands wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf

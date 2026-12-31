@@ -26,4 +26,6 @@ Dath road ── Seff ~~~~~~~~~~~ ferry ~~~~~~~~~~~~~ east landing
 
 Dun lies twelve kilometres above the ferry. The stage at Pin Mouth is eighteen below it. From the western landing a walker takes four days to Dath. From the eastern landing two to the springs at Reed Comb. If you need a room in a place where people will leave you alone, ask who is watching the hay tonight.
 
+At Reed Comb ask for the keeper at the hay door. Six days for the tools of a field hand and a blanket. At the springs on autumn 9 they unplait everything, right down to the basket handles. They call it loose hair day. If a Comber offers to take the last knot out of your harness you can tell them whose it was.
+
 The drummer is still shouting from the yard. She thinks the wounded should be made to bring their weapons with them. The sound carries very well to the other bank.

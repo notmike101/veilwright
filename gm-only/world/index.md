@@ -17,7 +17,8 @@
 | Ari Rod, Nim, Tel Verry | [Bell Sand](bell-sand.md#one-tide-on-foot) · [The turn](bell-sand.md#the-nurse-with-the-tax-key) | [The war of the empty rooms](bell-sand.md#the-war-of-the-empty-rooms) |
 | Briam, Enna, Cors, Lady Solken | [White Fold](uplands.md#a-walk-through-white-fold) | [The sweeps](uplands.md#the-summer-of-the-sweeps) |
 | Esh, Fai, Dry Needle, the Wake | [Mavi and Lulo](currents.md#aun--the-listening-islands) | [The household petition](year.md#who-sails-home) · [Reef courts](islands.md#how-a-small-island-keeps-its-independence) |
-| Illa, Odel, Roon, Erka, Torren, Sannel, Berru, Vele, Arven, Tennor, Shet, Sima, Tess | [Timber war](hesh.md#the-timber-war) · [Seff](hesh.md#the-ferry) · [Low Bridle](hesh.md#the-spear-villages) | [Horse country](hesh.md#the-empty-halters) · [Farmer](hesh.md#a-plot-of-land) · [The shed skin](hesh.md#the-shed-skin) |
+| Comber, Combers, Tennor, loose hair day, autumn 9 | [The day of loose hair](hesh.md#the-day-of-loose-hair) | [Households and the gorge](hesh.md#the-empty-halters) |
+| Illa, Odel, Roon, Mirdel, Erka, Torren, Sannel, Berru, Vele, Arven, Tennor, Shet, Sima, Tess | [Timber war](hesh.md#the-timber-war) · [Seff](hesh.md#the-ferry) · [Low Bridle](hesh.md#the-spear-villages) | [Horse country](hesh.md#the-empty-halters) · [Farmer](hesh.md#a-plot-of-land) · [The shed skin](hesh.md#the-shed-skin) |
 | Ilo, Pau, Tio, Wax Church | [Aloa on Vaia](islands.md#aloa--one-market-in-two-towns) | [The parting of the groves](islands.md#the-parting-of-the-groves) |
 | Ismet, Friends Below, Revai and Tiral | [Elef](uplands.md#the-walk-to-the-lower-sky) | [The faces in the pit](uplands.md#the-faces-in-the-pit) · [The Well Towns](uplands.md#who-can-close-a-door) |
 | Jorel, Open Table, Pale Chair, Hollow | [Keret](currents.md#issel--the-dispute-inside-the-mountain) | [The travelling hospital](year.md#the-travelling-hospital) |
@@ -40,6 +41,7 @@
 | Rack, Vadro, Leshe, Pommi, Damna, Kessa, Ettu, Kissu | [Wide Sleeve](devotions.md#the-other-side-of-the-mirror) · [Family](devotions.md#a-family-in-rehearsal) | [Holy days](devotions.md#elsewhere-on-a-holy-day) |
 | Hem, Wick, Pavvi, Sorri, Unoi, Alvo, Ebre, Voase | [Pilot](../../world/pilot.md) · [Stores](soundings.md#a-days-passage) · [Tine](soundings.md#twenty-kitchens) · [Pearl](soundings.md#a-noise-at-pearl) · [Hollow](soundings.md#the-mountain-from-below) | [Survey](soundings.md#the-autumn-sale) · [Encounters](soundings.md#the-passing-show) |
 | Amo, Eren, Mil, Sefa, Onne, Rua, pottery houses, Night Wash | [Doura](namar.md#the-three-teeth) · [Keel](namar.md#when-the-ovens-were-young) | [The painted wall](namar.md#the-last-colour) |
+| Sut, Court of the Empty Pan, old scales | [Red rib](namar.md#a-wind-through-the-scales) | [Singers](namar.md#the-blood-wind) |
 | Dimple, Nine Chimneys, Aunet, Lel, Narro, Tavi, Tev, Kel, Yit, Siv, bellows, Ink House | [Company](namar.md#the-brown-company) · [Cliff](namar.md#a-fortnight-outside-the-law) | [Winter](namar.md#a-winter-of-bad-money) · [Prizes](namar.md#another-score) · [Blood wind](namar.md#the-blood-wind) |
 | Ippan, Pessu, Okk, Itku, Effet | [Lift](yaret.md#the-lift-on-the-wrong-side) · [The lungs](yaret.md#a-walk-in-the-lungs) | [Low village](yaret.md#people-who-are-through-with-us) · [Vacancies](yaret.md#leave-a-place-vacant) |
 | Sili, Kiribi crag called the Nail, Panni, Jeva, Arrek | [Bare Walk](yaret.md#the-bare-walk) | [High ground](yaret.md#down-the-long-well) |

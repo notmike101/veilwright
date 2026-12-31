@@ -1,6 +1,6 @@
 # Orvel · Referee guide
 
-**GM only · Setting spoilers.** [Reader’s guide](../../world/README.md) · [Referee atlas](atlas.md) · [Editorial roadmap and tests](editorial.md) · [Regional volumes](README.md#the-referees-shelf)
+**GM only · Setting spoilers.** [Reader’s guide](../../world/README.md) · [Referee atlas](atlas.md) · [Editorial roadmap and tests](editorial.md) · [Reader reports](readings.md) · [Regional volumes](README.md#the-referees-shelf)
 
 **Running tonight?** Take [six starting cards and a year away](cards.md), [a place at a table of power](company.md) or [a ship already at sea](soundings.md#on-deck-in-a-minute). [Look up a person](index.md) or [choose a century](annals.md). The player shelf assumes the present year, even when your table goes back in time.
 

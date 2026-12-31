@@ -14,4 +14,6 @@ The town is four kilometres north of a high wooded ridge. If you get turned roun
 
 Watch a sow with her young for two mouths, or take four if you can settle a foot of the house into a socket. Dinner at the fire goes with either job. If someone offers a young pig instead, let them show you its mother. A good one is worth nine days watching.
 
+Up the southern road the oak fence is an hour and a half away. Keep to the high ground if the clay begins to slip. At the fence turn west for the hill pens, a long day with pigs. Four days cutting thorn will get you winter quarters. Look for the trees growing upside down in the water below. A singer will point out the ones the sun has taken for its fire.
+
 Hear that? There is someone calling to be carried. It comes from the bottom of town. In the house behind you every pig is trying to get under the same bench.

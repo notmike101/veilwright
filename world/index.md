@@ -16,6 +16,7 @@
 | Copper, silver, credit, bottom loans | [Money](trade.md#bread-before-silver) · [Promises](trade.md#when-a-promise-has-to-travel) |
 | Death, recognition, spirits, healers | [What returns](wonders.md#what-returns) |
 | Eda, Seven Walkers, the Vast, Unlit Hearth | [Gods at the table](wonders.md#gods-at-the-table) |
+| Combers, loose hair day | [A visitor in 384](bluff.md) |
 | Eastern road, Hesh Ferry, winter post | [The eastern interior](atlas.md#the-empty-stretch-on-the-chart) · [Crossing map](crossing.svg) |
 | Food, beds, clothing, passage, wages | [Bell Sand prices](trade.md#summer-prices-at-bell-sand) |
 | Free ports, Bell Sand, Venn, White Spit | [Nine governments](atlas.md#the-nine-hands-of-white-spit) · [Treaty](history.md#year-279--white-spit) |

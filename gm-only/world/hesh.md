@@ -148,6 +148,18 @@ There is a small, warm field below the hay houses at Reed Comb. A retired mercen
 
 **Move in any year.** Bring a blanket, a hoe and a pot or give the first six days of work for the lot. The room, use of the field and the first season's seed cost two days in every ten at the spring and one basket in five of the roots. A household taking up residence in summer gets the planted field. In 384 its former tenant has gone to buy boats at the coast. In 410 she is taking her first year off since that trip and means to sit on the porch with a little cider telling the new people how things used to be done. If playing through, keep the tenant the table chose. A veteran's good coat makes a fine scarecrow. The field fills with crows again on cold mornings when the owner wants it back.
 
+**Arrive in summer with nothing.** Go to the hay door in the morning and ask for **Mirdel** in 410 or her aunt in 384. The stack has been losing a little from the back each night, as high up as a boy can reach. The keeper wants someone to stay the first six nights in the loft and say who comes. The board and blanket are worth more than the hay. She wants to know if it is the same boy she sent downriver with a paper round his neck last spring. An open accusation against the house will end the offer.
+
+| Days | In the first ten only |
+| --- | --- |
+| 1 and 2 | Clear the spring. The keeper issues pot, blanket and hoe on loan, and ten days' food, oil and soap against the six days promised at the stack. The owner of the plot keeps the beds weeded this turn in return for the last two days below |
+| 3 through 8 | Six days turning and packing hay under cover. After the sixth the tools are yours. Tell the keeper what you saw. No cash yet |
+| 9 and 10 | Two days carrying water for the owner at the upper spring. You owe the usual fifth at harvest. Take over the hoeing tomorrow. If the keeper trusts you, take a paid watch tonight, eight in hand at dawn |
+
+At night the boy takes hay out of the wall to see through. From the ridge behind it someone riding the winter route has been showing him a light. Decide together how far he went with the paper. The following summer the keeper may have to give the loft to someone with another child to find.
+
+If the hay door shuts, a cheese woman will advance the same eleven wakes of goods against two days turning curds. She pays out the twelfth wake on the second evening. Borrow her hoe while the curds stand. Start the ordinary field turn below, put the two curd days in the free spaces and sleep by the kitchen fire. Two watches and that last wake buy the gear secondhand for sixteen at the next spring meeting. If a spring turn goes unpaid, the two households below you can fill the feeder with stones at that meeting. Clear it on their terms or give the planted beds back. They cannot take the tools.
+
 **One adult, ten days, little money.** Spend two days cleaning the spring, four tending the beds, two nights watching hay for eight wakes each and two days as you please. At the open sack five kilos of oats cost three wakes. Allow four for milk and curd, two for fat, two for lamp oil and soap. A neighbour trades kindling for a pot of greens. Five wakes go into the jar. Add a second adult and another eleven wakes of food and sundries. A day turning curds pays six and a night watching hay pays eight. A child or a sick relative can use five wakes and a good deal of someone's time. The weeks in which the watches fall to someone else are the reason people keep chickens. A laying hen gets four wakes alive in the yard.
 
 **Play a year in four visits.** Give the household one good long conversation over a meal on each visit. Let them decide what they want to be able to do without buying it next year.

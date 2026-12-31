@@ -35,6 +35,8 @@ Use one mark for each demonstrated test in a row. Give a second mark for the sam
 
 Run at least three geographically separate starts and two periods. Include an enterprise, an outlaw and another way of life. Refuse the offered work, leave the expected route and come back late. A textual rehearsal cannot establish how a group of people will play.
 
+[Read the scores, trial accounts, revisions and remaining limits](readings.md).
+
 ## Notes at the edge of the map
 
 Three outside observations informed [Namar](namar.md). A wind moving surface water offshore can bring nourishing deep water up, a reason to put a coast's wage earners at the mercy of a change in the catch. See [NOAA on upwelling](https://oceanservice.noaa.gov/facts/upwelling.html). The bend at Veh follows the formation of a cut and a stranded loop in the [USGS Mamoré observations](https://eros.usgs.gov/earthshots/oxbow-lakes). For the dish at Keel the question was how a moment of public history might survive beside a missed shift. The [Met's account of a work register](https://www.metmuseum.org/art/collection/search/545194) gives a striking instance. All words on the dish, dates, households, rates and consequences in Orvel are invented.
