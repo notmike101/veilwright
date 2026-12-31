@@ -4,7 +4,7 @@
 
 [Starting cards](cards.md) · [Working lives and later surveys](#beyond-the-first-survey) · [Social circles](company.md) · [Same year, different shores](annals.md#same-year-different-shores) · [Calendar concordance](annals.md#two-ends-of-a-year)
 
-**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Elef in 1](../../world/jars.md) · [Venn in 1](../../world/beach.md) · [Mallow in 201](../../world/awning.md) · [Old Teeth in 201 or 206](../../world/loft.md) · [Yaret in 214](../../world/second.md) · [Pela in 232](../../world/escort.md) · [Lun in 263](../../world/lun.md) · [Aloa in 306](../../world/aloa.md) · [Danel in 306](../../world/ledge.md) · [Hesh in 384](../../world/bluff.md) · [Enno in 392](../../world/line.md) · [Usk in 392](../../world/needle.md) · [Doura in 392](../../world/brush.md) · [Four reefs](../../world/pilot.md)
+**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Elef in 1](../../world/jars.md) · [Venn in 1](../../world/beach.md) · [Mallow in 201](../../world/awning.md) · [Old Teeth in 201 or 206](../../world/loft.md) · [Yaret in 214](../../world/second.md) · [Pela in 232](../../world/escort.md) · [Lun in 263](../../world/lun.md) · [Crane in 289](../../world/curd.md) · [Aloa in 306](../../world/aloa.md) · [Danel in 306](../../world/ledge.md) · [Ihal in 359](../../world/cart.md) · [Hesh in 384](../../world/bluff.md) · [Enno in 392](../../world/line.md) · [Usk in 392](../../world/needle.md) · [Doura in 392](../../world/brush.md) · [Four reefs](../../world/pilot.md)
 
 ## Referee index
 
@@ -12,6 +12,19 @@
 
 | Person or group | Place and concern | Local authority or next development |
 | --- | --- | --- |
+| Isker, oil towns, Innen, Aste, Eilo, Hirr, Tivil, Evu, Hatto, Nennet, Nei, Osta, Dew, Eika | [The nine lines](mothers.md#the-nine-lines) | [Aste around 119](mothers.md#the-last-night-in-the-yard) · [Pennen in 251](mothers.md#a-winter-name) |
+| Biss, Suv, Voice, performers, Second Life, Senni, Heti, Denk, Minsa, Vika, Sevi, Anka, Irin, Vish | [Killi and Unna](mothers.md#a-voice-at-the-far-end) · [A visit to Doura](mothers.md#the-second-dinner) | [The procession](mothers.md#the-burden-of-a-horse) |
+| Furin, Pennen, Lilk, Rossa, Heddo, Enia, Kire | [Sheep on the high bench](mothers.md#four-hundred-climbing-sheep) | [The white gate](mothers.md#at-the-white-gate) |
+| Keel, Crane, Sour Cherries, Going House, Umbet, Orsi, Olpi, Polla, Ovi, Yenni, Squad Forty, Hut | [The road in 289](keel.md#at-crane-in-289) | [Saddle in 410](keel.md#the-bird-year) · [Palace](keel.md#the-hungry-fire) |
+| Sut, Mone, Iri the Strong, Bune | [Sleeping in the street](keel.md#a-house-without-walls) | [Rafts](keel.md#five-nights-to-the-last-raft-of-the-week) |
+| Ovva, Ihal, Vasa, Nezz, Eshen, Umu, Izi, Hoq, Pelri, Moki | [The war in 359](tributary.md#the-last-winter-of-the-war) | [At the bridge now](tributary.md#whose-side-is-the-lion-on) · [Nuru](tributary.md#the-other-side-of-the-dance) |
+| Nuru, Ommu, Sabba, Ibbin | [The royal floor](tributary.md#the-other-side-of-the-dance) | [Going upriver](tributary.md#a-small-country-at-a-very-large-table) |
+| White, Sani, Eska, Ambei, Dun, Voi, Uru, Olo, Miri | [Riding the post boats](low.md#five-changes-of-water) | [A claim in 352](low.md#the-oldest-reach) |
+| Door of Rain, Kallut, Mous, Neh, Aloul | [Seven rungs](low.md#the-seven-rungs) | [Set up a house](low.md#a-bed-of-your-own) |
+| Great Heel, Sarr, Eshui, Tat, Ril, Hadd, Cloud | [Little Blood](low.md#getting-into-little-blood) | [368](low.md#the-night-of-the-stakes) · [376](low.md#the-implements) · [410](low.md#when-anybody-can-call) |
+| Luru, Addu, Semm, Kou, aunts | [A season of fish](low.md#the-year-of-the-aunts) | [Adoption](low.md#a-great-house-in-the-dark) |
+| Koro, Kerru, Oun | [The organ yard](low.md#the-last-house-on-the-river) | [Vit’s Ladder](namar.md#the-houses-that-outlive-a-tree) |
+| Yom, Field of Teeth, Chiri, House of Wings | [The high pasture](tributary.md#the-race-in-the-long-grass) | [The eastern heights](tributary.md#a-waterfall-standing-on-its-head) |
 | Veth, Efni, Hollan, Hevro, Dovi | [Elef in the first summer](meridian.md#the-lion-on-the-rim) | [The family through 94](meridian.md#people-to-age-with) · [Weyt in 410](meridian.md#the-view-from-the-same-bed) |
 | Bide, Ovra, League of the Pupil, Bressa, Lovet | [Two beaches at Venn](meridian.md#the-coast-keeps-its-own-time) | [The meridian in 410](meridian.md#under-the-rain-in-410) |
 | Akoa, Larran, Voda, Medel, Gess, Penne, Seshet, Issam, Tebb, Nall | [The Dove talks](congress.md#three-people-who-used-to-sleep-in-one-bed) | [Naval strength and supplies](congress.md#how-long-a-fleet-can-stay) · [Terms](congress.md#peace-on-what-terms) |

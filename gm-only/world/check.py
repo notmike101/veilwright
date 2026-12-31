@@ -6,14 +6,29 @@ import re
 from xml.etree import ElementTree
 
 
-def check_passages(chart):
+def check_passages(chart, regional, fan):
     """An actual route may run long, but it cannot beat the great circle."""
     points = {}
-    for site in chart.iter():
-        if site.get("id") and site.get("x"):
-            # The survey uses eight drawing units per degree.
-            points[site.get("id")] = (radians((784 - float(site.get("y"))) / 8),
-                                      radians((float(site.get("x")) - 720) / 8))
+    # Both charts keep eight source units per degree before enlargement.
+    for sheet in (chart, regional):
+        for site in sheet.iter():
+            if not (site.get("id") and site.get("x")):
+                continue
+            name = site.get("id")
+            point = (radians((784 - float(site.get("y"))) / 8),
+                     radians((float(site.get("x")) - 720) / 8))
+            assert points.setdefault(name, point) == point, name
+    # Read the two approaches to the last rock from the boatman's sketch.
+    north = re.search(r"D Door\s+— (\d+) — mound — (\d+) — Back of a Man\s+\\\s+\\ (\d+)", fan)
+    west = re.search(r"H Heel — (\d+) — old court — (\d+)", fan)
+    assert north and west
+    branches = [sum(map(int, leg.groups())) for leg in (north, west)]
+    assert branches == [262, 252]
+    rock = regional.find(".//*[@id='rock']")
+    assert rock is not None
+    x, y = rock.get("x"), rock.get("y")
+    for sheet in (chart, regional):
+        assert any(f"M1403 571L{x} {y}" in line.get("d", "") for line in sheet.iter())
     routes = (
         ("venn mavi enno vaia pearhook sile wick", [360, 160, 175, 265, 180, 80]),
         ("mavi usk reed venn pela usk", [680, 730, 640, 510, 80]),
@@ -21,6 +36,9 @@ def check_passages(chart):
         ("steps mouths bride poru ilaun ossul toran white-steps", [840, 650, 120, 280, 390, 340, 240]),
         ("reed naul", [1480]),
         ("doura isker", [480]),
+        ("veh nuru ihal yom chiri", [240, 250, 280, 330]),
+        ("veh sani door heel luru koro", [350, 310, 320, 380, 340]),
+        ("door rock heel", branches),
     )
     for line, lengths in routes:
         names = line.split()
@@ -29,7 +47,7 @@ def check_passages(chart):
             b, y = points[there]
             angle = acos(sin(a) * sin(b) + cos(a) * cos(b) * cos(x - y))
             assert 0 < degrees(angle) * 61 <= limit, (here, there, limit)
-    print(f"Verified {sum(len(legs) for _, legs in routes)} passages on the wide chart.")
+    print(f"Verified {sum(len(legs) for _, legs in routes)} passages on the wide and regional charts.")
 
 
 def check_crossings(pages, players, referees):
@@ -59,11 +77,11 @@ def check(root):
     referees = root / "gm-only/world"
     pages = {}
     anchors = {}
-    dated = {"doors", "jars", "line", "beach", "needle", "brush", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft"}
+    dated = {"doors", "jars", "line", "beach", "needle", "brush", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft", "cart", "curd"}
     for shelf, names in (
-        (players, "README aloa atlas awning beach bluff brush cuff danel devotions doors escort far gleam hiring history index jars ledge line loft lun needle olt people pilot rainward roads roots second sedge sheets sky tair trade wonders"),
+        (players, "README aloa atlas awning beach bluff brush cart cuff curd danel devotions doors escort far figs gleam hiring history index isker jars ledge line loft lun needle olt ovens people pilot rainward red roads roots second sedge sheets sky tair trade wonders"),
         (referees, "README annals atlas bell-sand cards company congress currents dancers deeps devotions eclipse editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
-                   "index islands keth kings meridian mills moth namar north orra painters rainward readings rusk school soundings teeth uplands wave wilds yaret year"),
+                   "index islands keel keth kings low meridian mills moth mothers namar north orra painters rainward readings rusk school soundings teeth tributary uplands wave wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
@@ -87,6 +105,21 @@ def check(root):
             else:
                 assert re.search(r"GM |referee", body.split("\n\n", 2)[1], re.I), page
 
+    # Compare the road strip to the players' day stages in both distance and time.
+    road = re.findall(r"^\| [^|]+ \| (\d+) \| (\d+) \|", pages[players / "ovens.md"], re.M)
+    strip = (players / "namar.svg").read_text(encoding="utf-8")
+    distance = days = 0
+    for km, moving in road:
+        distance += int(km)
+        days += int(moving)
+        assert f">{distance} / {days}</text>" in strip
+    assert (distance, days) == (400, 21)
+    water = re.findall(r"^\| [^|]+ \| (\d+) \| (\d+)–(\d+) \| (\d+)–(\d+) \|",
+                       pages[players / "figs.md"], re.M)
+    assert [sum(map(int, column)) for column in zip(*water)] == [1700, 40, 60, 85, 110]
+    east = re.findall(r"^\| [^|]+ \| (\d+) km \| (\d+)–(\d+)(?: days)? \| (\d+)–(\d+) \|",
+                      pages[players / "red.md"], re.M)
+    assert [sum(map(int, column)) for column in zip(*east)] == [1100, 64, 81, 44, 57]
     check_crossings(pages, players, referees)
 
     # This directory card is safe to share without opening the present-day atlas.
@@ -110,12 +143,12 @@ def check(root):
 
     charts = {players / "orvel.svg", players / "routes.svg",
               players / "wide.svg", players / "crossing.svg", players / "tair.svg",
-              players / "olt.svg", referees / "market.svg"}
+              players / "olt.svg", players / "namar.svg", referees / "market.svg"}
     assert set(players.rglob("*.svg")) | set(referees.rglob("*.svg")) == charts
     for chart in charts:
         tree = ElementTree.parse(chart)
         if chart.name == "wide.svg":
-            check_passages(tree)
+            check_passages(tree, ElementTree.parse(players / "namar.svg"), pages[referees / "low.md"])
         ids = [node.get("id") for node in tree.iter() if node.get("id")]
         assert len(ids) == len(set(ids)), chart
         for node in tree.iter():
@@ -135,6 +168,8 @@ def check(root):
                 "https://oceanservice.noaa.gov/facts/upwelling.html",
                 "https://eros.usgs.gov/earthshots/oxbow-lakes",
                 "https://www.metmuseum.org/art/collection/search/545194",
+                "https://repository.si.edu/server/api/core/bitstreams/df1a0c73-a7d5-47e6-a3b4-0cd978727a68/content",
+                "https://repository.si.edu/server/api/core/bitstreams/e4578d7e-dda8-4112-ad27-f75466f35f7c/content",
             }:
                 continue
             path, _, anchor = link.partition("#")
