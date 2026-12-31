@@ -1,11 +1,26 @@
 #requires -Version 7.3
 # Destructive cases use a new fixture copy only. No engine, profiles or installed files.
 param([Parameter(Mandatory)][ValidatePattern('^import-[a-f0-9]{32}$')][string]$Import,
-      [Parameter(Mandatory)][string]$Phase2,[string]$Python='python')
+      [Parameter(Mandatory)][string]$Phase2,[string]$Python='python',[string]$Grid)
 $ErrorActionPreference='Stop'
 $src=(Resolve-Path "$PSScriptRoot/../../.local/opening").Path
 $source="$src/$Import"
 & "$PSScriptRoot/native.ps1" -Import $Import -Phase2 $Phase2 -Python $Python
+if ($Grid) {
+    $tools=(Resolve-Path "$Phase2/lslib/Packed/Tools").Path
+    $check="$PSScriptRoot/grid-check.ps1"
+    & $check -Grid $Grid -Tools $tools -MapBounds 32,31.65368,65.69263,65.69263
+    foreach ($bad in @(@(24,24,28,28),@(32.5,32,65,65),@(32,31,65,65),
+                       @(32,32,66,67),@(32,32,200,200),@([double]::NaN,32,65,65))) {
+        try {
+            & $check -Grid $Grid -Tools $tools -MapBounds $bad
+            throw 'Invalid bounds accepted'
+        } catch {
+            if ($_.Exception.Message -notin 'Map misses grid or exceeds surveyed bounds','Non-square map') { throw }
+        }
+    }
+    Write-Output 'Accepted surveyed extent and rejected six bad map bounds.'
+}
 $run=(New-Item -ItemType Directory -Path "$src/negative-$([Guid]::NewGuid().ToString('N'))").FullName
 $scripts="$run/gm-only/opening"
 $work="$run/.local/opening"
@@ -13,7 +28,7 @@ $base="$work/$Import"
 foreach ($dir in "$scripts/cards","$work/bindings-v2","$work/goals",$base,"$run/.local/studio") {
     [void][IO.Directory]::CreateDirectory($dir)
 }
-foreach ($name in 'native.ps1','convert.py','cook.py') { [IO.File]::Copy("$PSScriptRoot/$name","$scripts/$name") }
+foreach ($name in 'native.ps1','convert.py','cook.py','grid-check.ps1') { [IO.File]::Copy("$PSScriptRoot/$name","$scripts/$name") }
 foreach ($name in 'banner','templateThumbnail','thumbnail') {
     [IO.File]::Copy("$PSScriptRoot/cards/$name.png","$scripts/cards/$name.png")
 }

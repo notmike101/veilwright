@@ -75,7 +75,7 @@ def check(collect):
                 samples.byteswap()
             assert max(map(abs,samples))==20600 and samples[0]==samples[-1]==0
             frames+=len(samples)
-    views={"house","lane","reverse","table","cast","plan","fallen","workshop"}
+    views={"house","lane","reverse","table","cast","plan","fallen","workshop","site"}
     assert {s["shot"] for s in block["scenes"]}<=views
     signatures=set()
     for name in sorted(views):
@@ -84,6 +84,9 @@ def check(collect):
         if name=="workshop":
             source=SCENE/"geometry"/"VW_Workshop_Preview.png"
             size=(1600,1150)
+        if name=="site":
+            source=SCENE/"geometry"/"VW_Site.png"
+            size=(1440,1080)
         target=HERE/"views"/f"{name}.png"
         if collect:
             target.parent.mkdir(exist_ok=True)
