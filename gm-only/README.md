@@ -2,6 +2,10 @@
 
 **Players should stop here.** This directory is publicly readable. Keep personal data, session history and secrets elsewhere.
 
+## Current campaign design
+
+Start with [the three-day GM manuscript](design/README.md) for the current sourcebook edition. It includes a referee guide, scene inventory, alternate routes and a separate timing audit. The older rehearsal and native experiments below remain independent reference fixtures. Their history, assets and outcomes do not transfer to the new campaign.
+
 ## Orvel sourcebook
 
 [Referee guide and setting spoilers](world/README.md) · [Player-safe book](../world/README.md). Run `python -B gm-only/world/check.py` from the repository root to check the split and links. Review new prose and chart labels for spoilers separately.

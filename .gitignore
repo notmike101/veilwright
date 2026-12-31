@@ -49,6 +49,11 @@
 !/story/OsiToolsConfig.json
 /gm-only/*
 !/gm-only/*.md
+!/gm-only/design/
+/gm-only/design/*
+!/gm-only/design/*.md
+!/gm-only/design/inventory.json
+!/gm-only/design/audit.py
 !/gm-only/scene.py
 !/gm-only/room-01.png
 !/gm-only/room-01b.png
