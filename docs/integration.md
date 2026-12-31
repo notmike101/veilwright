@@ -19,11 +19,17 @@ The six-encounter build passed both checks. Two negative controls failed as expe
 
 ## Current offline production test
 
-One level contains three connected areas, six short encounter prototypes and an optional interaction. A fresh 217-file package rebuilt byte for byte. Two original props were visible in DOS2. The official editor recorded 16 actions on the longer route, including an incorrect object and a repeated interaction after completion. Eight movement callbacks arrived. A second fresh preview took a different opening route. Replaying the longer trace through a separate local database recovered six decisions after restart and suppressed all six retries.
+The first tested package in this comparison contains three connected areas, six short encounter prototypes and an optional interaction. A fresh 217-file package rebuilt byte for byte. Two original props were visible in DOS2. The official editor recorded 16 actions on the longer route, including an incorrect object and a repeated interaction after completion. Eight movement callbacks arrived. A second fresh preview took a different opening route. Replaying the longer trace through a separate local database recovered six decisions after restart and suppressed all six retries.
 
 The longer route took 278.875 seconds from starting preview to resolution, including automation overhead. The final repeat and the alternate run are excluded. This is a regression measurement with a known solution. For pacing, time two players together from first control to resolution, record their chosen route, and exclude setup, interruptions and retries. Do not add simultaneous player times or alternative paths. The 20–30 minute segment and three full eight-hour sessions remain unverified.
 
 The package includes an original 1.58-second WAV. The official story compiler accepted the named resource literal without an explicit GUIDSTRING cast. A detached compiler had accepted syntax the native compiler rejected. Rebuild the story before previewing so an earlier compiled copy cannot produce a misleading result. One matching HUD sound call appeared on the direct route and none on the control. The run was muted. Check audible output, overlap and recipient isolation separately. Only use party-safe material for native cues.
+
+### Seven-encounter editor run
+
+A later build added a seventh encounter and a second original sound on the same level. The official editor compiled the revised story with zero story errors and warnings. A different path took 285 seconds including automation overhead. The trace matched 14 interactions, two required NPC arrivals in the final encounter and one outcome. An attempted extra press did not register, so the final repeat check is open. The path skipped the new sound trigger. Resource and package checks alone cannot confirm playback.
+
+A follow-up change combined two competing messages. The resulting 219-file package passed detached compilation and readback. Rebuild and preview the changed messages in the official editor, then repeat the solo preparation reload check with this build. Test the other audio path and an in-progress save separately. Keep private delivery off pending recipient isolation tests.
 
 ## Tools and roles
 
