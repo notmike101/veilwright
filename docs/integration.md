@@ -1,0 +1,46 @@
+# From a rehearsal to a DOS2 Game Master
+
+This is the integration plan. No game add-on is shipped yet. The minimum useful test is a real player action reaching a GM rule and a response reaching that same player.
+
+## Tools and roles
+
+| Component | Job | Evidence boundary |
+| --- | --- | --- |
+| DOS2 Definitive Edition | Host the GM campaign and run the adventurer clients | Verified the installed DE menu. Hosting remains to be tested |
+| The Divinity Engine 2 Definitive Edition | Build a GM add-on, playable levels, story goals and sound resources | [Steam editor setup](https://docs.larian.com/Setup:_Editor_Steam). Separate tool and editor data required |
+| Osiris | Match events and conditions to game actions on the server | [DE scripting support](https://docs.larian.com/Definitive_Edition#GM_Story_Scripting). Verify each event in GM play |
+| Norbyte Script Extender for DOS2 | Candidate bridge between game scripting and an external local process | [DOS2 Lua documentation](https://github.com/Norbyte/ositools/blob/master/Docs/LuaAPIDocs.md). Compatibility and client requirements untested |
+| Veilwright | Maintain campaign facts, handle rules and choose authored cues | Working on simulated events only |
+
+The editor is for the creator. Keep the original installation, saves and player profiles separate from development. Never install a second game's extender. A native extension affects the whole game process, including ordinary campaigns, so establish rollback and verify the release against the exact game build before installing one.
+
+## Build a disposable room
+
+1. In Steam, check the game's DLC list for **Divinity Engine 2 Data** and the Tools library for **The Divinity Engine 2 Definitive Edition**. Check available disk space before downloading. Point the DE editor at the game's `DefEd/Data` folder. Opening Classic data by mistake invalidates the test.
+2. Create a new [add-on project](https://docs.larian.com/Working_with_projects) with **Game Master** as its target. Keep the new project ID and version stable while testing. Avoid overrides to shared game data.
+3. Create a small, original level. Enable **Is Game Master Level**. Give it a simple floor, one entry point and two paths around a prop. Add the appropriate start or AI seeder trigger and generate the AI, material and vision grids. Test navigation, line of sight, collision, camera clearance and where both players arrive. See [Larian's FAQ](https://docs.larian.com/Frequently_Asked_Questions) and [GM level guidance](https://forums.larian.com/ubbthreads.php?Number=611819&ubb=showflat).
+4. A custom overview is a separate 2D travel image. [Overview](https://docs.larian.com/Overview) describes PNG and JPG imports and pins. A pin can point to a scene. A rendered overview or a Blender model alone cannot supply playable terrain. Validate any original mesh through the editor's import, materials, scale and collision pipeline before multiplying assets.
+5. Author one story goal. In Osiris a goal listens for an event, checks conditions and performs calls. Use [GameStarted](https://docs.larian.com/Osiris/API/GameStarted) to check initialization and reload. Log one [CharacterUsedItem](https://docs.larian.com/Osiris/API/CharacterUsedItem) for a specific reusable test prop, scoped to this level and a participant. Confirm the interaction actually completed. Avoid consumables because cancellation can complicate the event.
+6. First answer with a short [ShowNotification](https://docs.larian.com/Osiris/API/ShowNotification) to the initiating character. Separately test [SetOnStage](https://docs.larian.com/Osiris/API/SetOnStage) on a disposable prop with a known initial state. Compile the story and inspect errors before packaging.
+7. [Publish locally](https://docs.larian.com/Publish_project_window). From **Game Master → Prepare Campaign**, create a new disposable campaign, enable only the test add-on and select the new scene. Never use a personal save for a smoke test. Record the add-on version and load order.
+
+## Second window test
+
+[Larian support describes the two-instance test](https://forums.larian.com/ubbthreads.php?Number=675903&ubb=showflat) using the DE executable twice and separate profiles. Use an isolated network with no outside participants. LAN discovery can expose a lobby to other devices. Disable online access for the session and verify isolation before hosting. Never post connection details or send invitations during this test.
+
+1. Start one GM host and one player client under different disposable profiles. Select **Game Master → Play Campaign** on the player and use the isolated LAN session. Check that both clients load the same version. Confirm that only the intended player occupies a slot.
+2. Trigger the test prop from the player window. Record one server event, one targeted response and the visible result in the other window. A response visible only to the GM fails this test. Add a second adventurer later to check audience separation.
+3. Repeat after a native save, full exit and reload. Test connection loss between decision and presentation. Check that reconnect never duplicates a reward or rewinds a later action.
+4. Test one peaceful scene transition and one small encounter. Check initiative, hostility, peaceful resolution, late arrival and a party split. The native GM controls are useful reference points. An automated scene change or encounter command must be observed on both ends before it counts as supported.
+
+## Bridge experiment
+
+First establish the native event and notification above. Then check whether the exact DOS2 extender build can receive the event on the server, write a short structured message in its sandbox and read back a response. Relevant upstream code includes [file I/O](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/IO.inl), [server messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ServerNet.inl) and [client messaging](https://github.com/Norbyte/ositools/blob/master/ScriptExtender/Lua/Libs/ClientNet.inl).
+
+Use a single outstanding request for the first test. Include protocol version, campaign ID, save generation, sequence, intended recipient and an allowed cue ID. Ignore partial writes. Reject mismatched generations, unknown actors and stale replies. Store the pending cue until the targeted client acknowledges it. Only allow game calls compiled into the add-on. Never interpret arbitrary Lua, paths, console strings or model output as commands. Keep all undiscovered facts on the host.
+
+If the bridge is unavailable, native story goals can still run prebuilt interactions. Report that limit. Do not replace it with unattended mouse clicks on the player's desktop.
+
+## Audio
+
+[DE sound modding](https://docs.larian.com/Definitive_Edition#Sound_Modding) documents WAV resources and story calls. Import one original, rights-cleared line as a sound resource and compare [CharacterPlayHUDSoundResource](https://docs.larian.com/Osiris/API/CharacterPlayHUDSoundResource) with a scene sound. Match a subtitle to the cue ID. Test audibility, volume, overlap, speaker location, missing resources and a muted player on a separate client. A file generated on the host does not automatically travel to a remote player. Start with packaged lines. Live generated voice needs a separate verified delivery path.

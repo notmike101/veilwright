@@ -1,0 +1,60 @@
+# Runtime and event protocol
+
+## Local setup
+
+Use Node.js 24.22.1 with built-in SQLite. No dependency install or build is needed. Run from one consistent working directory. The CLI creates `.local/rehearsal.sqlite` there. For a fresh rehearsal, use a new empty working directory and the absolute path to the same script. The automated test always uses a new directory.
+
+From the project root in PowerShell 7.3 or newer, with a fresh rehearsal database, run
+
+```powershell
+node gm.mjs status
+node gm.mjs event '{"seq":1,"day":1,"actor":"p2","action":"bypass"}'
+node gm.mjs event '{"seq":2,"day":1,"actor":"host","action":"close"}'
+node gm.mjs event '{"seq":3,"day":2,"actor":"p1","action":"inspect"}'
+node gm.mjs stop
+node gm.mjs status
+node gm.mjs resume
+```
+
+The final inspection returns the `return` cue. Retrying the identical event returns a duplicate receipt with no cue. Use the automated rehearsal if your shell changes JSON quoting.
+
+## Wire format for the rehearsal
+
+One process accepts one command. The event argument is a JSON object up to 256 JavaScript string units long. These are the only fields. The local operator is trusted. Actor labels do not authenticate the sender.
+
+| Field | Allowed values | Meaning |
+| --- | --- | --- |
+| seq | Positive safe integer | Starts at 1 and increases by one across days |
+| day | 1, 2, 3 | Current simulated play session |
+| actor | p1, p2, host | Two synthetic participants and a controller |
+| action | inspect, bypass, other, close | Only the host can close a day. Only participants can use the other actions |
+
+Success prints a single JSON line on stdout. An event includes its sequence, an authored cue ID and text, a source label, resulting state and internal elapsed milliseconds. An exact replay returns only sequence, duplicate flag and timing. An invalid request exits nonzero with a diagnostic on stderr. Never treat a diagnostic as a game command.
+
+```json
+{"seq":1,"cue":"bypass","text":"You found a way around. The panel stays untouched.","source":"rule","state":{"seq":1,"day":1,"inspections":0,"bypasses":1,"finished":false,"stopped":false},"elapsedMs":4}
+```
+
+The time above is illustrative. Closing day three sets `finished`. New events are then rejected. A real host will need a distinct campaign and save identifier, authenticated roles and an acknowledgment from each addressed client before declaring a cue delivered.
+
+## Authority and failures
+
+The SQLite event table holds accepted facts and the chosen cue. Counts and day are derived from that history. A transaction checks sequence and stop state again after any model wait. A primary key prevents two writers committing the same sequence. The CLI commits before printing. A crash after commit can lose a displayed line. A retry will suppress that line to avoid replaying a consequential action. Reliable delivery needs a persistent pending queue and acknowledgment protocol before game integration.
+
+The process exits after each command. It does no idle polling. An external adapter must serialize inputs in the live version. The stop latch blocks new events and is checked again before commit. Leave it set until pending commands exit. It cannot unsay a cue already printed or stop the game.
+
+## Optional local model
+
+Leave both variables unset for entirely offline rules. For a trusted, already-running compatible service, set these variables in a fresh PowerShell 7 session. Replace the example model with an identifier actually served locally.
+
+```powershell
+$env:VEIL_MODEL_URL = 'http://127.0.0.1:8080'
+$env:VEIL_MODEL = 'your-loaded-model-id'
+node gm.mjs event '{"seq":1,"day":1,"actor":"p1","action":"other"}'
+```
+
+Use the next sequence and current day if the database already contains events. Close this shell to discard the settings. A malformed configuration refuses the request. Only literal IPv4 loopback or private HTTP addresses with an explicit port are accepted. No hostname, credentials, URL path or redirect is supported. This is plaintext. Use a trusted local service with no upstream forwarding. A private address alone does not prove the service runs locally.
+
+Only `other` calls `POST /v1/chat/completions`. It sends a fixed fictional prompt and the configured model ID, never a session transcript. One attempt per invocation, no retries, eight requested output tokens, a 16 KiB response cap and a 1.5 second client deadline. The only accepted responses are `observe` and `wait`. Both map to authored text. Other replies, HTTP errors, unavailable servers and timeouts fall back to `observe`. A client timeout cannot guarantee that the server stopped computing.
+
+Before choosing a runtime, verify the resident model, GPU memory headroom and API shape on the actual inference machine. Measure first request separately, then time 20 warm fictional prompts and count valid replies, timeouts and fallback frequency during gameplay. Prefer a smaller existing model that reliably fits the deadline. A file on disk, a chat UI, or a standalone decoding benchmark cannot qualify a server. No training or cloud fallback is required for this milestone.

@@ -1,0 +1,15 @@
+# Only authored source and documentation belong in this public project.
+/*
+!/.gitignore
+!/README.md
+!/gm.mjs
+!/voice.ps1
+!/docs/
+!/test/
+!/gm-only/
+/docs/*
+!/docs/*.md
+/test/*
+!/test/*.mjs
+/gm-only/*
+!/gm-only/*.md

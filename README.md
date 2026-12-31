@@ -1,0 +1,37 @@
+# Veilwright
+
+An experimental local Game Master for two people playing **Divinity: Original Sin 2 — Definitive Edition**. The goal is an original campaign with playable maps, spoken dialogue, and choices that change later sessions.
+
+**Current milestone · offline rehearsal.** You can run a two-player simulation today. The game does not yet send events to Veilwright or receive its cues. No playable campaign or installer is included. Players can stay on this page and in [the player guide](docs/players.md). The `gm-only/` directory is public and reserved for spoilers.
+
+## Try it in under a minute
+
+Use Node.js 24.22.1, the tested version. Open a terminal at the project root and run
+
+```sh
+node test/rehearsal.mjs
+```
+
+No package install, game, account, model or microphone is required. The test plays through three simulated sessions in a temporary directory, starts a loopback-only fake model for failure tests, then removes its own temporary files. Expect two timing lines and a successful exit.
+
+Watch for **Day two recalled the bypass**. One simulated player found another route. A different player saw the consequence on the next day after a process restart. This small test exercises the reason for keeping a world history outside model prompts.
+
+## What runs today
+
+| Capability | Evidence |
+| --- | --- |
+| Inspect, bypass and remember actions | Tested through the command line, including fresh processes |
+| Reject conflicting or out-of-order actions, stop and resume | Tested with replay, racing writers and a pending model call |
+| Reply without spending hosted tokens | Default offline rules. Optional model selects one of two hints |
+| Generate speech without a microphone | Separate Windows WAV test, local file only |
+| Open DOS2 Game Master | Verified the menu in DE 3.6.117.3735 |
+| Observe players in DOS2, run encounters, deliver audio on another client, resume a native save | Integration work remains |
+
+## Read next
+
+- [Players and hosts](docs/players.md) explains roles and what to expect.
+- [Runtime and event protocol](docs/runtime.md) covers examples, validated actions, local model setup and limits.
+- [Game and editor guide](docs/integration.md) covers the official editor, GM scripting, maps, sound and the first two-instance test.
+- [Test evidence and recovery](docs/operations.md) covers measurements, stop controls, safe saves, rollback and publication.
+
+This is an independent project. Bring your own game installation. Keep saves, logs, credentials, third-party assets and locally generated test audio outside the public source tree.
