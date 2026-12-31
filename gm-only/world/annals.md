@@ -8,7 +8,7 @@ My youngest sister says another man had to come and finish the room. She is a bu
 
 **Find a century.** [Feasts](#a-year-of-things-to-miss) · [First settlements](#old-enough-to-have-no-name) · [Captives and road crews](#the-people-cut-out-of-a-road) · [1–82](#the-years-you-can-match) · [75–94](#the-years-with-no-brides) · [136–224](#who-could-go-on-strike) · [184–202](#a-hundred-ox-teams-and-one-ferry) · [208–263](#how-to-get-a-spare-arm) · [279–410](#a-century-in-pieces)
 
-**Stand in it.** [Yaret at the end of the dry in 214](yaret.md#begin-in-214) · [About 280 before the tables](#the-town-of-twelve-doors) · [Aloa in 306](first-gardens.md#at-the-gate) · [Hesh Ferry in 384](hesh.md#the-timber-war) · [A summer in 410](currents.md)
+**Stand in it.** [Mallow in 201](keth.md#a-year-under-the-awning) · [Lun in 263](rusk.md#lun-in-263) · [Danel in 306](painters.md#a-small-school-of-insolence) · [Sedge Mile in 380](mills.md#the-last-ice-of-380) · [Cuff in 382](school.md#the-first-cut) · [Yaret at the end of the dry in 214](yaret.md#begin-in-214) · [About 280 before the tables](#the-town-of-twelve-doors) · [Aloa in 306](first-gardens.md#at-the-gate) · [Hesh Ferry in 384](hesh.md#the-timber-war) · [A summer in 410](currents.md)
 
 ## Two ends of a year
 
@@ -114,7 +114,7 @@ A woman called **Jass of the Lower Rack** left the Thall yards with one working 
 
 **After 250.** A pilot in Aun could find a one-armed woman at the door of a lamp house and have to explain precisely how far a ship out of Usk could see the blue head. The new lights required a great many nights on wet roofs. Island households sent pupils and got back listeners with the habit of sleeping at odd hours. At Mavi the oldest bunk in the sail house is a lamp keeper's pattern, a narrow swinging cot with a groove for the end of a speaking tube. A visitor who wants to talk to the keeper at night has to stand up and bend almost double. A useful deterrent to conversation.
 
-**263.** The people fleeing the fire at Lun had the wind behind them. Half the houses on the leeward shore barred their doors. Some were trying to save their winter oil from sparks. In the testimony after the burning, every household claimed to have put its children outside to beat sparks off the clothing of arriving guests. The survivors asked the judges to produce the children.
+**[263](rusk.md#with-the-wind-behind-you).** The people fleeing the fire at Lun had the wind behind them. Half the houses on the leeward shore barred their doors. Some were trying to save their winter oil from sparks. In the testimony after the burning, every household claimed to have put its children outside to beat sparks off the clothing of arriving guests. The survivors asked the judges to produce the children.
 
 The list of five captains ever since [the agreement](north.md#five-inlets-and-one-fleet) survives on a wall at Naul in the order in which their boats returned. For thirteen winters there are only four marks. The fifth was cut into the door of the house at Lun where the oldest people had been carried. [An Annen family](inlets.md#a-plank-of-a-house-at-lun) still has one plank. The owners say they spent thirteen winters keeping that door open.
 

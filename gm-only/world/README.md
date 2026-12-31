@@ -2,7 +2,7 @@
 
 **GM only · Setting spoilers.** [Reader’s guide](../../world/README.md) · [Referee atlas](atlas.md) · [Editorial roadmap and tests](editorial.md) · [Reader reports](readings.md) · [Regional volumes](README.md#the-referees-shelf)
 
-**Running tonight?** Take [six starting cards and a year away](cards.md), [a place at a table of power](company.md) or [a ship already at sea](soundings.md#on-deck-in-a-minute). [Look up a person](index.md) or [choose a century](annals.md). The player shelf assumes the present year, even when your table goes back in time.
+**Running tonight?** Take [six starting cards](cards.md), [six homecomings](cards.md#when-someone-comes-back), [a place at a table of power](company.md) or [a ship already at sea](soundings.md#on-deck-in-a-minute). [Look up a person](index.md) or [choose a century](annals.md). The player shelf assumes the present year, even when your table goes back in time.
 
 ## A life at a time
 
@@ -36,6 +36,7 @@ You can start in the middle of an ordinary day. Pick the place where you would l
 | [The lower Olt](keth.md) | [Clay town](keth.md#the-blue-stairs) · [The fork](keth.md#the-gates-of-horn) · [A market in 201](keth.md#a-year-under-the-awning) | [Crossing the shoulder](keth.md#the-inside-bend) · [Dig at Mallow](keth.md#a-clean-section) · [Referee plan](market.svg) |
 | [Sedge Mile](mills.md) | [A flat above the river](../../world/sedge.md) · [A first turn](mills.md#one-turn-under-clote) | [Keep a free house](mills.md#a-free-house), [work a boat](mills.md#two-people-with-a-boat) or [go hunting in the marsh](mills.md#the-paper-fleet) |
 | [Danel](painters.md) | [Fort and print rooms](painters.md#the-fort) · [Pilgrimage](painters.md#the-painters-walk) | [Refuse both commissions](painters.md#when-both-houses-hear-no), [be a student in 306](painters.md#a-small-school-of-insolence) or [lose a winter](painters.md#the-lost-winter) |
+| [Rusk, Kep and Lun](rusk.md) | [Rusk](rusk.md#rusk) · [Kep](rusk.md#kep) · [Food afloat](rusk.md#a-hungry-crossing) | [Lun in 263](rusk.md#lun-in-263) · [The next thirteen winters](rusk.md#thirteen-winters) |
 | [Night shore](inlets.md) | [Owit's beds](inlets.md#the-inlet-below-the-tide) · [Coast and trails](../../world/tair.svg) · [Annen](inlets.md#going-beyond-the-last-light) | [Take on the boat](inlets.md#take-the-boat-out) or [try the winter crossing](inlets.md#nine-nights-on-the-ice) |
 | [Leth and Tair](north.md) | [Orra](north.md#orra-where-the-trees-stand-up-again) and [Naul](north.md#naul-from-the-river-to-the-pack) | The autumn herd, the limits of an elected speaker's power, the polar graves and a winter's worth of light |
 | [The Olt and the Keth](forest.md) | [Soot](forest.md#a-day-in-soot) | The uphill bird road, the clay courts and a people still growing their first bridge |

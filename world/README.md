@@ -20,7 +20,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 | --- | --- |
 | Cross an ocean, or set out from the far end of a river | [The wide chart](wide.svg) · [Namar and the islands](far.md) · [Rainward](rainward.md) |
 | Learn to draw and find a way over the mountains | [A lesson in Danel](danel.md) |
-| Take a room above a mill or go west to the potters | [Sedge Mile](sedge.md) · [The lower Olt](olt.md) · [Seven markets](olt.svg) |
+| Take a room above a mill or go west to the potters | [Sedge Mile](sedge.md) · [Soot and Cuff](cuff.md) · [The lower Olt](olt.md) · [Seven markets](olt.svg) |
 | Go up to the night shore | [Ess of Owit](tair.md) · [Winter trails, landings and the light beds](tair.svg) |
 | Find a coast, mountain road or harbour | [The regional chart](orvel.svg) and [the road book](roads.md) |
 | Follow a route beyond the coast or check a tide | [The table of crossings](atlas.md) and [the route diagram](routes.svg) |
@@ -30,7 +30,7 @@ Start in the middle of a working summer, eighteen years after the great wave. A 
 | Choose a name, a trade, a debt or a family | [People and speech](people.md) |
 | Go to the theatre, take a pilgrim cup or visit the dead | [A coat big enough for two](devotions.md) |
 | Play someone with a faith, a craft or an unusual gift | [Hands and wonders](wonders.md) |
-| Visit another time with only what a traveller knew then | [Twelve Doors](doors.md) · [Mallow](awning.md) · [Yaret](second.md) · [Aloa](aloa.md) · [Danel](ledge.md) · [The Hesh](bluff.md) |
+| Visit another time with only what a traveller knew then | [Twelve Doors](doors.md) · [Mallow](awning.md) · [Yaret](second.md) · [Lun](lun.md) · [Aloa](aloa.md) · [Danel](ledge.md) · [The Hesh](bluff.md) |
 | Find a public custom or a place by name | [The pocket index](index.md) |
 
 ## A world in five journeys

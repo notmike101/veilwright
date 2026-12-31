@@ -1,6 +1,6 @@
 # The last bed in the house
 
-**GM only · Setting spoilers.** [Ess's winter account](../../world/tair.md) · [Coast and bed profiles](../../world/tair.svg) · [The five captains](north.md#five-inlets-and-one-fleet) · [The dispute in 410](north.md#the-summer-of-the-empty-boats)
+**GM only · Setting spoilers.** [Ess's winter account](../../world/tair.md) · [Coast and bed profiles](../../world/tair.svg) · [The five captains](north.md#five-inlets-and-one-fleet) · [The dispute in 410](north.md#the-summer-of-the-empty-boats) · [Rusk and Kep](rusk.md) · [Stand at the well in 263](rusk.md#lun-in-263)
 
 There are two beds in the surgeon's room. They stand a little way from the wall to let somebody sit at the head of either one. Between them hang three lengths of dark cloth on a running cord. Pull from the left and you can keep a death to yourself. Pull from the right and you can put both patients out of sight of the door.
 

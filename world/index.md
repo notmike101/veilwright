@@ -23,7 +23,7 @@
 | Free ports, Bell Sand, Venn, White Spit | [Nine governments](atlas.md#the-nine-hands-of-white-spit) · [Treaty](history.md#year-279--white-spit) |
 | Grain, measures, rent, freight and population | [Who feeds the towns](trade.md#whose-dinner-is-on-that-boat) |
 | Hiring, leases, taverns, permits and wages | [Bell Sand](hiring.md#bell-sand) · [Orra](hiring.md#orra-on-the-vael) · [Reed Comb](hiring.md#at-the-eastern-crossing) · [Low Shoe](hiring.md#low-shoe) |
-| Historical journeys, Twelve Doors, Yaret, Danel, Aloa, Hesh | [Before the tables](doors.md) · [201 at Mallow](awning.md) · [Year 214](second.md) · [306 at Aloa](aloa.md) · [306 at Danel](ledge.md) · [Year 384](bluff.md) |
+| Historical journeys, Twelve Doors, Yaret, Lun, Danel, Aloa, Hesh | [Before the tables](doors.md) · [201 at Mallow](awning.md) · [Year 214](second.md) · [263 at Lun](lun.md) · [306 at Aloa](aloa.md) · [306 at Danel](ledge.md) · [Year 384](bluff.md) |
 | Hadran, hill houses, mirror gardens, succession | [Road families](people.md#a-house-on-each-hill) · [Fold Charter](history.md#year-46--the-last-open-choosing) |
 | Issel, workshops and apprentices | [Learning](people.md#school-and-workshop) · [Early glass](history.md#years-146177--the-workshops-in-the-mountain) |
 | Lamps, war fleets, clamps | [The lifting wars](history.md#years-208250--the-lifting-wars) · [Arms and supply](trade.md#who-can-make-a-threat-good) |
@@ -37,6 +37,7 @@
 | Passage east, Latch, Thumb, distances at sea | [Sailing loops](far.md#out-of-sight-of-a-chimney) · [World chart](wide.svg) |
 | Poru, Ossul, Ulu, Rainward, Toran, Ilaun, Bride | [Reed crossing](rainward.md#where-the-river-unravels) · [Theatres](rainward.md#the-theatres-of-ilaun) · [Baths](rainward.md#a-living-at-the-baths) · [Root towns](rainward.md#the-root-towns) |
 | Yaret, Tevek, Paun, Kiribi, Et | [South of the equator](hiring.md#three-gardens-on-the-far-side-of-the-sun) |
+| Soot, Cuff, letters, wrestling, Hinge houses | [In town](cuff.md#for-visitors-from-the-lower-water) · [The way upriver](cuff.md#the-way-to-cuff) · [On the ground](cuff.md#on-the-ground) |
 | Sedge Mile, housing, mills, dancing | [Street plan](sedge.md#where-you-live) · [A dress for the evening](sedge.md#the-place-to-go-in-a-good-dress) |
 | Sile, Wick, Hem, Pearl, Hollow, Tine | [Four reefs](far.md#after-the-last-light) · [Wick pilot](pilot.md) |
 | Tair, Rusk, Owit, Naul, Kep, Lun, Asta, Olu, Annen | [Boats and sleds](tair.md#bearings) · [Shell work](tair.md#what-to-wear-at-a-shell-bed) · [Summer ports](tair.md#annen) · [North coast chart](tair.svg) |

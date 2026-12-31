@@ -43,7 +43,7 @@
 <text x="304" y="569" class="town">Nask</text><text x="314" y="592" class="note">52 km from Hands</text>
 <text x="299" y="638" class="water">The Keth</text>
 <text x="881" y="168" class="water">Sap</text>
-<text x="966" y="289" class="note">Last span</text><path class="pin" d="M958 287 944 330"/>
+<text x="808" y="298" class="note">Last span</text><path class="pin" d="M905 302 944 330"/>
 <text x="1358" y="386" class="water">Olt</text><text x="401" y="457" class="water">Olt</text>
 <text x="1253" y="536" class="water">Arem</text>
 <text x="1177" y="593" class="town">The Udders</text><text x="1179" y="620" class="note">18 km up the tributary</text>
@@ -53,7 +53,10 @@
 <text x="1082" y="467" class="tag" text-anchor="end">SPINDLES</text><text x="1082" y="490" class="note" text-anchor="end">98–106</text>
 <text x="1158" y="411" class="tag">84</text>
 <text x="775" y="212" class="tag">CLAY CUTS</text><text x="775" y="234" class="note">3 km north</text>
-<text x="63" y="218" class="water">Abandoned loop</text>
+<text x="63" y="218" class="water">Broad Hook</text>
+<path d="M1050 301C1045 274 972 293 985 321Q989 332 1004 328" fill="none" stroke="#819a89" stroke-dasharray="8 4" stroke-width="6"/>
+<path class="pin" d="M1010 287 1004 263"/>
+<text x="976" y="198" class="water">The Ear</text><path class="pin" d="M995 205 985 268 1004 263"/>
 <text x="57" y="378" class="tag">TO BRIDE</text><path d="M146 395H52l14-10m-14 10 14 10" fill="none" stroke="#8a3528" stroke-width="3"/>
 <path d="m1412 133-15 45 15-8 15 8Z" fill="#213e39"/><text class="tag" x="1412" y="125" text-anchor="middle">N</text>
 <rect x="30" y="683" width="1440" height="200" fill="#163f41"/>
