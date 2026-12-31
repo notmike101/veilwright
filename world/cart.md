@@ -2,7 +2,7 @@
 
 *Ihal · Autumn 80, 359 · A woman walking behind a duck cart*
 
-Please walk on that side of him. If he sees another bird he gets very excited and tries to get the whole family round. We've been here since early this morning. What you see of the road in front of us, that's about as much as we've come. There's a soldier back there with one foot done up in a cradle who's gone past us twice.
+Please walk on that side of him. If he sees another bird he gets very excited and tries to get the whole family round. We came by the ford to the south bank. We've been here since early this morning. What you see of the road in front of us, that's about as much as we've come. There's a soldier back there with one foot done up in a cradle who's gone past us twice.
 
 No, we're going up to the shelf with the rest of them. You can see the ends of our fields if you stand on the wheel. There's a house to every two fields and a stream to every two houses. How do I know? I've been sleeping with the general who promised them to us for five years now. Every one of the girls has. I've got the picture up above my bed where I can't help seeing his big red face every time I open my eyes.
 

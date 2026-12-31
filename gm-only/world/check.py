@@ -6,7 +6,7 @@ import re
 from xml.etree import ElementTree
 
 
-def check_passages(chart, regional):
+def check_passages(chart, regional, fan):
     """An actual route may run long, but it cannot beat the great circle."""
     points = {}
     # Both charts keep eight source units per degree before enlargement.
@@ -18,6 +18,17 @@ def check_passages(chart, regional):
             point = (radians((784 - float(site.get("y"))) / 8),
                      radians((float(site.get("x")) - 720) / 8))
             assert points.setdefault(name, point) == point, name
+    # Read the two approaches to the last rock from the boatman's sketch.
+    north = re.search(r"D Door\s+— (\d+) — mound — (\d+) — Back of a Man\s+\\\s+\\ (\d+)", fan)
+    west = re.search(r"H Heel — (\d+) — old court — (\d+)", fan)
+    assert north and west
+    branches = [sum(map(int, leg.groups())) for leg in (north, west)]
+    assert branches == [262, 252]
+    rock = regional.find(".//*[@id='rock']")
+    assert rock is not None
+    x, y = rock.get("x"), rock.get("y")
+    for sheet in (chart, regional):
+        assert any(f"M1403 571L{x} {y}" in line.get("d", "") for line in sheet.iter())
     routes = (
         ("venn mavi enno vaia pearhook sile wick", [360, 160, 175, 265, 180, 80]),
         ("mavi usk reed venn pela usk", [680, 730, 640, 510, 80]),
@@ -27,6 +38,7 @@ def check_passages(chart, regional):
         ("doura isker", [480]),
         ("veh nuru ihal yom chiri", [240, 250, 280, 330]),
         ("veh sani door heel luru koro", [350, 310, 320, 380, 340]),
+        ("door rock heel", branches),
     )
     for line, lengths in routes:
         names = line.split()
@@ -69,7 +81,7 @@ def check(root):
     for shelf, names in (
         (players, "README aloa atlas awning beach bluff brush cart cuff curd danel devotions doors escort far figs gleam hiring history index isker jars ledge line loft lun needle olt ovens people pilot rainward red roads roots second sedge sheets sky tair trade wonders"),
         (referees, "README annals atlas bell-sand cards company congress currents dancers deeps devotions eclipse editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
-                   "index islands keel keth kings meridian mills moth mothers namar north orra painters rainward readings rusk school soundings teeth tributary uplands wave wilds yaret year"),
+                   "index islands keel keth kings low meridian mills moth mothers namar north orra painters rainward readings rusk school soundings teeth tributary uplands wave wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
@@ -105,6 +117,9 @@ def check(root):
     water = re.findall(r"^\| [^|]+ \| (\d+) \| (\d+)–(\d+) \| (\d+)–(\d+) \|",
                        pages[players / "figs.md"], re.M)
     assert [sum(map(int, column)) for column in zip(*water)] == [1700, 40, 60, 85, 110]
+    east = re.findall(r"^\| [^|]+ \| (\d+) km \| (\d+)–(\d+)(?: days)? \| (\d+)–(\d+) \|",
+                      pages[players / "red.md"], re.M)
+    assert [sum(map(int, column)) for column in zip(*east)] == [1100, 64, 81, 44, 57]
     check_crossings(pages, players, referees)
 
     # This directory card is safe to share without opening the present-day atlas.
@@ -133,7 +148,7 @@ def check(root):
     for chart in charts:
         tree = ElementTree.parse(chart)
         if chart.name == "wide.svg":
-            check_passages(tree, ElementTree.parse(players / "namar.svg"))
+            check_passages(tree, ElementTree.parse(players / "namar.svg"), pages[referees / "low.md"])
         ids = [node.get("id") for node in tree.iter() if node.get("id")]
         assert len(ids) == len(set(ids)), chart
         for node in tree.iter():

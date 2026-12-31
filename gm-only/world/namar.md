@@ -2,7 +2,7 @@
 
 **GM only · Setting spoilers.** [Travellers' Namar](../../world/far.md#the-long-afternoon-in-namar) · [The wide chart](../../world/wide.svg) · [The year on the Sound](year.md#what-is-fixed)
 
-**Following one person across Namar?** [Map](../../world/namar.svg) · [Nine houses north of Doura](mothers.md) · [The mountain road to Sut](keel.md) · [The Ovva and the eastern range](tributary.md) · [The lower river in Ambei's words](../../world/figs.md)
+**Following one person across Namar?** [Map](../../world/namar.svg) · [One through journey](#a-wedding-invitation-in-the-pocket) · [Nine houses north of Doura](mothers.md) · [The mountain road to Sut](keel.md) · [The Ovva and the eastern range](tributary.md) · [The lower river](low.md) · [In Ambei's words](../../world/figs.md)
 
 ## Three starts in the same country
 
@@ -13,6 +13,26 @@
 | An old couple starting a new marriage, boatwrights or a travelling judge | [Veh](#a-bed-on-the-water), spring 60, 410. You got married to a person on the other bank. Last night the other bank came over | Get the marriage bed to a place where it can stand. Spend a summer playing for an audience of fish, or go down to [the root houses](#the-houses-that-outlive-a-tree) |
 
 A person in Doura will tell you that Namar ends where you can no longer eat a good hot lunch standing up in the rain. A person in Koro may live seventy years without hearing it called Namar. The years below are conversions by a scholar at the Hall of Brushes. Local books at Keel date a page by the number and name of a fire, in Veh by changes of watercourse. Deal with the news as a thing with weight and a last known address.
+
+### A wedding invitation in the pocket
+
+Give someone in Doura an invitation to a wedding at [Tevek](yaret.md) on autumn 20. It has been to three houses with the same name before it came into the right hands. Today is **spring 65**. They have a chest to take and a person to pick up at the bend of the Oru. Each time they ask for a faster passage someone will offer to buy the chest.
+
+Follow **one** journey on the [chart](../../world/namar.svg). Count elapsed days from the morning you leave, with the day of arrival available for changing crews if you give them the whole day. The dates below allow two days at Sut for dismantling the chest and loading, two at Veh to find the missing guest, four at the lower posts and one at Koro for the sea passage. Make a mark at the late end if nobody meets you. Add actual waits for weather, departure or repairs.
+
+| Where you are when the sun comes up | What you have done to get there | How to get back |
+| --- | --- | --- |
+| [Sut](keel.md#a-house-without-walls) on spring 86 | [400 km over Keel](../../world/ovens.md#the-bill-pasted-up-at-the-high-door), ten days and eleven. The tongue of the chest has come off on the Saddle | Same walk. Clear the hostels by autumn 19. A wedding guest won't get back over this year |
+| [Blue](#a-bed-on-the-water) on summer 21–29 | Spring 88 down to the bend, 1,200 km in 24–32 days. [Flat Mat](#the-brown-company) went by on spring 90. The child pointing out where you could have gone ashore wants the chest | Tow up in 60–80. In lean water price the timber at every stop |
+| [White](low.md#five-changes-of-water) on summer 23–31 | Two days on the old arm on foot, 30 km. Put the second guest at Red and give them a spare handle to carry. A party on the new water can save most of those days if it knows which bank to try | Follow the five colours the other way. A messenger left at Grey with word of the wedding could have missed the entire boat |
+| [Koro](#the-houses-that-outlive-a-tree) on summer 67 to autumn 4 | Down 1,700 km in 40–60 days on the water, four crew changes at a day apiece. Before you part at Luru compare the guest's name on the invitation with the name on the inside of the lid | 85–110 days plus the four changes, the best part of a quarter just to get to the top of the long bank and beyond |
+| [Tevek](yaret.md#the-year-without-ships) on summer 90 to autumn 34 | One day in Koro, 1,600 km south in 22–29 days including the two at the islands. Open the chest in company. Every piece of clothing inside it is several sizes too small | North in 29–38 including the stops. Last regular departure autumn 53. Take care which side of the water you get married on |
+
+**Stop counting at Koro.** At dawn on summer 81 you can still make the wedding on the slow crossing with a day's change. After summer 88 even the fastest regular ship won't do it. Have the second guest write a little letter to be sent by sea. In it give the reason they had the invitation sent to an empty house in the first place. If it has been a good journey and everyone arrives early, have the person they are going to marry come down to the boat with a whole chest of their own.
+
+**Keep going east instead.** From White take the little punt and the [Ovva kitchen boat](../../world/red.md#going-the-wrong-way). The landing will still be there after the wedding. The people who've promised you a job above the falls may well have come down for winter. Up to Chiri allow 64–81 moving days and three changes, back 44–57 and three, all of it on the same 1,100 km. Departing White on summer 23 puts you at Chiri no earlier than summer 90, with no allowance for the punt or the hard rain. Go with [Tillim on autumn 43](tributary.md#a-waterfall-standing-on-its-head) to clear the shoulder before the lines come off the high path on autumn 60. Set off instead from the lower end in late spring if you need to be able to turn round in your own time.
+
+**Coming down from the north?** In summer add [seven to ten days](../../world/isker.md#the-road-with-nine-ends) from Biss to Doura or a day climbing and twenty-four walking from the sea by Innen. Nine to thirteen by sea going back. If the company has to bring a message from [the second dinner](mothers.md#the-second-dinner) all the way to Yaret, see where the high road shuts before offering a date.
 
 ## When the ovens were young
 
@@ -62,7 +82,7 @@ Put the sea on your left as you walk north. In 410 about 54,000 people live on t
 
 **Where to look.** Anyone getting up before dawn can follow Sefa with the lamp key. She learned the duty from her mother. One ruined court down the slip has marks of a ladder leading to the old light. At the top you can read the air sale on the underside of the sill. A paid copy is on file on the north tooth for four pinches or a morning washing tiles. The dozen winter pictures at the island school show a different family every year holding the lamp. Onne can explain the high ovens' custom of conveying a duty by handing over a living fire. None of this decides whose hand the residents will trust with a brush.
 
-**If left alone.** In the last week of autumn Eren lays a double white ground, hoping to defer a decision. It will not take colour before the unveiling. The Night Wash spends its reserve covering the lamp for winter. Rua sends her hoist to Isker, whose delegation has gone home for the second dinner. The jar pays for a season's hot breakfast, the child goes to Thumb [on the winter 3 island boat](../../world/far.md#out-of-sight-of-a-chimney) and a porter with no steady work goes north. In spring a new union of porters takes the judges up the zigzag in chairs. Anyone who painted a lower court into the rents can now afford a private hoist. Anyone who gave it to the houses can afford a procession and will have to explain the winter evictions to the dancers.
+**If left alone.** In the last week of autumn Eren lays a double white ground, hoping to defer a decision. It will not take colour before the unveiling. The Night Wash spends its reserve covering the lamp for winter. Rua sends her hoist to Isker, whose delegation has gone home after the second dinner. The jar pays for a season's hot breakfast, the child goes to Thumb [on the winter 3 island boat](../../world/far.md#out-of-sight-of-a-chimney) and a porter with no steady work goes north. In spring a new union of porters takes the judges up the zigzag in chairs. Anyone who painted a lower court into the rents can now afford a private hoist. Anyone who gave it to the houses can afford a procession and will have to explain the winter evictions to the dancers.
 
 **An evening elsewhere.** Hire the long laundry after the water has drained for 24 pinches. Turn the big rail into a [reed drum](../../world/far.md#the-bowls-of-the-sky) for eight and pay Sefa nine to lead. Sell 24 places at two and give six additional front places to people from the morning shift. Seven left over if the room fills. If Sefa refuses the money, her fee buys three dinners and three beds only if somebody supplies the beds at half rate. Let the guests turn the white sheets into a second sky. The first handprint visible from the street will have an owner before morning. If you stay a year one of those guests is the new visiting Voice of Isker. She remembers exactly who paid for her bed.
 

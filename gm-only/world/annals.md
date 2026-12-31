@@ -10,7 +10,7 @@ My youngest sister says another man had to come and finish the room. She is a bu
 
 **Stand in it.** [About 280 before the tables](#the-town-of-twelve-doors) · [Year 1 in Elef and Venn](meridian.md) · [Mallow in 201](keth.md#a-year-under-the-awning) · [Old Teeth in 201](teeth.md#first-winter-in-the-loft) and [206](teeth.md#the-last-day-of-the-school) · [Yaret at the end of the dry in 214](yaret.md#begin-in-214) · [The trial at Pela in 232](kings.md#the-basin-at-pela) · [Lun in 263](rusk.md#lun-in-263) · [Aloa in 306](first-gardens.md#at-the-gate) · [Danel in 306](painters.md#a-small-school-of-insolence) · [Sedge Mile in 380](mills.md#the-last-ice-of-380) · [Cuff in 382](school.md#the-first-cut) · [Hesh Ferry in 384](hesh.md#the-timber-war) · [Enno in 392](wave.md) · [A summer in 410](currents.md)
 
-**In Namar.** [Aste around 119](mothers.md#the-last-night-in-the-yard) · [Pennen in 251](mothers.md#a-winter-name) · [Crane in 289](keel.md#at-crane-in-289) · [Ihal in 359](tributary.md#the-last-winter-of-the-war) · [In four places at once](namar.md#when-the-ovens-were-young)
+**In Namar.** [Aste around 119](mothers.md#the-last-night-in-the-yard) · [Pennen in 251](mothers.md#a-winter-name) · [Crane in 289](keel.md#at-crane-in-289) · [Sani in 352](low.md#the-oldest-reach) · [Ihal in 359](tributary.md#the-last-winter-of-the-war) · [The court in 368](low.md#the-night-of-the-stakes) · [Great Heel in 376](low.md#the-implements) · [Earlier strata](namar.md#when-the-ovens-were-young)
 
 ## Same year, different shores
 
