@@ -81,3 +81,29 @@ Edition **3f426cf9**, three more independent readings. The first tried both new 
 **A failed sighting.** A naturalist with a fourteen-year-old apprentice watched the Pan light up without intervening in the hunt. She wanted to be there when the apprentice came back aged twenty-eight. The reader could feed them in a different town at someone else's rate. It was impossible to say if there was a living in these observations, or who could keep floodwater out of the rooms. See [the broken ridge](moth.md#a-season-of-seeing-nothing) and [the people who keep the keys](moth.md#the-house-where-people-pay-to-be-dry).
 
 **A reading without marks.** A critic could predict where the narrator's sympathies lay from one end of the world to another. A job, a meal, a child and a moving private history could explain almost any public act. Try the [school at Old Teeth](teeth.md#the-last-day-of-the-school) against that complaint. Spend a lifetime disagreeing with somebody who cares at least as much as you about what it means to feel pain. Take their side on [a different island](teeth.md#an-ally-on-thumb) and see what you have agreed to.
+
+## Can you get home?
+
+Edition **5237008a**. Three readers saw the new choices. In each case the interesting question came at the edge of the new material, where responsibility passed from one house or generation to another.
+
+| Question | Singer and school | Clerk and performers | Artist and pasture keeper |
+| --- | --- | --- | --- |
+| Identity | 10 | 10 | 10 |
+| Geography | 10 | 9 | 10 |
+| Ecology and exchange | 8 | 8 | 8 |
+| Time | 9 | 9 | 10 |
+| Culture and wonder | 10 | 8 | 9 |
+| Power | 9 | 9 | 9 |
+| Lives and sites | 8 | 7 | 8 |
+| Livelihood | 8 | 8 | 8 |
+| Campaign range | 9 | 10 | 10 |
+| Discovery | 8 | 10 | 9 |
+| Mean | 8.9 | 8.8 | 9.1 |
+
+**A long-lived singer** declined an errand in 201, made a winter place with an experiment under the planks, saved Bresk and wanted to teach by touch in 410. The rescue left no picture to take overseas. The reader proposed one of the rescue itself. That possibility now [travels in a dog's papers](teeth.md#if-the-boy-comes-up). For an island winter, try [Ithri's garden](teeth.md#the-low-garden). A new [dated sheet](../../world/loft.md) keeps the much later sermons out of both early visits.
+
+**The clerk** wanted to leave after two mornings earning a passage. The road and the race to warn a village worked only with money for the remounts. A loan and the consequences of breaking hire were inventions. The reader also wanted to know where the village was two hundred years on. See [Erel's advance and the western six](kings.md#a-quarter-in-yellow). On the Seld the clerk could live by teaching, with the autumn dates at the pleasure of the widows. Their [condition for renewing](dancers.md#a-whole-bathing-season) makes the place of the boot sellers worth arguing about in summer.
+
+**The painter** could now work 110 days at Pel with an apprentice. In the end neither could buy a ticket to Hands. In a different century the same reader saved a pasture and found hearths two hundred years later. Where was the drawing that should have lasted twenty-five? See [the image that stays behind and the winter that pays for a departure](moth.md#getting-away-with-your-drawings).
+
+These are local readings, including some low marks after substantial changes. The same occupation can be a pleasure to inhabit and a poor way to make a living. The test is whether you can tell that in time. For a second human sitting, let the next referee inherit only what the first group left in writing. The costs of refusing a position, keeping someone fed and getting a warning to the right shore should still be intelligible.

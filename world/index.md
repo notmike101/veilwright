@@ -23,7 +23,7 @@
 | Free ports, Bell Sand, Venn, White Spit | [Nine governments](atlas.md#the-nine-hands-of-white-spit) · [Treaty](history.md#year-279--white-spit) |
 | Grain, measures, rent, freight and population | [Who feeds the towns](trade.md#whose-dinner-is-on-that-boat) |
 | Hiring, leases, taverns, permits and wages | [Bell Sand](hiring.md#bell-sand) · [Orra](hiring.md#orra-on-the-vael) · [Reed Comb](hiring.md#at-the-eastern-crossing) · [Low Shoe](hiring.md#low-shoe) |
-| Historical journeys, Twelve Doors, Yaret, Pela, Lun, Danel, Aloa, Hesh | [Before the tables](doors.md) · [201 at Mallow](awning.md) · [Year 214](second.md) · [232 at Pela](escort.md) · [263 at Lun](lun.md) · [306 at Aloa](aloa.md) · [306 at Danel](ledge.md) · [Year 384](bluff.md) |
+| Historical journeys, Twelve Doors, Yaret, Pela, Lun, Danel, Aloa, Hesh | [Before the tables](doors.md) · [201 at Mallow](awning.md) · [201 and 206 at Old Teeth](loft.md) · [Year 214](second.md) · [232 at Pela](escort.md) · [263 at Lun](lun.md) · [306 at Aloa](aloa.md) · [306 at Danel](ledge.md) · [Year 384](bluff.md) |
 | Hadran, hill houses, mirror gardens, succession | [Road families](people.md#a-house-on-each-hill) · [Fold Charter](history.md#year-46--the-last-open-choosing) |
 | Issel, workshops and apprentices | [Learning](people.md#school-and-workshop) · [Early glass](history.md#years-146177--the-workshops-in-the-mountain) |
 | Lamps, war fleets, clamps | [The lifting wars](history.md#years-208250--the-lifting-wars) · [Arms and supply](trade.md#who-can-make-a-threat-good) |
