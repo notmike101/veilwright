@@ -4,7 +4,7 @@
 
 **Running tonight?** Take [six starting cards](cards.md), [six homecomings](cards.md#when-someone-comes-back), [a place at a table of power](company.md) or [a ship already at sea](soundings.md#on-deck-in-a-minute). [Look up a person](index.md) or [choose a century](annals.md). The player shelf assumes the present year, even when your table goes back in time.
 
-**At a larger scale** · [Negotiate a peace](congress.md#the-right-hand-of-the-cook) · [Go below a lost city](deeps.md#the-cut) · [Take a side in a division of faith](eclipse.md#the-second-mourner) · [Watch the same sky from opposite sides of the mountains](meridian.md#eleven-days)
+**At a larger scale** · [Negotiate a peace](congress.md#the-right-hand-of-the-cook) · [Go below a lost city](deeps.md#the-cut) · [Take a side in a division of faith](eclipse.md#the-second-mourner) · [Play two places in one year](annals.md#same-year-different-shores)
 
 ## A life at a time
 

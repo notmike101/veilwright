@@ -2,9 +2,9 @@
 
 **GM only · Setting spoilers.** [Reader’s guide](../../world/README.md) · [Referee atlas](atlas.md) · [Regional volumes](README.md#the-referees-shelf)
 
-[Starting cards](cards.md) · [Working lives and later surveys](#beyond-the-first-survey) · [Social circles](company.md) · [Calendar concordance](annals.md#two-ends-of-a-year)
+[Starting cards](cards.md) · [Working lives and later surveys](#beyond-the-first-survey) · [Social circles](company.md) · [Same year, different shores](annals.md#same-year-different-shores) · [Calendar concordance](annals.md#two-ends-of-a-year)
 
-**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Elef in 1](../../world/jars.md) · [Mallow in 201](../../world/awning.md) · [Old Teeth in 201 or 206](../../world/loft.md) · [Yaret in 214](../../world/second.md) · [Pela in 232](../../world/escort.md) · [Lun in 263](../../world/lun.md) · [Aloa in 306](../../world/aloa.md) · [Danel in 306](../../world/ledge.md) · [Hesh in 384](../../world/bluff.md) · [Four reefs](../../world/pilot.md)
+**Give just one page to the travellers.** [Twelve Doors](../../world/doors.md) · [Elef in 1](../../world/jars.md) · [Venn in 1](../../world/beach.md) · [Mallow in 201](../../world/awning.md) · [Old Teeth in 201 or 206](../../world/loft.md) · [Yaret in 214](../../world/second.md) · [Pela in 232](../../world/escort.md) · [Lun in 263](../../world/lun.md) · [Aloa in 306](../../world/aloa.md) · [Danel in 306](../../world/ledge.md) · [Hesh in 384](../../world/bluff.md) · [Enno in 392](../../world/line.md) · [Four reefs](../../world/pilot.md)
 
 ## Referee index
 
@@ -12,11 +12,16 @@
 
 | Person or group | Place and concern | Local authority or next development |
 | --- | --- | --- |
-| Veth, Efni, Hollan, Hevro, Dovi | [Elef in the first summer](meridian.md#the-lion-on-the-rim) | [The family through 94](meridian.md#people-to-age-with) |
-| Bide, Ovra, League of the Pupil | [Two beaches at Venn](meridian.md#the-coast-keeps-its-own-time) | [The meridian in 410](meridian.md#under-the-rain-in-410) |
-| Akoa, Larran, Voda | [The Dove talks](congress.md#three-people-who-used-to-sleep-in-one-bed) | [Naval strength and supplies](congress.md#how-long-a-fleet-can-stay) · [Terms](congress.md#peace-on-what-terms) |
-| Fessin, Yassa, Sevek, Eshke, Palti, Neret | [The second mourner in Keret](eclipse.md#the-second-mourner) | [The cut](eclipse.md#a-place-in-the-cut) · [The earlier winter](eclipse.md#the-winter-of-the-men-who-came-back) |
-| Tiin, Tuu, the Orchard of the Moon | [Puun above the White Steps](deeps.md#walk-in) | [The beds](deeps.md#the-beds) · [The ear](deeps.md#the-great-ear) |
+| Veth, Efni, Hollan, Hevro, Dovi | [Elef in the first summer](meridian.md#the-lion-on-the-rim) | [The family through 94](meridian.md#people-to-age-with) · [Weyt in 410](meridian.md#the-view-from-the-same-bed) |
+| Bide, Ovra, League of the Pupil, Bressa, Lovet | [Two beaches at Venn](meridian.md#the-coast-keeps-its-own-time) | [The meridian in 410](meridian.md#under-the-rain-in-410) |
+| Akoa, Larran, Voda, Medel, Gess, Penne, Seshet, Issam, Tebb, Nall | [The Dove talks](congress.md#three-people-who-used-to-sleep-in-one-bed) | [Naval strength and supplies](congress.md#how-long-a-fleet-can-stay) · [Terms](congress.md#peace-on-what-terms) |
+| Fessin, Yassa, Sevek, Eshke, Palti, Neret, Relli | [The second mourner in Keret](eclipse.md#the-second-mourner) | [The cut](eclipse.md#a-place-in-the-cut) · [The earlier winter](eclipse.md#the-winter-of-the-men-who-came-back) |
+| Tiin, Tuu, Kii, Uppu, Niu, Uliin, the Orchard of the Moon | [Puun at the foot of the White Steps](deeps.md#walk-in) | [The beds](deeps.md#the-beds) · [The ear](deeps.md#the-great-ear) |
+| Ruma, Sonnu, Eltan, Tinil | [The rope walk at Enno](wave.md#go-to-enno) | [The quarry reading in 410](wave.md#the-weight-of-an-island) |
+| Long Roll, Uncalled, Soe, Prenn, Alau | [A passage for a name](wave.md#the-country-of-the-missing) | [Changing the crew at Mavi](wave.md#who-can-walk-through-the-door) |
+| Ette of the Long Garden | [Doura and the stone carts](wave.md#the-company-left-behind) | [The instrument](wave.md#the-west-face-of-the-eastern-house) |
+| Otsu, Navi, Wey | [News of the wave in 392](wave.md#a-map-that-went-the-wrong-way) | [The eastern crossing](wave.md#the-few-days-that-mattered) |
+| Arki, Ittu | [The southern paper](deeps.md#a-story-for-the-south) | [What can be shown](deeps.md#round-the-corner) |
 | Drum and Oivo | [The winter of the Two Limes](meridian.md#the-winter-of-the-two-limes) | [The end of compulsion](annals.md#the-years-you-can-match) |
 | Aloa in 306, Back Eight, Inae, Iali, Lessa, Mao, Nol, Olio, Piru, Taloi | [The tenth scrape](first-gardens.md#the-tenth-scrape) · [Gardening](first-gardens.md#keeping-a-bed) | [Older lives](first-gardens.md#long-absences) |
 | Old Teeth, Hesset, Verel, Reive, Orsa | [Harbour](teeth.md#inside-the-jaws) · [Work](teeth.md#a-black-shirt) | [Vast and Eda](teeth.md#the-two-sermons) · [Keleth](teeth.md#first-winter-in-the-loft) |
