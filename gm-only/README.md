@@ -2,6 +2,10 @@
 
 **Players should stop here.** This directory is publicly readable. Keep personal data, session history and secrets elsewhere.
 
+## Orvel sourcebook
+
+[Referee guide and setting spoilers](world/README.md) · [Player-safe book](../world/README.md). Run `python -B gm-only/world/check.py` from the repository root to check the split and links. Review new prose and chart labels for spoilers separately.
+
 ## Run a private table rehearsal
 
 Read [the book](book.md) and place [the opening board](room-01.png) in front of the GM. Keep [the return](room-01b.png) out of view. Start with the first scene and two fictional tokens. A human operator adjudicates actions and records the result. This rehearsal does not read DOS2, send messages to a client, synthesize speech or call a model. No player needs this tool.

@@ -70,3 +70,12 @@
 !/gm-only/payload.ps1
 !/gm-only/preview.py
 !/gm-only/VW_A01.txt
+!/gm-only/world/
+/gm-only/world/*
+!/gm-only/world/*.md
+!/gm-only/world/check.py
+!/world/
+/world/*
+!/world/*.md
+!/world/orvel.svg
+!/world/routes.svg
