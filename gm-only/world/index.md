@@ -12,6 +12,13 @@
 
 | Person or group | Place and concern | Local authority or next development |
 | --- | --- | --- |
+| Isker, oil towns, Innen, Aste, Eilo, Hirr, Tivil, Nennet, Nei, Osta, Dew, Eika | [The nine lines](mothers.md#the-nine-lines) | [Aste around 119](mothers.md#the-last-night-in-the-yard) · [Pennen in 251](mothers.md#a-winter-name) |
+| Biss, Suv, Senni, Heti, Denk, Minsa, Vika, Sevi, Anka, Irin, Vish | [A visit to Doura](mothers.md#the-second-dinner) | [The procession](mothers.md#the-burden-of-a-horse) |
+| Furin, Pennen, Lilk, Rossa, Heddo, Enia, Kire | [Sheep on the high bench](mothers.md#four-hundred-climbing-sheep) | [The white gate](mothers.md#at-the-white-gate) |
+| Keel, Orsi, Squad Forty, Hut | [The road in 289](keel.md#at-crane-in-289) | [Saddle in 410](keel.md#the-bird-year) · [Palace](keel.md#the-hungry-fire) |
+| Sut, Mone, Iri the Strong, Bune | [Sleeping in the street](keel.md#a-house-without-walls) | [Rafts](keel.md#five-nights-to-the-last-raft-of-the-week) |
+| Ovva, Ihal, Vasa, Nezz, Eshen, Umu | [The war in 359](tributary.md#the-last-winter-of-the-war) | [At the bridge now](tributary.md#whose-side-is-the-lion-on) · [Nuru](tributary.md#the-other-side-of-the-dance) |
+| Yom, Field of Teeth, Chiri, House of Wings | [The high pasture](tributary.md#the-race-in-the-long-grass) | [The eastern heights](tributary.md#a-waterfall-standing-on-its-head) |
 | Veth, Efni, Hollan, Hevro, Dovi | [Elef in the first summer](meridian.md#the-lion-on-the-rim) | [The family through 94](meridian.md#people-to-age-with) · [Weyt in 410](meridian.md#the-view-from-the-same-bed) |
 | Bide, Ovra, League of the Pupil, Bressa, Lovet | [Two beaches at Venn](meridian.md#the-coast-keeps-its-own-time) | [The meridian in 410](meridian.md#under-the-rain-in-410) |
 | Akoa, Larran, Voda, Medel, Gess, Penne, Seshet, Issam, Tebb, Nall | [The Dove talks](congress.md#three-people-who-used-to-sleep-in-one-bed) | [Naval strength and supplies](congress.md#how-long-a-fleet-can-stay) · [Terms](congress.md#peace-on-what-terms) |

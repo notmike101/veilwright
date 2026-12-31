@@ -12,8 +12,10 @@ Open just the sheet for your place and year. You can send its link to the whole 
 | 214 | Yaret | [The lip road](second.md) |
 | 232 | Pela | [An oration in the basin](escort.md) |
 | 263 | Lun | [A morning on the bank](lun.md) |
+| 289 | Crane | [Portrait of the cook](curd.md) |
 | 306 | Aloa | [At the gate](aloa.md) |
 | 306 | Danel | [At the ledge](ledge.md) |
+| 359 | Ihal | [The people for the south shelf](cart.md) |
 | 384 | The Hesh | [At the bend](bluff.md) |
 | 392 | Enno | [At the end of the line](line.md) |
 | 392 | Usk on summer 40 | [To anybody going east](needle.md) |

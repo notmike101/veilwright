@@ -2,6 +2,8 @@
 
 **GM only · Setting spoilers.** [Travellers' Namar](../../world/far.md#the-long-afternoon-in-namar) · [The wide chart](../../world/wide.svg) · [The year on the Sound](year.md#what-is-fixed)
 
+**Following one person across Namar?** [Map](../../world/namar.svg) · [Nine houses north of Doura](mothers.md) · [The mountain road to Sut](keel.md) · [The Ovva and the eastern range](tributary.md) · [The lower river in Ambei's words](../../world/figs.md)
+
 ## Three starts in the same country
 
 | Take this part | Begin here | A whole season if you turn away |
