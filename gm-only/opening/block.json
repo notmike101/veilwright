@@ -1,0 +1,44 @@
+{
+  "edition": 1,
+  "level": "VW_A_Open",
+  "space": "metres east north up, origin at stage centreline, bank grade zero",
+  "markers": {
+    "apron": [0,-4,0],
+    "stage": [0,-1,0.48],
+    "stool": [0,0.45,0.48],
+    "pinrail": [-3.55,0.45,0.48],
+    "bank": [3.6,0.65,0.48],
+    "shelf": [5.15,3.2,1.68],
+    "drum": [7.55,1.7,0],
+    "fork": [8.7,5.4,0],
+    "catch": [0.4,5.45,0],
+    "model": [-3.45,5.6,0],
+    "wardrobe": [-8.1,1,0],
+    "shoe": [-8.1,1,0.85]
+  },
+  "links": [
+    ["apron","stage","stairs"],["stage","stool","approach"],["stage","pinrail","walk"],
+    ["stage","bank","walk"],["bank","shelf","steps"],["bank","drum","screen"],
+    ["shelf","fork","descent"],["drum","fork","walk"],["fork","catch","around"],
+    ["catch","model","walk"],["model","wardrobe","around"],["wardrobe","apron","walk"],
+    ["pinrail","wardrobe","steps"]
+  ],
+  "actors": {
+    "soloist":{"at":[0,0.45,0.93],"facing":-0.2,"look":"river","duty":"perform, accept interruption, recover"},
+    "dresser":{"at":[-0.85,0.34,0.48],"facing":1.42,"look":"moss","duty":"fit seam or provide release"},
+    "prompter":{"at":[-4.6,-0.77,0.48],"facing":1.3,"look":"rust","duty":"supply public version or stop lift"},
+    "hand":{"at":[7.1,2.93,0],"facing":0.3,"look":"reed","duty":"recover coil, admit error, request redress"},
+    "mask_west":{"at":[7.36,-0.64,0],"facing":2.8,"look":"mask","duty":"block or yield"},
+    "mask_east":{"at":[8.51,-0.34,0],"facing":3.56,"look":"mask","duty":"retrieve or release"},
+    "iri":{"at":[-1.8,5.2,0],"facing":-1.25,"look":"rust","duty":"inspect, teach or decline"},
+    "sol":{"at":[-9.12,1.54,0],"facing":1.18,"look":"moss","duty":"identify, decline or reclaim"},
+    "p1":{"at":[-1.65,-4.48,0],"facing":2.82,"look":"traveller","duty":"visitor"},
+    "p2":{"at":[1.4,-4.35,0],"facing":3.42,"look":"amber","duty":"visitor"}
+  },
+  "scenes":[
+    {"id":"A01","markers":["stage","stool","bank","pinrail","apron"],"actors":["soloist","dresser","prompter"],"fx":["canvas","ceramic"],"shot":"house","hold":"The east support tips. Interrupt before the first sweep.","carry":"Condition of cast, takings, cloth and actual relic custody"},
+    {"id":"A02","markers":["shelf","drum","fork"],"actors":["hand","mask_west","mask_east"],"fx":["pawl"],"shot":"lane","hold":"Show the trapped loop before the first winding.","carry":"Crew condition, recovered lengths, custody and any agreed credit"},
+    {"id":"A03","markers":["stage","catch","model"],"actors":["iri"],"fx":["wood"],"shot":"reverse","hold":"Keep the solid wall in view during the sight test.","carry":"What the tests establish and what a witness actually agreed to"},
+    {"id":"A04","markers":["wardrobe","shoe"],"actors":["sol"],"fx":["tin"],"shot":"table","hold":"Only show the relic here if actually brought.","carry":"Access result plus actual listeners, availability and custody"}
+  ]
+}
