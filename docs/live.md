@@ -57,7 +57,26 @@ The check requires byte-identical metadata snapshots, one matching dependency, t
 
 5. Exit the game normally. Verify the saved dependency again using fresh copies of both metadata files. Archive only the new campaign and its matching test session. Remove only the test package after comparing its hash. Restore temporarily changed profile files from backups with the game closed. If any unrelated file changed, preserve both versions and investigate first.
 
+## Local-only preflight for the opening
+
+**Stop before hosting on the tested setup.** All three disposable profiles had `EnableSteamP2P=1` with online, LAN and direct visibility at zero. A native launch still loaded the Steam client library while Steam was running. This does not show that a relay was used. It leaves an unverified route outside a game-only firewall rule.
+
+[Larian support describes Direct Connection by IP with Steam absent](https://forums.larian.com/ubbthreads.php?Number=666529&ubb=showflat). Its same-machine walkthrough uses LAN. We have no verified GM-only loopback mode. A server ID is outside the test scope.
+
+1. On **copies of synthetic profiles only**, use PowerShell 7.3+ to screen for stored settings that rule out the trial. The three inputs must be distinct config.lsx files. This reads files without launching the game, connecting or changing settings.
+
+   ```powershell
+   $files = @($hostCopy, $firstCopy, $secondCopy) | ForEach-Object { Join-Path $_ 'config.lsx' }
+   & ./test/direct.ps1 -Configs $files
+   ```
+
+   The check requires all three visibility switches, Steam P2P, forced port, voice logging and master volume at zero, with no saved direct address. It rejected the archived profiles, a duplicate key, repeated path, missing seat and LAN-enabled copy. Only altered scratch copies with the P2P flag cleared passed. Whether the game preserves or honors that flag is unknown.
+2. Check from the actual Windows desktop session. A sandbox may hide running processes. If a platform client is active, leave it alone and stop. Require the approved isolation guard on both traffic directions, verified active before launch, and the same inventory and rollback budget as preparation. Stop if a platform client starts, a platform transport loads, the game restores unsafe settings or isolation cannot be verified. Do not disable services, rename DLLs or change other application rules.
+3. Only in a separately coordinated window with independent containment, check whether GM mode permits direct IP alone with discovery, online listing, LAN and relay off. Use only literal `127.0.0.1` for both local clients. Never select a public server list, invitation or server ID. Stop if forced into discovery, fallback, or a wider connection. A wildcard listener or a local address entered in the UI does not prove which transport carried a session. Require independent evidence for both clients before counting movement or interactions. No host or client connection was attempted in this preparation test.
+
 ## Isolate before hosting
+
+**Historical fixture only.** Its LAN procedure is outside the current opening test.
 
 [Larian's local example](https://forums.larian.com/ubbthreads.php?Number=665433&ubb=showflat) enables LAN for a second instance. Direct connection also supports an IP or server ID. A loopback destination or hidden listing alone cannot establish isolation. For the test below, the operator authorized a time-limited inbound block for the exact DE executable. The test verified its effective enforcement before hosting. Keep online visibility offline, direct access and Steam P2P off, and only local LAN discovery enabled. Close both instances before the guard expires. Never disable the firewall, change another application's rules or expose a public lobby. Stop if isolation cannot be verified.
 

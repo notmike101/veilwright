@@ -164,6 +164,22 @@ Keep the two candidates separate. Both use the same module and level identifiers
 4. **Contact.** For the recorded grid hash only, the 32-byte header gave version 4, 130 × 130, origin (−0.5,0,−0.5). Inflating zlib followed by LZ4 produced 270,400 bytes. The observed 16-byte cells, row-major, have a little-endian height word at offset 8 in quarter metres. In the 0.5 m cells (59,38) and (58,36), heights 5 and 2 exactly match the two saved Y coordinates. Across columns 58 and 59, rows 35–47, the highest overlapping tread rounded to 0.25 m predicted all 26 observed heights. Treat this as a local observation. Confirm side-on at rest and in motion. Avoid a blanket mesh offset. Include (28.75,20.25) as an additional X/Z trial point and inspect the transition to the upper landing.
 5. **Isolation.** Prepare file inventories and private copies before any external writes. Use only the established local guard and an independently verified loopback route, with discovery, relay and LAN off. If no such route is available, stop before hosting. For a 36-minute guard begin rollback by minute 25 or earlier if the overall 45-minute cap requires it. Close clients before releasing the blocks. Verify both policy stores, links, hashes, profiles and processes. Do not renew a guard to finish a fixture. Defer the art pass or player fixture to a distinct coordinated window if necessary.
 
+### Visual test before a new player run
+
+The detached lighting copy has 77 **editor workspace files** including source physics, seed grids and project metadata. The 173-file private archive round-tripped with both collision registrations and all 4,028 oriented triangles intact. The compiled check stopped at the missing native story as intended. This copy has no generated world map, probe images or navigation portals. A 77-file rehearsal PAK has a different inventory.
+
+Use the [AI grid panel](https://docs.larian.com/AI_grid) to compare actual walkability with the candidate crop **before accepting a minimap**. Check the exterior at X and Z just inside and outside 10 and 38. At each edge test the midpoint and corners from the inside. If reachable, use the native walk blocker painter to delimit the playable area with a continuous perimeter clear of the arrivals, exits and controls. Regenerate, save the AI panel and level, reopen and repeat the edge checks. Check [level bounds](https://docs.larian.com/Level_settings_window) separately. Keep the original project and previous playable grid untouched.
+
+Run the read-only [grid check](grid-check.ps1) against the detached, regenerated file. Supply the same pinned Tools folder as for import. The check is specific to the earlier grid dimensions and origin. A changed layout requires a new survey.
+
+```powershell
+& ./gm-only/opening/grid-check.ps1 -Grid "$levelFolder/Ai/aigrid.data" -Tools $tools
+```
+
+On the story rehearsal, **224 of 224** adjacent cell pairs across those four edges had exactly the same 16-byte records as ordinary ground at the second arrival. The 128-square seed was rejected. The records flag a crop risk, not a pathfinding result. Check the first arrival in particular. Its first word was 80 while the other three read zero. On the landing, cells (58,41) and (59,41) both read 1.75 m, but only the second had a nonzero first word. Inspect this pair on both sides of the control with the dynamic footprint overlay before choosing the limiting tile.
+
+For a side view, keep the stair silhouette visible perpendicular to the run. Stop at both saved sample cells and the transition above. Compare soles and tread edges at rest, during ascent and on descent, alongside grid Y and saved actor Y. Reject visible hovering or sinking. Preserve the original meshes until these observations distinguish sampling from a visual alignment problem. Keep all captures private. The [transport preflight](../../docs/live.md#local-only-preflight-for-the-opening) is a separate prerequisite for live players.
+
 ## Two-avatar acceptance on the exact compiled revision
 
 Record the package SHA-256, module revision, scene-cache ID, AI grid hash and build time. Use two disposable adventurers under local isolation only. Verify [the guarded route and its refusal](goals.md#referee-card), including handoff of a repeated lever to the other character. Reject any inventory UI or unintended loot.
