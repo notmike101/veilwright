@@ -1,0 +1,34 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+KBSECTION
+
+IF
+GameModeStarted("GameMaster", 0)
+THEN
+DB_Veilwright_ProbeEnabled(1);
+
+IF
+CharacterUsedItem(_Actor, _Prop)
+AND
+DB_Veilwright_ProbeEnabled(1)
+AND
+CharacterGameMaster(_Actor, 0)
+AND
+CharacterIsPlayer(_Actor, 1)
+AND
+CharacterIsControlled(_Actor, 1)
+AND
+ItemIsContainer(_Prop, 1)
+AND
+ItemIsInInventory(_Prop, 0)
+AND
+ItemIsLocked(_Prop, 0)
+AND
+ObjectGetFlag(_Actor, "VW_E001", 0)
+THEN
+ObjectSetFlag(_Actor, "VW_E001", 0);
+ShowNotification(_Actor, "VW-E001 / VW-R001 - Signal received.");
+
+EXITSECTION
+ENDEXITSECTION

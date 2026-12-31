@@ -25,5 +25,9 @@
 !/docs/*.md
 /test/*
 !/test/*.mjs
+!/test/story.ps1
+!/story/
+/story/*
+!/story/VeilwrightProbe.txt
 /gm-only/*
 !/gm-only/*.md

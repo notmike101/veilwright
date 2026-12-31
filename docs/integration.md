@@ -9,7 +9,7 @@ The [offline preparation test](probe.md) passed in an actual GM scene. No game a
 | DOS2 Definitive Edition | Host the GM campaign and run the adventurer clients | Verified preparation, scene reload and a second save. Multiplayer hosting remains to be tested |
 | Norbyte LSLib | Convert detached GM resources between binary, JSON and XML formats | Confirmed conversion and game readback on a single stock room. No live connection |
 | The Divinity Engine 2 Definitive Edition | Build a GM add-on, playable levels, story goals and sound resources | [Steam editor setup](https://docs.larian.com/Setup:_Editor_Steam). Separate tool and editor data required |
-| Osiris | Match events and conditions to game actions on the server | [DE scripting support](https://docs.larian.com/Definitive_Edition#GM_Story_Scripting). Verify each event in GM play |
+| Osiris | Match events and conditions to game actions on the server | [DE scripting support](https://docs.larian.com/Definitive_Edition#GM_Story_Scripting). [First rule](live.md) passed a static check. Verify each event in GM play |
 | Norbyte Script Extender for DOS2 | Candidate bridge between game scripting and an external local process | [DOS2 Lua documentation](https://github.com/Norbyte/ositools/blob/master/Docs/LuaAPIDocs.md). Compatibility and client requirements untested |
 | Veilwright | Maintain campaign facts, handle rules and choose authored cues | Synthetic sessions and one host action observed from native snapshots |
 
@@ -40,6 +40,8 @@ blender --background --factory-startup --threads 6 --python-exit-code 1 --python
 The script replaces `.local/overview.blend`, `.local/render.png` and `assets/overview.png`. Save manual edits separately before rerunning it. Only the last file is the distribution image. Its metadata excludes the local scene path. The Blender scene is editable and reproducible from source. It is a miniature, with no DOS2 collision or pathfinding. For original game props the [official item guide](https://docs.larian.com/My_first%3A_Item) describes GR2 models, DDS textures and editor material assignment. Verify conversion and scale with a single static prop first.
 
 ## Second window test
+
+See [the event and delivery checklist](live.md#live-acceptance-test) for the native rule, expected IDs and failure cases. The static check can run without launching either game client.
 
 [Larian support describes the two-instance test](https://forums.larian.com/ubbthreads.php?Number=675903&ubb=showflat) using the DE executable twice and separate profiles. Use an isolated network with no outside participants. LAN discovery can expose a lobby to other devices. Disable online access for the session and verify isolation before hosting. Never post connection details or send invitations during this test.
 
