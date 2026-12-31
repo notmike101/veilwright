@@ -32,16 +32,38 @@ def check_passages(chart):
     print(f"Verified {sum(len(legs) for _, legs in routes)} passages on the wide chart.")
 
 
+def check_crossings(pages, players, referees):
+    """Compare the two historical schedules with the printed passage ranges."""
+    legs = re.findall(r"^\| [^|]+ \| \d+ km \| (\d+)–(\d+)(?: days)? \| (\d+)–(\d+) \|",
+                      pages[players / "far.md"], re.M)
+    assert len(legs) == 3, legs
+    outward = [sum(int(leg[i]) for leg in legs) + 2 for i in (0, 1)]
+    home = [sum(int(leg[i]) for leg in legs) + 2 for i in (2, 3)]
+    assert f"{outward[0]}–{outward[1]} days east, {home[0]}–{home[1]} back" in pages[players / "far.md"]
+    ship = re.findall(r"^\| (\d+)–(\d+) \| (?:Aloa to Enno|Enno to Mavi|Mavi to Venn),",
+                      pages[referees / "first-gardens.md"], re.M)
+    assert len(ship) == 3
+    enno, mavi, venn = [int(end) - int(start) for start, end in ship]
+    wave = pages[referees / "wave.md"]
+    news = re.findall(r"\| Summer ([\d–]+)\.", wave)
+    assert "daylight on **18**" in wave and "nine to fourteen back in summer" in pages[players / "atlas.md"]
+    island = 18 + enno + 1 + mavi
+    early, late = island + 1 + 9, island + 1 + 14
+    assert news == [str(18 + enno), str(island), str(island + 1 + venn), f"{early}–{late}",
+                    f"{early + 1 + outward[0]}–{late + 1 + outward[1]}"], news
+    print("Verified the eastern crossing in both directions and five news arrivals.")
+
+
 def check(root):
     players = root / "world"
     referees = root / "gm-only/world"
     pages = {}
     anchors = {}
-    dated = {"doors", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft"}
+    dated = {"doors", "jars", "line", "beach", "needle", "brush", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft"}
     for shelf, names in (
-        (players, "README aloa atlas awning bluff cuff danel devotions doors escort far hiring history index ledge loft lun olt people pilot rainward roads roots second sedge sheets tair trade wonders"),
-        (referees, "README annals atlas bell-sand cards company currents dancers devotions editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
-                   "index islands keth kings mills moth namar north orra painters rainward readings rusk school soundings teeth uplands wilds yaret year"),
+        (players, "README aloa atlas awning beach bluff brush cuff danel devotions doors escort far gleam hiring history index jars ledge line loft lun needle olt people pilot rainward roads roots second sedge sheets sky tair trade wonders"),
+        (referees, "README annals atlas bell-sand cards company congress currents dancers deeps devotions eclipse editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
+                   "index islands keth kings meridian mills moth namar north orra painters rainward readings rusk school soundings teeth uplands wave wilds yaret year"),
     ):
         expected = {shelf / (name + ".md") for name in names.split()}
         assert set(shelf.rglob("*.md")) == expected, shelf
@@ -64,6 +86,8 @@ def check(root):
                                      r"seff wants to keep|by first frost", body, re.I), page
             else:
                 assert re.search(r"GM |referee", body.split("\n\n", 2)[1], re.I), page
+
+    check_crossings(pages, players, referees)
 
     # This directory card is safe to share without opening the present-day atlas.
     sheet_links = re.findall(r"\]\(([^)]+)\)", pages[players / "sheets.md"])

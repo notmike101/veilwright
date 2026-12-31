@@ -30,7 +30,7 @@ The switchbacks of Hadran took generations to build. Prisoners carried the stone
 
 A green light travelled across the sky for eleven days. For the first time, people who would never meet could compare exactly where a shadow fell at a given moment. Astronomers on the plateau sent glass plates wrapped in winter felt to the sea. Navigators replied with a sail covered in red handprints.
 
-The most celebrated correction of the century turned out to be a correction to the floor of a school. One corner had sunk half the width of a thumbnail. The building has since lost its roof. The knot in the sail which marks the common meridian is still there, in a case directly beneath the rain.
+The most celebrated correction of the century turned out to be a correction to the floor of a dyer’s house in Elef. It fell towards the old door by half the width of a thumbnail in every measuring rod. You can still visit the floor. To see the knot in the sail which marks the common meridian you must go all the way down to Venn and up to the school on the ridge. The school has lost its roof. The knot lies in a case directly beneath the rain.
 
 Today sailors use the tables to tell them when the unfamiliar lights of another harbour ought to appear. On a clear night a crew that has sailed beyond the sight of land for a month can still be cheated of an hour's pay by a port with a fast clock.
 
