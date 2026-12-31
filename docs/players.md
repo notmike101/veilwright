@@ -22,6 +22,8 @@ There is no player build yet. One local adventurer received a response picked by
 
 Allow three substantial sittings of roughly four to six hours each. That is the design budget. Real playtime requires timed tests and will vary with choices and exploration.
 
+The written campaign supports splitting up, avoiding fights and living with failed plans. The offline tool tracks what each character witnessed. These features still need a two-player game test. To stay spoiler-free, avoid the GM-only directory and its file diffs. You do not need to read the campaign or prepare a character sheet outside the game.
+
 ## Privacy
 
 The rehearsal never listens to a microphone, watches the game or reads chat. Voice output is separate from voice input. The intended default is input from in-game actions. Any future voice input requires advance notice and agreement from both players, with a complete way to play without it. Never post personal saves, screenshots of friends, session logs or voice recordings to an issue.

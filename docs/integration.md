@@ -17,7 +17,7 @@ The editor is for the creator. Keep the original installation, saves and player 
 
 ## Build a disposable room
 
-Steam installed the official editor (build 4412109, DE executable 3.6.51.9303) and data DLC 717550 for the test machine. The DE editor launched, accepted the installed DefEd/Data directory and displayed Game Master in its project browser. We used the game's built-in compiler for the probe. The editor's own build and publish workflow still needs validation. No Script Extender was installed.
+Steam installed the official editor (build 4412109, DE executable 3.6.51.9303) and data DLC 717550 for the test machine. The DE editor launched, accepted the installed DefEd/Data directory and displayed Game Master in its project browser. We used the game's built-in compiler for the probe. The editor's own build and publish workflow still needs validation. The later bridge trial used a temporary extender in the game only.
 
 Budget around 7.4 GiB for the [editor tool](https://steamdb.info/app/664400/depots/) and [editor data](https://steamdb.info/depot/717550/) together, plus space for project sources and builds. Verify actual sizes in Steam. The [DE launch option](https://steamdb.info/app/664400/config/) uses the editor under DefEd. Confirm access through the owner's Steam library before downloading.
 

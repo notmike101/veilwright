@@ -40,3 +40,10 @@
 !/story/OsiToolsConfig.json
 /gm-only/*
 !/gm-only/*.md
+!/gm-only/scene.py
+!/gm-only/room-01.png
+!/gm-only/room-01b.png
+!/gm-only/stage.py
+!/gm-only/continuity.py
+!/gm-only/check.py
+!/gm-only/reading.py

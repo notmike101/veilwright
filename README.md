@@ -8,6 +8,8 @@ A separate [live bridge test](docs/bridge.md#live-test-record) sent an adventure
 
 No playable campaign or installer is included. Players can stay here and in [the player guide](docs/players.md). The public `gm-only/` directory contains spoilers.
 
+The first production pass covers 15 main scenes and six optional encounters over three planned sessions. It includes two original environment views, an offline continuity tool and an on-demand speech rehearsal. The 12–18 hour budget is a design estimate. These materials still need in-game implementation and timed two-player playtests.
+
 ## Try it in under a minute
 
 Use Node.js 24.22.1, the tested version. Open a terminal at the project root and run
