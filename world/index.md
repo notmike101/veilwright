@@ -31,11 +31,13 @@
 | Letters, printing, shutters, photography | [News with wet feet](trade.md#news-with-wet-feet) |
 | Names and pronunciation, *mara, mede, velo, tahu* | [Market speech](people.md#making-yourself-understood) · [Households and backgrounds](people.md#a-life-to-bring-with-you) |
 | Namar, Doura, Keel, Sut, Oru, Veh, Koro, Yaret, sill, sky rites | [River and mountain](far.md#the-long-afternoon-in-namar) · [Sign and kin](far.md#a-grammar-for-the-hands) · [Night of Mending](far.md#the-bowls-of-the-sky) |
+| Olt, Soot, Keth, Mouths, Mallow, Ulet, Pel, Moth, Nask | [Seven markets](olt.svg) · [Distances](olt.md#the-cuts-on-the-steering-oar) · [A place to sleep](olt.md#under-the-blue-stairs) · [Where to work](olt.md#a-first-job) |
 | Orchard rafts, oyster seed and thin eels | [The sailing gardens](history.md#years-304341--the-sailing-gardens) |
 | Pela, Thall and Usk, Sair inheritance | [Three ports](roads.md#a-little-circuit-of-the-deep-mouth) · [Trades](people.md#three-ways-to-make-a-living) |
 | Passage east, Latch, Thumb, distances at sea | [Sailing loops](far.md#out-of-sight-of-a-chimney) · [World chart](wide.svg) |
 | Poru, Ossul, Ulu, Rainward, Toran, Ilaun, Bride | [Reed crossing](rainward.md#where-the-river-unravels) · [Theatres](rainward.md#the-theatres-of-ilaun) · [Baths](rainward.md#a-living-at-the-baths) · [Root towns](rainward.md#the-root-towns) |
 | Yaret, Tevek, Paun, Kiribi, Et | [South of the equator](hiring.md#three-gardens-on-the-far-side-of-the-sun) |
+| Sedge Mile, housing, mills, dancing | [Street plan](sedge.md#where-you-live) · [A dress for the evening](sedge.md#the-place-to-go-in-a-good-dress) |
 | Sile, Wick, Hem, Pearl, Hollow, Tine | [Four reefs](far.md#after-the-last-light) · [Wick pilot](pilot.md) |
 | Tair, Rusk, Owit, Naul, Kep, Lun, Asta, Olu, Annen | [Boats and sleds](tair.md#bearings) · [Shell work](tair.md#what-to-wear-at-a-shell-bed) · [Summer ports](tair.md#annen) · [North coast chart](tair.svg) |
 | Thall, Wide Sleeve, temple sign, Tol, mourning and baths | [A holy drama](devotions.md#the-wide-sleeve) · [Pilgrimage](devotions.md#the-long-drink-at-tol) · [Vaia](devotions.md#half-an-ocean-at-the-bath) |

@@ -146,6 +146,7 @@
 /gm-only/world/*
 !/gm-only/world/*.md
 !/gm-only/world/check.py
+!/gm-only/world/market.svg
 !/world/
 /world/*
 !/world/*.md
@@ -154,3 +155,4 @@
 !/world/wide.svg
 !/world/crossing.svg
 !/world/tair.svg
+!/world/olt.svg

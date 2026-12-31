@@ -28,7 +28,7 @@
 | Omra Vett, Sister Oska, Stev | [Ossen](islands.md#ossen--where-the-dragons-kneel) | [The salt dragons](islands.md#a-summer-with-six-hands-on-the-ground) |
 | Osh Reed, Prince Nio, Tenni Pail | [Soot](forest.md#a-day-in-soot) · [Hinge law](forest.md#who-may-close-a-span) | [The bird road](forest.md#the-birds-in-the-theatre) |
 | Rae, Court of the Drove | [Grazing and labour](uplands.md#what-the-grain-kings-eat) | [Sedge Mile and the river](uplands.md#three-places-to-be-rich) |
-| Sev, Arret, Veko, Lenni, Avit, Idda, Meri | [Naul](north.md#naul-from-the-river-to-the-pack) · [Surgeon's pupil](inlets.md#avit-at-work) | [Boat service](inlets.md#a-turn-of-fifty-days) · [Ney and Ullu](inlets.md#the-two-people-nobody-agrees-about) |
+| Sev, Arret, Veko, Lenni, Avit, Idda, Meri | [Naul](north.md#naul-from-the-river-to-the-pack) · [Surgeon's pupil](inlets.md#avit-at-work) | [Boat service](inlets.md#a-turn-of-fifty-days) · [Next crew](inlets.md#the-next-crew) · [Hull inheritance](inlets.md#one-morning-in-420) · [Ney and Ullu](inlets.md#the-two-people-nobody-agrees-about) |
 | Owit, Ess, Rani, Nath, Kuth, Otka, Jai, Asri | [Setting a bed](inlets.md#put-down-a-bed) · [Winter trail](inlets.md#nine-nights-on-the-ice) | [Succession in 420](inlets.md#one-morning-in-420) · [The yards](inlets.md#the-great-descent) |
 | Asta, Olu, Raik, Tassi, Silve, Oyo, Kari, Moen | [Moving town](inlets.md#a-town-you-can-lose-in-one-night) | [Lun](inlets.md#a-plank-of-a-house-at-lun) |
 | Sor, Yedda, Annen, Agreement of Oars | [Naul](north.md#naul-from-the-river-to-the-pack) · [Five inlets](north.md#five-inlets-and-one-fleet) | [The empty boats](north.md#the-summer-of-the-empty-boats) |
@@ -57,6 +57,11 @@
 | Bell Sand tavern, Meddo, Otti, Pella, Lotti, Cay, Yarri, Ussi, cup mouths | [Tavern](house.md#open-tonight) · [Patrons](house.md#the-rooms-behind-the-show) | [Lease](house.md#the-offer) · [Accounts](house.md#a-night-on-paper) |
 | Ith Under, Old Drest, Men with the Bar, lap heron | [Twelve Doors](annals.md#the-town-of-twelve-doors) | [Borrowing](annals.md#three-nights-and-a-lifetime) · [Feasts](annals.md#a-year-of-things-to-miss) |
 | Kettle, Little Milk, Hona, Liss, Teb, Renna, Urn, Lali | [Lake circuit](wilds.md#the-lake-circuit) · [Pale rooms](wilds.md#the-pale-rooms) | [Under the reeds](wilds.md#under-the-reeds) · [Herd](wilds.md#the-herd-arrives) |
+| Sedge Mile, Cadda, Rett, Ettel, Sem | [The ice of 380](mills.md#the-last-ice-of-380) · [Care and hire](mills.md#half-days) | [A free house](mills.md#a-free-house) · [Long absence](mills.md#the-long-absence) |
+| Clote, Saffen, Orret, Mayne, apron fish, planers | [Granary](mills.md#the-granary) · [Work](mills.md#one-turn-under-clote) · [Money](mills.md#money-in-the-water) | [Four sacks](mills.md#the-four-sacks) · [Black Cradle](mills.md#at-black-cradle) |
+| Keth, Ulet, Weth and Epp Tip, Juss, Sia Burr, Pell Shade, Iff, Dross Rain | [Blue stairs](keth.md#the-blue-stairs) · [Work](keth.md#take-the-wheel) | [Departure](keth.md#a-father-on-a-boat) · [River chart](../../world/olt.svg) |
+| Cota, Felna, Gat, Dotta, Bess, Ut, Voss, Nask, Horn | [Clay](keth.md#where-the-clay-begins) · [Gates](keth.md#the-gates-of-horn) | [Authority](keth.md#who-may-call-a-judge) |
+| Calf Wear, Hett Thistle, Oat Wear, Dill Slope, Boot Fall, Ann, Teck | [Lost cattle](keth.md#lost-cattle) · [Seventh market](keth.md#the-seventh-market) | [Market plan](market.svg) · [Year 201](keth.md#a-year-under-the-awning) |
 | Danel, Teska, Delna, Nett, Rasket, Velde, Vulla, Lennet, Porrel | [Studios](painters.md#the-fort) · [Commissions](painters.md#the-two-offers) | [Pilgrims](painters.md#the-painters-walk) · [Sitters](painters.md#sit-still-for-me) |
 | Downhorse, belly mill, bowl swifts, foldwing, cinder pig | [Lake](wilds.md#a-day-at-kettle) · [Migration](wilds.md#following-a-single-white-back) | [Danel, foldwing](wilds.md#the-slope-that-eats-a-shadow) · [Short Sky, cinder pig](wilds.md#the-country-of-small-fires) |
 

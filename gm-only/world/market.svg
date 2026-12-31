@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+<title id="title">GM only · seventh market in 410</title>
+<desc id="desc">Spoilers. North is up. In a 120 by 90 metre yard climb from the south by six steps to centre, turn west to the kiln, north to the pens or east to a gate leading to the ferry. A flooded drain beneath the common floor of pens four and five leads to a crack in the third step. There are two overhead exits from the hidden room. Northwest goes to huts, northeast to the thorn break.</desc>
+<defs>
+ <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="none" stroke="#c9b78d" stroke-width="1.4"/></pattern>
+ <pattern id="straw" width="16" height="20" patternUnits="userSpaceOnUse"><path d="M7 3 1 18M8 13 14 8M15 19 6 9" stroke="#996e27" stroke-width="2" fill="none"/></pattern>
+ <pattern id="thorn" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M4 6l15 23 5-15 12 5m-12-5-3-8M8 18l3-10m2 15-10-2m27 9 8-6M8 32l8-12" stroke="#344e33" stroke-width="3.5" fill="none"/></pattern>
+ <g id="ring"><circle r="19" fill="#702e25" stroke="#fff6df" stroke-width="3"/></g>
+ <g id="post"><circle r="6" fill="#8b6b4c" stroke="#614733" stroke-width="2"/></g>
+ <style>
+ text{font:23px Georgia,serif;fill:#302d25}.tag{font:bold 17px Arial,sans-serif;letter-spacing:1px}.head{font:bold 37px Georgia,serif}.n{fill:white;text-anchor:middle;font:bold 20px Arial,sans-serif}.small{font:18px Arial,sans-serif}.chalk{fill:#fff0cc}.wall{fill:none;stroke-width:10;stroke:#584532;stroke-linejoin:round}.road{stroke:#ae7948;stroke-width:26;fill:none;opacity:.56}.water{stroke:#164e63;stroke-dasharray:11 7;fill:none;stroke-width:6}.hatch{stroke:#fcefcc;stroke-width:3;fill:#164e63}
+ </style>
+</defs>
+<rect width="1440" height="1000" fill="#f0e6c9"/>
+<text x="56" y="58" class="head">Mallow   /   the seventh market</text>
+<text x="1388" y="58" class="tag" text-anchor="end" fill="#7a3522">GM ONLY   ·   SETTING SPOILERS   ·   410</text>
+<path d="M50 79H1390" stroke="#734934" stroke-width="3"/>
+<rect x="80" y="160" width="960" height="720" fill="#e5d2a6"/>
+<rect x="80" y="160" width="960" height="720" fill="url(#tile)"/>
+<path d="M20 103 63 159 52 288 90 370 186 423" class="road"/>
+<path d="M898 265 982 117" class="road"/>
+<path d="M1040 560H1171" class="road"/>
+<path class="wall" d="M80 288V880H510M610 880H1040V596M1040 523V160H985M923 160H80V236"/>
+<rect x="85" y="164" width="229" height="150" fill="url(#straw)"/>
+<rect x="683" y="164" width="350" height="150" fill="#839262"/><rect x="683" y="164" width="350" height="150" fill="url(#thorn)"/>
+<path class="wall" d="M80 320h39m43 0h76m44 0h76m44 0h76m44 0h76m44 0h76m44 0h76m44 0h76m44 0h38M200 320V160M320 320V160M440 320V160M560 320V160M680 320V160M800 320V160M920 320V160"/>
+<path d="M85 162H193V241H85Z" fill="#926543" stroke="#5b4032" stroke-width="5"/>
+<text class="tag chalk" x="139" y="191" text-anchor="middle">BEAN</text><text class="tag chalk" x="139" y="216" text-anchor="middle">HOUSE</text>
+<g text-anchor="middle"><text class="tag" x="139" y="351">1</text><text class="tag" x="260" y="351">2</text><text class="tag" x="380" y="351">3</text><text class="tag" x="500" y="351">4</text><text class="tag" x="620" y="351">5</text><text class="tag" x="740" y="351">6</text><text class="tag" x="860" y="351">7</text><text class="tag" x="980" y="351">8</text></g>
+<text class="small" x="146" y="390">Straw</text><text class="small" x="342" y="260">Cow</text>
+<text class="small" x="450" y="196">Box</text><text class="small" x="580" y="196">Trough</text>
+<path d="M476 208 548 287M618 208 571 287" stroke="#5a4633" stroke-width="2"/>
+<rect x="530" y="267" width="60" height="45" fill="#c4d4ce" stroke="#1e5356" stroke-width="3" stroke-dasharray="6 4"/>
+<rect x="543" y="289" width="10" height="11" class="hatch"/><circle cx="570" cy="294" r="7" class="hatch"/>
+<path d="M561 309 514 747" class="water"/>
+<path d="M80 553H185M294 560H1040" stroke="#644833" stroke-width="7" fill="none"/>
+<path d="M80 553H185M294 560H1040" stroke="#d4a755" stroke-width="3" fill="none"/>
+<circle cx="240" cy="560" r="57" fill="#c88058" stroke="#603729" stroke-width="8"/>
+<path d="M184 561a56 56 0 0 1 112 0Z" fill="#80442a"/>
+<rect x="214" y="615" width="52" height="48" fill="#ab7055" stroke="#67382b" stroke-width="3"/>
+<path d="M208 505V447M228 505V447M208 455h20m-20 13h20m-20 13h20m-20 13h20" stroke="#6b412a" stroke-width="4"/>
+<path d="M184 560H156" stroke="#342b25" stroke-width="16"/>
+<text x="92" y="516" class="small">Flue</text><text x="236" y="458" class="small">Ladder</text>
+<text x="154" y="701" class="small">Stoke pit</text>
+<use xlink:href="#post" x="372" y="519"/><use xlink:href="#post" x="372" y="598"/><use xlink:href="#post" x="465" y="519"/><use xlink:href="#post" x="465" y="598"/><use xlink:href="#post" x="690" y="519"/><use xlink:href="#post" x="690" y="598"/><use xlink:href="#post" x="790" y="519"/><use xlink:href="#post" x="790" y="598"/>
+<text x="379" y="498" class="small">Old awning</text><text x="740" y="549" class="small">Wheel track</text>
+<rect x="512" y="560" width="96" height="320" fill="#d4b980" stroke="#624d37" stroke-width="3"/>
+<path d="M512 613H608M512 667H608M512 720H608M512 773H608M512 827H608" stroke="#674832" stroke-width="4"/>
+<path d="M537 560 514 747" class="water"/>
+<path d="M511 749H609" stroke="#403f32" stroke-width="12"/>
+<text x="626" y="753" class="small">Third step</text>
+<path d="M87 881H510V899H610V881H1040V964H87Z" fill="#306374"/>
+<path d="M78 879Q247 841 330 863T510 879M611 880Q801 850 1038 877" stroke="#306374" stroke-width="8" fill="none"/>
+<text class="chalk" x="372" y="938">←   Olt running west</text>
+<path d="M653 910c76 30 93-69 10-32q-36 16-8 28" fill="none" stroke="#fdf1cd" stroke-width="3"/>
+<text class="small chalk" x="725" y="917">Eddy</text>
+<path d="M1039 513V604M1105 520V604" stroke="#85432d" stroke-width="11"/>
+<path d="M1076 505H1138V545H1076Z" fill="#b07949" stroke="#54402f" stroke-width="3"/>
+<text class="small" x="1063" y="484">Hut</text>
+<use xlink:href="#ring" x="563" y="845"/><text class="n" x="563" y="852">1</text>
+<use xlink:href="#ring" x="560" y="560"/><text class="n" x="560" y="567">2</text>
+<use xlink:href="#ring" x="240" y="560"/><text class="n" x="240" y="567">3</text>
+<use xlink:href="#ring" x="400" y="198"/><text class="n" x="400" y="205">4</text>
+<use xlink:href="#ring" x="560" y="240"/><text class="n" x="560" y="247">5</text>
+<use xlink:href="#ring" x="1040" y="560"/><text class="n" x="1040" y="567">6</text>
+<text x="76" y="130" class="tag">↖ TO TACK BY THE HUTS</text><text class="tag" x="756" y="129">THORN BREAK ↗</text>
+<text class="tag" x="1100" y="137">N</text><path d="m1109 149-14 55 14-12 14 12Z" fill="#763b24"/>
+<text x="1186" y="145" class="tag">THE YARD</text>
+<g class="small">
+<text x="1186" y="199">1   Six steps</text>
+<text x="1186" y="236">2   Centre</text>
+<text x="1186" y="273">3   Kiln</text>
+<text x="1186" y="310">4   Eight pens</text>
+<text x="1186" y="347">5   Buried room</text>
+<text x="1186" y="384">6   Cattle gate</text>
+<text x="1186" y="531">Ferry and village</text>
+<text x="1186" y="567">300 m east →</text>
+</g>
+<path d="M1180 650H1372" class="water"/>
+<text x="1186" y="683" class="small">Drain below floor</text>
+<text x="1186" y="734" class="small">At high water</text><text x="1186" y="762" class="small">lose the lower</text><text x="1186" y="790" class="small">three to five steps.</text>
+<path d="M1184 886H1344M1184 878V894M1264 878V894M1344 878V894" stroke="#584532" stroke-width="4"/>
+<text class="small" x="1180" y="920">0</text><text class="small" x="1255" y="920">10</text><text class="small" x="1332" y="920">20 m</text>
+</svg>
