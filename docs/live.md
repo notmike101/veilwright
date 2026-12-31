@@ -1,6 +1,6 @@
-# First in-session rule · static validation only
+# First in-session rule · compiled in GM preparation
 
-The [Osiris goal](../story/VeilwrightProbe.txt) is a test of the native game event path. It has passed a static check with Definitive Edition story definitions. It has **never been observed on a player client**. There is no built add-on, live feed to Node, client acknowledgment or verified reconnect behavior yet.
+The [Osiris goal](../story/VeilwrightProbe.txt) and [GM-only metadata](../story/meta.lsx) build into a two-file add-on. DOS2 Definitive Edition accepted it in **Prepare Campaign** and compiled the goal. **No player has received the test message yet.** There is no live feed to Node, client acknowledgment or verified reconnect behavior.
 
 ## What should happen
 
@@ -22,22 +22,46 @@ The marker records an **attempt**. A disconnect between marking and display coul
 Use PowerShell 7.3 or later, a licensed local DE installation and the verified [LSLib 1.20.4 archive](probe.md#capture-a-local-fixture). Point the second argument at the directory containing both Divine.exe and StoryCompiler.exe. From the project root run
 
 ```powershell
-./test/story.ps1 -DataPath 'C:\path\to\game\DefEd\Data' -ToolsPath '.local\tools\Packed\Tools'
+./test/story.ps1 -DataPath 'C:\path\to\game\DefEd\Data' -ToolsPath '.local\tools\Packed\Tools' -Package
 ```
 
-The script operates in a new ignored `.local/story-*` directory each time. It reads only the selected local packages and extracts the story inputs and module metadata needed by the compiler. The temporary marker for the loose probe module exists solely for discovery. Do not install it. The original game, profiles and saves are never written. Keep that entire work directory private.
+The script creates a fresh ignored `.local/story-*` directory. It extracts selected story inputs and metadata from local Shared and GameMaster packages. Keep that entire directory private. The script never writes to game, profile or save directories.
 
 The check uses `--no-packages --check-only --json` with Shared, GameMaster and VeilwrightProbe. It first removes the recipient from a temporary copy. Compiler exit code 3 and a diagnostic naming the one-argument notification prove the compiler actually examined the probe. The script then restores the authored goal and requires exit code zero with no diagnostics. Run this outside hosted CI because private game data must stay local.
+
+With `-Package`, the last output line gives the local PAK path after the script verifies its complete file list and compares both extracted files against the sources with SHA-256. Omitting the switch stops after static validation. The package contains only `meta.lsx` and the raw goal under the add-on folder. No stock scripts, compiled story, character data or saves enter the package.
+
+Divine 1.20.4 reported success for an empty 44-byte package when its input directory was under `.local`. The script stages only the two original files in an ignored `probe-stage-*` directory outside that tree and moves it back afterward. If the checkout itself sits under a hidden directory and the listing check fails, retry from a regular directory. Never deploy an unchecked output.
 
 ### Observations on DE 3.6.117.3735
 
 - GameMaster alone lacked Shared definitions. The combination of Shared and GameMaster passed a stock baseline check.
 - The probe passed with zero diagnostics. The variant without a recipient failed with W26 and E25 for the unrecognized one-argument form.
-- A separate attempt to emit a binary with this LSLib release failed in `StoryWriter.Write` with a null reference. The unchanged stock combination failed at the same step. Both left incomplete 326-byte files. They must never be installed. The check script only validates inputs.
-- The Steam library offered **The Divinity Engine 2** and listed the free **Divinity Engine 2 Data** DLC as uninstalled. The [official setup](https://docs.larian.com/Setup:_Editor_Steam) and [disk estimates](integration.md#build-a-disposable-room) cover the creator tools.
-- A local-only network boundary could not be established for the initial test. No lobby was opened. No external players were contacted.
+- A separate attempt to emit a binary with LSLib failed in `StoryWriter.Write` with a null reference. The unchanged stock combination failed at the same step. Both left incomplete 326-byte files. Never install these. [Larian explains runtime add-on compilation](https://forums.larian.com/ubbthreads.php?Number=622521&ubb=showflat). This probe uses only existing definitions and lets DOS2 perform that step.
+- Two early packages were absent from the GM Add-ons list. A version header alone did not resolve this. The working metadata uses the DE field set, resource version 3.6.3.1 and publish version 909321303 corresponding to the installed DE editor. Those changes were tested together. Keep the target restricted to GM.
+- The verified package was 1,338 bytes. Both native snapshots contained the same dependency UUID, folder, name and version after creation and again after exit. The generated story contained the authored rule and message. The game logged zero errors and zero warnings and produced a 1,550,877-byte story binary. File sizes are observations for this build, not acceptance criteria.
+- The test ended with the package and test campaign archived privately. All 11 backed-up configuration and profile files matched both original copies by hash. All 178 pre-existing campaign files matched the size and modification-time inventory.
 
-## Build through the official editor
+## Verify native compilation
+
+1. With the game closed, back up the DE profile, graphics settings, campaigns and current mod inventory. Use a disposable profile or an already backed-up test environment. In the Windows Documents known folder locate `Larian Studios\Divinity Original Sin 2 Definitive Edition`. Never assume Documents lives at the default path.
+2. Copy only the verified PAK into that directory's `Mods` folder. Stop on a name or module collision. Record its SHA-256. Start the game and choose **Game Master → Prepare Campaign → Create New Campaign → Add-ons**. Check **Veilwright GM Probe** for this new campaign only. Leave ordinary game mods unchanged. Create the campaign and wait for the map workspace.
+3. While preparation is open, copy the newly generated `Temp\Story` directory into a fresh private `.local/capture/Story`. Confirm its timestamps belong to this run. DOS2 cleared those files on exit here. Copy the new campaign's `GMCampaigns\<new folder>\meta.lsf` to `.local/capture/campaign.lsf` and the matching `PlayerProfiles\<test profile>\GMActiveCampaignSession\meta.lsf` to `.local/capture/active.lsf`. Capture both at the same point before modifying the scene. Keep the original files untouched.
+4. Run the following command against these detached copies.
+
+```powershell
+./test/preparation.ps1 -CapturePath '.local/capture' -ToolsPath '.local/tools/Packed/Tools'
+```
+
+The check requires byte-identical metadata snapshots, one matching dependency, the same goal body in the generated story, a clean compiler summary with the probe present and a nonempty output at least as new as the generated source. A changed event ID and a ten-error summary were each rejected on altered copies. The test does not execute the binary or observe an adventurer. An old matching capture can still pass, so check capture time separately.
+
+5. Exit the game normally. Verify the saved dependency again using fresh copies of both metadata files. Archive only the new campaign and its matching test session. Remove only the test package after comparing its hash. Restore temporarily changed profile files from backups with the game closed. If any unrelated file changed, preserve both versions and investigate first.
+
+## Isolate before hosting
+
+[Larian's local example](https://forums.larian.com/ubbthreads.php?Number=665433&ubb=showflat) enables LAN for a second instance. Direct connection also supports an IP or server ID. Neither a loopback destination nor a hidden online listing proves that a host accepts only local clients. No verified local-only listener or password-only GM setup was available for this run. No lobby was opened, no network rules were changed and no players were contacted. Use a genuinely isolated environment before following the live checklist.
+
+## Alternative build through the official editor
 
 1. Enable the official data DLC and install the tool through Steam once approved. Launch its Definitive Edition variant, verify the data path, and back up the new project separately. Keep the installed game and existing player saves intact.
 2. Create a new [GM-targeted add-on](https://docs.larian.com/Working_with_projects). Create an active top-level story goal. Use the source file's initialization, knowledge base and exit sections in their corresponding editor sections. Avoid duplicating the raw file wrapper. Generate definitions and build the story in the DE editor. Treat errors or missing symbols as a failed build.

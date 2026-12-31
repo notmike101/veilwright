@@ -26,8 +26,10 @@
 /test/*
 !/test/*.mjs
 !/test/story.ps1
+!/test/preparation.ps1
 !/story/
 /story/*
 !/story/VeilwrightProbe.txt
+!/story/meta.lsx
 /gm-only/*
 !/gm-only/*.md

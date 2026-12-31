@@ -6,7 +6,7 @@ An experimental local Game Master for two people playing **Divinity: Original Si
 
 This works in **Prepare Campaign**. Live player events, automatic delivery during play and multiplayer saves remain untested. No playable campaign or installer is included. Players can stay on this page and in [the player guide](docs/players.md). The `gm-only/` directory is public and reserved for spoilers.
 
-**Live integration progress.** A [native Osiris rule](docs/live.md) for a player-triggered notification now passes a static check against the installed DE story definitions. A deliberately untargeted variant fails. Building a usable package and confirming delivery in a local session remain open.
+**Native scripting milestone.** DOS2 listed our [GM-only add-on](docs/live.md), attached it to a fresh preparation campaign and compiled the notification rule with zero errors and zero warnings. The next test requires an isolated host and adventurer to confirm the player actually sees the response.
 
 ## Try it in under a minute
 
@@ -35,7 +35,7 @@ This original tabletop model is a [test image for the GM overview](docs/integrat
 | Reply without spending hosted tokens | Default offline rules. Optional model selects one of two hints |
 | Generate speech without a microphone | Separate Windows WAV test, local file only |
 | Prepare and reload a GM scene | Verified on DE 3.6.117.3735 with a stock level and the [detached file probe](docs/probe.md) |
-| Check native event and addressed notification signatures | Tested with the [local story check](docs/live.md#repeat-the-static-check). No live delivery yet |
+| Package and compile a native event rule | [Verified in Prepare Campaign](docs/live.md#verify-native-compilation). No live delivery yet |
 | Observe players in DOS2, run encounters, deliver audio on another client, resume a native save | Integration work remains |
 
 ## Read next
