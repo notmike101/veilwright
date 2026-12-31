@@ -32,8 +32,10 @@ def check():
     line = f"{number} {color} blocks. Please check the box."
     a = dict(id=key, voice="a", text=line)
     b = dict(a, id=key + ".b", voice="b")
-    unknown = dict(b, id=key + ".c", text="Please check the zzzzzzz.")
-    bad = [dict(a, id="../bad"), dict(a, voice="c"), dict(a, text="a" * 161),
+    c = dict(a, id=key + ".c", voice="c")
+    d = dict(a, id=key + ".d", voice="d")
+    unknown = dict(b, id=key + ".unknown", text="Please check the zzzzzzz.")
+    bad = [dict(a, id="../bad"), dict(a, voice="e"), dict(a, text="a" * 161),
            dict(a, text="a\nb"), []]
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         event = json.dumps(dict(seq=1, day=1, actor="p1", action="inspect"))
@@ -44,12 +46,12 @@ def check():
         assert decision["cue"] == "inspect" and replay["duplicate"] and "text" not in replay
         gm = dict(a, id=key + ".p1.1", text=decision["text"])
     start = time.perf_counter()
-    rows = run([a, b, a, dict(a, voice="b"), unknown, gm, *bad])
+    rows = run([a, b, c, d, gm, a, dict(a, voice="b"), unknown, *bad])
     statuses = [row["status"] for row in rows]
-    assert statuses == ["ready", "ready", "duplicate", "conflict", "subtitle", "ready"] + ["invalid"] * len(bad), statuses
-    assert rows[4] == dict(id=unknown["id"], text=unknown["text"], status="subtitle")
+    assert statuses == ["ready"] * 5 + ["duplicate", "conflict", "subtitle"] + ["invalid"] * len(bad), statuses
+    assert rows[7] == dict(id=unknown["id"], text=unknown["text"], status="subtitle")
     clips = []
-    for request, reply in zip([a, b, gm], [rows[0], rows[1], rows[5]]):
+    for request, reply in zip([a, b, c, d, gm], rows[:5], strict=True):
         assert request["text"] == reply["text"]
         name = hashlib.sha256(request["id"].encode()).hexdigest() + ".wav"
         assert reply["file"] == name
@@ -58,9 +60,9 @@ def check():
             assert (audio.getnchannels(), audio.getsampwidth(), audio.getframerate()) == (1, 2, 24000)
             clips.append(audio.readframes(audio.getnframes()))
         path.unlink()
-    assert all(clips) and clips[0] != clips[1]
-    print(f"Two voices, validation and subtitle fallback passed in {time.perf_counter()-start:.2f}s.")
-    assert [r["status"] for r in run([a, b, unknown])] == ["duplicate"] * 3
+    assert all(clips) and len(set(clips[:4])) == 4
+    print(f"Four voices, validation and subtitle fallback passed in {time.perf_counter()-start:.2f}s.")
+    assert [r["status"] for r in run([a, b, c, d, unknown])] == ["duplicate"] * 5
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         isolated = shutil.copyfile(SOURCE, Path(folder) / SOURCE.name)
         assert run([a], isolated) == [dict(id=key, text=line, status="subtitle")]

@@ -10,7 +10,9 @@ After [preparing the bridge](bridge.md#live-acceptance-procedure-and-recovery) a
 
 The worker derives a cue ID from the fresh generation, asks the local speech process to render one of two fixed diagnostic sentences, checks the response and expected filename, validates mono 24 kHz 16-bit PCM and plays it at one tenth amplitude through Windows. The speech process has a ten-second limit. Missing receipts, stale IDs and invalid audio leave the subtitle in place. Generated audio and the receipt database stay in the private voice directory. The silent regression test substitutes the sound device and checks attenuation, mismatched text and truncated audio.
 
-One [live run](bridge.md#two-adventurers) reached the playback return on a shared desktop. There was no microphone, listening verification, external transmission, separate device test or free-form speech generation. A successful Windows call cannot prove who heard it. That version used a party-visible notification. The replacement caption route has only been tested offline.
+One [live run](bridge.md#two-adventurers) reached the playback return on a shared desktop. There was no microphone, listening verification, external transmission, separate device test or free-form speech generation. A successful Windows call cannot prove who heard it. That version used a party-visible notification. The replacement path [timed out before dispatch](bridge.md#silent-rejoin-trial) in three silent live attempts. Keep voice playback off for private events.
+
+In a separate offline test the speech CLI rendered the same freshly constructed sentence in four presets and a fifth clip from an offline GM event. All four versions had distinct samples. Synthesis and validation together took 7.20 seconds for that batch. A stalled worker fell back to text in 4.20 seconds. In short auditions with a preloaded CPU worker, eight lines took 0.739–1.241 seconds each. Cold starts sometimes exceeded four seconds. Start the worker before a performance and retain the subtitle fallback. These results do not measure in-game delivery or guarantee that a listener can identify each character.
 
 ## Measurements
 
@@ -95,7 +97,7 @@ Run `& $py speech.py` with a trusted local producer writing one small JSON objec
 | Field | Required value |
 | --- | --- |
 | `id` | Unique lowercase ASCII cue key using letters, digits, hyphens and periods, 1–80 characters. Include campaign generation, recipient and sequence. No personal identifiers |
-| `voice` | `a` for Kokoro speaker 3 or `b` for 13. Bind a preset to each fictional speaker |
+| `voice` | Kokoro presets `a` (3), `b` (13), `c` (6) and `d` (17). Keep the same preset per fictional speaker. The two-engine comparison still uses the original pair. |
 | `text` | Approved single printable subtitle, 1–160 characters. Speech currently accepts simple English words, single spaces and basic sentence punctuation. Unrecognized names, contractions and digits retain text only |
 
 Responses are line-delimited JSON. A `ready` response contains the original text, ID and a hash-based WAV basename under `.local/voice`. Only consume the file after receiving that response. Use a trusted path under the same root. A `subtitle` response carries the full text when synthesis is unavailable or the worker exceeds four seconds. A `duplicate` or `conflict` carries only the ID and status. An `invalid` record has no accepted ID. Treat storage failures, malformed responses or process exit as subtitle-only. Ignore stale results after stop or scene change.

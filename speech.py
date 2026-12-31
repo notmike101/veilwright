@@ -10,9 +10,10 @@ import time
 import wave
 
 ROOT = Path(__file__).resolve().parent / ".local" / "voice"
+VOICES = {"a": 3, "b": 13, "c": 6, "d": 17}
 MODELS = {
     "kitten": ("kitten-nano-en-v0_8-int8", "model.int8.onnx", (0, 1)),
-    "kokoro": ("kokoro-multi-lang-v1_0", "model.onnx", (3, 13)),
+    "kokoro": ("kokoro-multi-lang-v1_0", "model.onnx", (VOICES["a"], VOICES["b"])),
 }
 
 
@@ -98,10 +99,10 @@ def main():
                 cue, voice, text = request["id"], request["voice"], request["text"]
                 if (set(request) != {"id", "voice", "text"} or not isinstance(cue, str)
                         or not re.fullmatch("[a-z0-9.-]{1,80}", cue)
-                        or voice not in ("a", "b") or not isinstance(text, str)
+                        or voice not in VOICES or not isinstance(text, str)
                         or not 1 <= len(text) <= 160 or not text.isprintable() or not text.strip()):
                     raise ValueError
-                sid = MODELS["kokoro"][2][0 if voice == "a" else 1]
+                sid = VOICES[voice]
                 status = reserve(db, cue, sid, text)
             except (ValueError, KeyError, TypeError, RecursionError):
                 print('{"status":"invalid"}', flush=True)
