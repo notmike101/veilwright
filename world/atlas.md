@@ -26,27 +26,27 @@ On the old [inner chart](orvel.svg) the red road ends at the outer harbour. The 
 | Usk to Reed Parliament by sea | 730 km | Eight to eleven days north, seven to ten back. The shortest course passes well offshore of the Hesh log booms |
 | Venn outer ramp to Mavi | 360 km | Three to five days by cutter. The last bar requires a sounding on arrival. A west wind can pin the return against the outer rocks another two days |
 | Usk to Mavi across the open Mere | 680 km | Six to nine days southwest, nine to fourteen back in summer. No compulsory stop on the western arm |
-| Mavi to Sile via Enno, Vaia and Pearhook | 160 + 175 + 265 + 180 km | Fourteen days trading west, allow three weeks back. A fast through ship from Venn can make Sile in two weeks total. [Water and landfalls](islands.md) |
+| Mavi to Sile via Enno, Vaia and Pearhook | 160 + 175 + 265 + 180 km | Fourteen days trading west, allow three weeks back. A fast through ship from Venn can make Sile in two weeks total. [Mavi approach](roads.md#south-across-the-mere) |
 
 ### The long ways round
 
 | Road or river | Legs in km | What the through figure buys |
 | --- | --- | --- |
-| [Grain and glass](uplands.md#the-way-up) | Venn → 95 Cress Gate → 290 Harrow Court → 72 White Fold → 432 Danel → 162 Black Pass → 189 Keret → 78 Elef | To Harrow 17 walking days or seven by relay. To Keret 1,240 km in 45–60 days or 20–26 by letter post. Add three walking days to Elef. A passenger with baggage loses the upper relay at the saddle |
-| [Beyond the divide](forest.md#the-other-river) | Elef → 46 Short Sky → 82 Steps → 156 Rill → 264 Soot → 420 Mouths | The first 548 km take fifteen days west or twenty-eight back. To reach Soot from Venn allow 63–78 moving days plus transfers. No royal post west of Elef |
-| [Up to the polar coast](north.md#across-the-pleats) | Reed Parliament → 96 Orra → 312 Peth Mill → 288 Three Sisters → 184 Orn head → 600 Naul | 1,480 km in 70–95 moving days north. In reverse allow 40–55 up the Orn, 15–20 over the ice, 16–21 back to Peth and 10–14 downriver. Leave before the summer solstice or plan on a winter en route |
-| [Along the bank](north.md#eight-towns-on-two-rivers) | Reed Parliament → 53 Ulen → 61 Sove → 46 Dath | 160 km in seven days on the dyke. Its old hundred miles are road miles. A breach sends walkers inland or into a boat |
+| [Grain and glass](roads.md#on-the-western-road) | Venn → 95 Cress Gate → 290 Harrow Court → 72 White Fold → 432 Danel → 162 Black Pass → 189 Keret → 78 Elef | To Harrow 17 walking days or seven by relay. To Keret 1,240 km in 45–60 days or 20–26 by letter post. Add three walking days to Elef. A passenger with baggage loses the upper relay at the saddle |
+| [Beyond the divide](routes.svg) | Elef → 46 Short Sky → 82 Steps → 156 Rill → 264 Soot → 420 Mouths | The first 548 km take fifteen days west or twenty-eight back. To reach Soot from Venn allow 63–78 moving days plus transfers. No royal post west of Elef |
+| [Up to the polar coast](routes.svg) | Reed Parliament → 96 Orra → 312 Peth Mill → 288 Three Sisters → 184 Orn head → 600 Naul | 1,480 km in 70–95 moving days north. In reverse allow 40–55 up the Orn, 15–20 over the ice, 16–21 back to Peth and 10–14 downriver. Leave before the summer solstice or plan on a winter en route |
+| [Along the bank](roads.md#north-through-the-reeds) | Reed Parliament → 53 Ulen → 61 Sove → 46 Dath | 160 km in seven days on the dyke. Its old hundred miles are road miles. A breach sends walkers inland or into a boat |
 | The eastern winter road | Pela → 42 Ossen → 274 Last Pump → 216 Colt Fair → 192 Hesh Ferry → 86 Dath → 160 Reed Parliament | 970 km. In fair weather allow 2, 12, 10, 8, 4 and 7 days respectively on foot. Winter sledge and cart take 48–65 moving days, 26–34 for a paid letter in relays. A floating ice jam stops everyone at the Hesh |
 
 ### The empty stretch on the chart
 
-The eastern road beyond Ossen is a string of sovereignties about as wide as a water trough. At **Last Pump** a Sair rider has to leave the blue sash on a peg. The old spear villages pool their young stock at **Colt Fair** for the entire winter, sending one outrider per twenty animals. Herding is open to any rider willing to sleep under the same hide as a sick foal. A rider who wins a season's right to breed a fine stallion may be several villages richer by spring. The chief of the outriders, **Lune Halfhand**, intends to take a salt payment for next winter's foals. The mothers' owners have already promised them to the timber crews for oats.
+The eastern road beyond Ossen is a string of sovereignties about as wide as a water trough. At **Last Pump** a Sair rider has to leave the blue sash on a peg. The old spear villages pool their young stock at **Colt Fair** for the entire winter, sending one outrider per twenty animals. Herding is open to any rider willing to sleep under the same hide as a sick foal. A rider who wins a season's right to breed a fine stallion may be several villages richer by spring. Riders introduce their chief, Lune Halfhand, by name before naming their own village.
 
 **Hesh Ferry** sits at the foot of white rapids in a cedar gorge. Three boat republics share the ferries. Upriver **Dun** controls the release of timber, **Seff** owns the rope walks on both banks and **Ivo** builds the broad boats that can carry a team standing side by side. Adult crew who helped launch the spring boats choose each town's two steers. Four steers can shut the crossing to soldiers. The last time they tried, in 384, the war with Leth ended with the archers still on the eastern bluff. The archers have married locally and collect a small fee from every team led through their garden.
 
 Come down the track from the south and the longhouse on your right rents a bunk for two wakes. Straight ahead a low bell calls a boat from Ivo. The red shed on the left treats sores on the backs of animals and sells tallow by the spoon. Behind it, a hundred paces up a cut, the foot bridge hangs above the booms. A person carrying no more than their own pack can cross there for the price of a song in a language the keeper has never heard. She speaks six. The bridge vibrates like a harp when Dun lets the great logs go. The keeper closes the gate at the first note.
 
-In summer 410 a dozen mares arrived from the fair without foals. The oats have been eaten. Seff wants to keep the mares against future deliveries. Ivo needs them to turn the capstan in winter. Dun has begun cutting logs to the exact length of the ferry. By first frost a floating horse pen will be sitting midstream, and whoever feeds the animals will be able to take tolls on both sides. In a hard freeze the people of Dath can simply walk out to it.
+I paid with a lullaby. Halfway across I heard her singing the second verse. She told me on the way back that she had learned it as a child, but liked my tune better.
 
 ## The nine hands of White Spit
 

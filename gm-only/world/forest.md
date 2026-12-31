@@ -2,7 +2,7 @@
 
 *Referee gazetteer · West of Issel · The Olt basin and the houses of the Hinge · Year 410*
 
-[Route atlas](atlas.md) · [The road to Elef](uplands.md) · [Hands and wonders](wonders.md)
+[Route atlas](../../world/atlas.md) · [The road to Elef](uplands.md) · [Hands and wonders](../../world/wonders.md)
 
 The children of the western forest play a chasing game with their hands tied in the sleeves of their coats. One of them stands on a stump, flaps mightily and shouts the name of a tree. The others scatter. The winner has to find a seed of that tree and get it into the caller's mouth.
 

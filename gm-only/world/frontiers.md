@@ -1,8 +1,8 @@
 # Five journeys in Orvel
 
-*A travelling collection of independent adventures · Table Year 410, summer quarter*
+*GM only · A travelling collection of independent adventures · Table Year 410, summer quarter*
 
-[Across the Istra Sound](README.md) · [The road book](roads.md) · [People and speech](people.md) · [The short history](history.md)
+[Across the Istra Sound](../../world/README.md) · [Referee guide](README.md) · [The road book](../../world/roads.md) · [People and speech](../../world/people.md) · [The short history](../../world/history.md)
 
 Begin in any of the five regions. Give each traveller a living to earn there, someone they can ask for a favour and one reason to turn that person down. Every offer also works for strangers. All five can be refused.
 

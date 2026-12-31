@@ -40,7 +40,7 @@ The winter after three candidates for the grain crown led the same herd up three
 
 The **Fold Charter** gives the first living child the first claim to present the returning herd. The sovereign can commit the keys to a different keeper for the duration of a danger in the hearing of two officers. The spring owners, the mill lords and the Axle Houses each raise a staff at the return fair. Three staffs confer the crown. Two appoint a keeper through the next return. With fewer, each bank keeps its own stores and only the road rents must still be paid in common. No one has ever persuaded both banks to accept a transcript of a staff raised somewhere else.
 
-In 184, during a long minority, the electors gave the rents to a named and christened ferry, served by three adult keepers who could draw only for repairs and fodder. The practice survives in the charter phrase “whoever bears them home”. Today Adra's spring owners have the keys, Belen's mills have the ferry crews, and the axle families can require both to come to the same narrow place with the herd. The twins' uncertain birth order matters to the first presentation. Their father's instructions could settle the winter command. Neither could compel all three staffs to rise.
+In 184, during a long minority, the electors gave the rents to a named and christened ferry, served by three adult keepers who could draw only for repairs and fodder. The practice survives in the charter phrase “whoever bears them home”. A copy of the charter hangs at the return fair. Children trying to read it have to stand behind the adults arguing over the words.
 
 ### Years 75–94 · The ash crossings
 
