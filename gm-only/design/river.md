@@ -57,7 +57,7 @@ The benefit and the timber have always travelled together. Timber pays for the n
 
 ## Put the place on its feet
 
-Read [the regional survey](../../world/forest.md#a-day-in-soot). The town, bridge, birds, laws, inn, theatre and votes belong to that survey. The inlet, stage, tow, new households and local weather below are additions for this campaign. The deep route to Rill still takes twelve days upstream. All three days of the adventure fit inside a short reach of one town.
+Read [the regional survey](../world/forest.md#a-day-in-soot). The town, bridge, birds, laws, inn, theatre and votes belong to that survey. The inlet, stage, tow, new households and local weather below are additions for this campaign. The deep route to Rill still takes twelve days upstream. All three days of the adventure fit inside a short reach of one town.
 
 ```text
                                NORTH

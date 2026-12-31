@@ -46,7 +46,7 @@ A bathhouse keeper in Pela has learned to walk across her flooded cellar with a 
 
 For an unfamiliar local working, establish the habit, the thing carrying it and where the strain goes. Try it twice with one change. Turning a signal round usually requires a different craft. A listener who can hear a sail tighten cannot tell it to turn a ship. The carrier can wear out while the operator is still strong. A failed working often does exactly what it did yesterday in a place where that is now a disaster.
 
-A traveller may possess an art outside this account. Let its actual reach stand. A person who can cross an ocean in a step can carry the news in a step. To replace the packet fleet they would also have to carry its barrels, call at each little harbour and be persuaded to come back next week. The first people in the queue will be trying to get word to somebody they love.
+When someone at the pump says a traveller can cross an ocean in a single step, a packet master always asks the same three questions. How many barrels can they take? Will they call at the little harbours? Can we count on them next week?
 
 ## The body you bring
 

@@ -6,7 +6,7 @@
 
 Start on a job. Offer a good sightline from a place with no controls and a bad sightline from a place with a useful handle. Ask who is standing where. Let the answer change who sees a risk first and who can immediately do something about it. Do not make the same player pull levers all weekend.
 
-The pair can bring existing characters. For a quick rehearsal give each a craft they can teach, a thing they will never sell, a useful object and one minor wonder with a carrier, cost and limit. A borrowed handcart and a reliable friend are as welcome as a spell. Ask each to choose a different craft. Permit overlap if the players want to disagree like experts. Give each eight locally punched wakes and a bed already paid through the last morning if they want a cash start. [Local money and rooms](../../world/forest.md#a-day-in-soot) matter. A handful of visitors' coins cannot buy a timber fleet.
+The pair can bring existing characters. For a quick rehearsal give each a craft they can teach, a thing they will never sell, a useful object and one minor wonder with a carrier, cost and limit. A borrowed handcart and a reliable friend are as welcome as a spell. Ask each to choose a different craft. Permit overlap if the players want to disagree like experts. Give each eight locally punched wakes and a bed already paid through the last morning if they want a cash start. [Local money and rooms](../world/forest.md#a-day-in-soot) matter. A handful of visitors' coins cannot buy a timber fleet.
 
 A character who knows stagecraft can read the wear on a lifting shoe. A fisher can see where a cold back eddy ends. A guest who understands no Upper Olti can still stand at a blind post, put both hands on a rope and prove what cannot be seen. Tell a player the ordinary things their character would know. Hearing a local expression for the first time is a chance to ask someone, never an examination of the sourcebook.
 
@@ -53,7 +53,7 @@ When the pair splits, take a meaningful move from each before returning to the f
 | Use flight, teleportation or extraordinary strength | Cross the obstacle and mark exactly who or what came too | A body crosses. Does the baggage, a second person or the load? If yes, cross those things off too. Go straight to the bargain that remains |
 | Take the tow apart on day two | The severed load cannot later arrive intact | Handle the moving pieces now. Tomorrow the water will rise against a town with a salvage dispute and a lost wage packet. Replace impact scenes with relief, a search or reserve work |
 | Ignore the past but protect people | No confession is required for the engineering solution | At dusk someone still has to decide what can be told about today. Let the old play continue uncorrected if nobody objects |
-| Leave the reach entirely | Establish a route from [the Olt table](../../world/forest.md#the-other-river), a supplier and a departure time | Run a parting scene and the unattended calendar. If the pair wants another adventure instead, end this one early. Their next letter has to travel too |
+| Leave the reach entirely | Establish a route from [the Olt table](../world/forest.md#the-other-river), a supplier and a departure time | Run a parting scene and the unattended calendar. If the pair wants another adventure instead, end this one early. Their next letter has to travel too |
 
 ### Off the written map
 

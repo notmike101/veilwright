@@ -8,7 +8,7 @@ Use B01–04 for the old accident, B05–08 for tomorrow's work and B09–12 for
 
 Budget 160 active minutes per group. Parts take the listed minutes in order. The combat budgets allow for one confrontation apiece. On a peaceful route offer the associated practical job in that slot. If declined, bank the time saved. A quick yes earns its full effect. Intercut the two visitors after a consequential action. One exchange allows each a move between neighbouring places and a substantial action, then the advertised opposition moves. Explain a risk before committing anyone. B13 and B14 each offer 40 more minutes outside the 480. Cut on success, withdrawal or a changed problem. Count no walking time, waits, breaks or simultaneous work twice.
 
-A person in these pages speaks only if alive, willing, present and informed. A missing worker leaves a vacant job. Ask who can actually do it. No successor inherits a confidence. Preserve any genuine return from death with its injury and its owner's right to decline questions. The [forest account](../../world/forest.md) governs the crossings. Use [Hands and wonders](../../world/wonders.md) when an unfamiliar art enters play.
+A person in these pages speaks only if alive, willing, present and informed. A missing worker leaves a vacant job. Ask who can actually do it. No successor inherits a confidence. Preserve any genuine return from death with its injury and its owner's right to decline questions. The [forest account](../world/forest.md) governs the crossings. Use [Hands and wonders](../../world/wonders.md) when an unfamiliar art enters play.
 
 ## B01 | Eggs for the understudy
 `social 10 / field 15 / puzzle 10`

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "level": "VW_TEST_A",
+      "actors": {"observer": "00000000-0000-4000-8000-000000000001"},
+      "items": {
+        "control_a": "00000000-0000-4000-8000-000000000002",
+        "control_b": "00000000-0000-4000-8000-000000000003"
+      },
+      "quests": [
+        {
+          "id": "contact",
+          "requires": {},
+          "triggers": [
+            {"id": "detect", "event": "see", "target": "observer", "outcome": "present"}
+          ]
+        },
+        {
+          "id": "select",
+          "requires": {"contact": "*"},
+          "triggers": [
+            {"id": "alpha", "event": "use", "target": "control_a", "outcome": "left"},
+            {"id": "beta", "event": "use", "target": "control_b", "outcome": "right"}
+          ]
+        }
+      ]
+    },
+    {
+      "level": "VW_TEST_B",
+      "actors": {},
+      "items": {
+        "station_a": "00000000-0000-4000-8000-000000000004",
+        "station_b": "00000000-0000-4000-8000-000000000005",
+        "finish": "00000000-0000-4000-8000-000000000006"
+      },
+      "quests": [
+        {
+          "id": "deliver",
+          "requires": {"select": "left"},
+          "triggers": [
+            {"id": "place", "event": "use", "target": "station_a", "outcome": "used"}
+          ]
+        },
+        {
+          "id": "release",
+          "requires": {"select": "right"},
+          "triggers": [
+            {"id": "press", "event": "use", "target": "station_b", "outcome": "used"}
+          ]
+        },
+        {
+          "id": "return",
+          "requires": {"select": "*"},
+          "triggers": [
+            {"id": "end", "event": "use", "target": "finish", "outcome": "closed"}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ A kiln family brought a copy of the painting upriver on the inside of a travelli
 
 His throat plate has set hard. These days he sings very high. His daughter **Bess Heel** has secretly hired a bass to stand behind him for the dance. He knows. He has been wondering all week what could get him out of it without hurting her. At breakfast an actual calf comes wheeling through the dancers' legs.
 
-The [old herds and their very different histories](../../world/forest.md#how-people-got-here) belong to the region. The dance, household and orchard belong to this story. [Ulli's change of range](../../world/wonders.md#the-body-you-bring) is ordinary. His new voice can do something quite lovely if he wants to use it. Never offer to cure him.
+The [old herds and their very different histories](../world/forest.md#how-people-got-here) belong to the region. The dance, household and orchard belong to this story. [Ulli's change of range](../../world/wonders.md#the-body-you-bring) is ordinary. His new voice can do something quite lovely if he wants to use it. Never offer to cure him.
 
 ### Find the orchard
 

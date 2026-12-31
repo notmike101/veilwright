@@ -2,7 +2,7 @@
 
 ## JavaScript checks
 
-Use Node 24.22.1 and npm. From the repository root run
+Use Node 24.22.1, npm and Python 3.12 as `python` on PATH with assertions enabled. From the repository root run
 
 ```sh
 npm ci --ignore-scripts
@@ -13,7 +13,7 @@ The lockfile pins the development tools. Both `@notmike101/eslint-config-js` and
 
 ESLint 9.39.5 satisfies the shared presets and the declared peer range of eslint-plugin-import 2.32.0. npm marks this ESLint version unsupported. Recheck that plugin's peer range before upgrading the set. The runtime itself uses only Node built-ins.
 
-The read-only GitHub Actions job runs lint and the synthetic rehearsal on pushes and pull requests. It never needs game data, player inputs or a live inference service. The [native regression test](probe.md#verify-the-native-save) runs separately with private, locally captured files. A green CI run alone cannot verify DOS2.
+The read-only GitHub Actions job runs lint, the synthetic Node rehearsal and `npm run test:offline` on pushes and pull requests. The offline tests use only the Python standard library for [batch plans and branching](batch.md), [receipt correlation](receipts.md) and [rejoin metadata](rejoin.md). It never needs game data, player inputs or a live inference service. The [native regression test](probe.md#verify-the-native-save) runs separately with private, locally captured files. A green CI run alone cannot verify DOS2.
 
 ## Repeat the checks
 
