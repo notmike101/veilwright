@@ -1,6 +1,6 @@
 # From manuscript to a two-adventurer rehearsal
 
-**GM design edition 1.** Written for the world at `178aeeaa77d511b5f036ce585e6e4e58ff80d614`. Table Year 410, summer 41–43, on the Olt. This edition is ready for human table rehearsal. No new native map, story rule, recording, client interaction or matched save was built or timed for these chapters.
+**GM design edition 1.** Written for the world at `eef76469a1c8b72c6661c0b4f9f2c709a409953a`. Table Year 410, summer 41–43, on the Olt. This edition is ready for human table rehearsal. No new native map, story rule, recording, client interaction or matched save was built or timed for these chapters.
 
 ## What eight hours means here
 

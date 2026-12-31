@@ -2,7 +2,7 @@
 
 *Referee gazetteer · Bell Sand and the free ports · Summer 410*
 
-[The nine ports](atlas.md#the-nine-hands-of-white-spit) · [Cost of living](trade.md#summer-prices-at-bell-sand) · [The yearbook](year.md)
+[The nine ports](../../world/atlas.md#the-nine-hands-of-white-spit) · [Cost of living](../../world/trade.md#summer-prices-at-bell-sand) · [The yearbook](year.md)
 
 At Bell Sand the sea does something startling twice a day. Out on the shining beach little jets of water come out of the ground in succession, from the end of the point all the way back to the town. The sound is like the pouring of an enormous drink. Children chase the front of it with their mouths open. Visitors hurry to stop them swallowing salt.
 

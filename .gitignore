@@ -16,6 +16,8 @@
 !/voice.ps1
 !/speech.py
 !/bridge.py
+!/batch.py
+!/receipts.py
 !/assets/
 /assets/*
 !/assets/overview.py
@@ -33,6 +35,10 @@
 !/test/voices.py
 !/test/mailbox.py
 !/test/rejoin.py
+!/test/batch.py
+!/test/batch.json
+!/test/trace.json
+!/test/receipts.py
 !/story/
 /story/*
 !/story/VeilwrightProbe.txt
@@ -134,6 +140,10 @@
 !/gm-only/payload.ps1
 !/gm-only/preview.py
 !/gm-only/VW_A01.txt
+!/gm-only/world/
+/gm-only/world/*
+!/gm-only/world/*.md
+!/gm-only/world/check.py
 !/world/
 /world/*
 !/world/*.md

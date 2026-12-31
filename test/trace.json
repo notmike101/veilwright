@@ -1,0 +1,13 @@
+{
+  "revision": "006e8be5b0862b87b3e6e3c3a603202a2aed6654b92c939195470cf98c5455fa",
+  "events": [
+    {"seq": 1, "player": "p1", "level": "VW_TEST_A", "event": "use", "target": "control_a"},
+    {"seq": 2, "player": "p2", "level": "VW_TEST_A", "event": "see", "target": "observer"},
+    {"seq": 3, "player": "p1", "level": "VW_TEST_A", "event": "use", "target": "control_a"},
+    {"seq": 4, "player": "p2", "level": "VW_TEST_A", "event": "use", "target": "control_b"},
+    {"seq": 5, "player": "p2", "level": "VW_TEST_B", "event": "use", "target": "station_b"},
+    {"seq": 6, "player": "p2", "level": "VW_TEST_B", "event": "use", "target": "station_a"},
+    {"seq": 7, "player": "p1", "level": "VW_TEST_B", "event": "use", "target": "finish"},
+    {"seq": 3, "player": "p1", "level": "VW_TEST_A", "event": "use", "target": "control_a"}
+  ]
+}

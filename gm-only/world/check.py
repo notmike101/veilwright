@@ -1,0 +1,56 @@
+"""Check both Orvel shelves and keep the public reading path self-contained."""
+
+from pathlib import Path
+import re
+from xml.etree import ElementTree
+
+
+def check(root):
+    players = root / "world"
+    referees = root / "gm-only/world"
+    pages = {}
+    anchors = {}
+    for shelf, names in (
+        (players, "README atlas history index people roads trade wonders"),
+        (referees, "README atlas bell-sand currents forest frontiers index islands north uplands year"),
+    ):
+        expected = {shelf / (name + ".md") for name in names.split()}
+        assert set(shelf.rglob("*.md")) == expected, shelf
+        for page in sorted(expected):
+            body = page.read_text(encoding="utf-8")
+            pages[page] = body
+            anchors[page] = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
+                             for h in re.findall(r"^#+ (.+)$", body, re.M)}
+            if shelf == players:
+                assert not re.search(r"referee|gm.only|unattended|the chief of the outriders|"
+                                     r"a dozen mares arrived|a floating horse pen|"
+                                     r"seff wants to keep|by first frost", body, re.I), page
+            else:
+                assert re.search(r"GM |referee", body.split("\n\n", 2)[1], re.I), page
+
+    charts = {players / "orvel.svg", players / "routes.svg"}
+    for chart in charts:
+        tree = ElementTree.parse(chart)
+        ids = {node.get("id") for node in tree.iter()}
+        for node in tree.iter():
+            for attr, value in node.items():
+                if attr.endswith("href"):
+                    assert value.startswith("#") and value[1:] in ids, chart
+
+    links = 0
+    for page, body in pages.items():
+        for link in re.findall(r"\]\(([^)]+)\)", body):
+            path, _, anchor = link.partition("#")
+            target = (page.parent / path).resolve() if path else page
+            assert target in pages or target in charts, (page, link)
+            if page.parent == players:
+                assert target.parent == players, (page, link)
+            assert not anchor or anchor in anchors[target], (page, link)
+            links += 1
+    print(f"Verified {len(pages)} chapters, {len(charts)} charts and {links} links.")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Enable Python assertions")
+    check(Path(__file__).resolve().parents[2])

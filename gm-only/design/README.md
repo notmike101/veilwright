@@ -4,7 +4,7 @@
 
 ## Run the book
 
-1. Read [the central story, table map and evidence](river.md) and [the company](company.md). Mark one private reason for each person to get out of bed. Use [the Olt survey](../../world/forest.md) to answer ordinary questions. This campaign starts on summer 41 of Table Year 410. It does not require the older rehearsal in the parent directory.
+1. Read [the central story, table map and evidence](river.md) and [the company](company.md). Mark one private reason for each person to get out of bed. Use [the Olt survey](../world/forest.md) to answer ordinary questions. This campaign starts on summer 41 of Table Year 410. It does not require the older rehearsal in the parent directory.
 2. Agree on boundaries and character connections. [The two-player procedure](table.md) includes complete lightweight paper rules, separation, refusal, failure, safety stops and a resume note. The day books use the same exchange. When a scene offers a simpler cost rule, choose one method for that table.
 3. Begin in [Act A](day1.md) at A01. Finish an arc when its consequence has become clear, even if the players reached it without following every numbered step. Note the facts **and** the short result at each cut. Reopen on the actual position in [Act B](day2.md) and then [Act C](day3.md).
 4. Keep [two banks in one sitting](cuts.md) beside the acts. It covers a visitor overnight at the distant works, a divided pair, a concrete account to settle and a late independent invitation. If the party walks away or the town acts first, follow [the unattended calendar and endings](wake.md). Read only a consequence that has a cause at this table.

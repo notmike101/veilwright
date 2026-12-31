@@ -6,6 +6,10 @@
 
 Start with [the three-day GM manuscript](design/README.md) for the current sourcebook edition. It includes a referee guide, scene inventory, alternate routes and a separate timing audit. The older rehearsal and native experiments below remain independent reference fixtures. Their history, assets and outcomes do not transfer to the new campaign.
 
+## Orvel sourcebook
+
+[Referee guide and setting spoilers](world/README.md) · [Player-safe book](../world/README.md). Run `python -B gm-only/world/check.py` from the repository root to check the split and links. Review new prose and chart labels for spoilers separately.
+
 ## Run a private table rehearsal
 
 Read [the book](book.md) and place [the opening board](room-01.png) in front of the GM. Keep [the return](room-01b.png) out of view. Start with the first scene and two fictional tokens. A human operator adjudicates actions and records the result. This rehearsal does not read DOS2, send messages to a client, synthesize speech or call a model. No player needs this tool.

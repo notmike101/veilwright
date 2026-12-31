@@ -1,6 +1,6 @@
 # The year the kitchens hear about it
 
-**Referee material.** Includes intentions and outcomes unknown to most residents. [Regional disputes](currents.md) · [Routes](atlas.md) · [Trade](trade.md) · [Index](index.md)
+**Referee material.** Includes intentions and outcomes unknown to most residents. [Regional disputes](currents.md) · [Routes](../../world/atlas.md) · [Trade](../../world/trade.md) · [Index](index.md)
 
 On the first day of autumn, ten-year-old **Sem** washes the inside of a cupboard in the Sedge Mile granary. There are pencil marks up the inside and a little brass tack beside each one. His mother fits a string round a sack, loops it over a tack and waits to see where the knot falls. By this method her mother could remember just how far a winter's silver would go. The lowest tack is almost under the floorboards. That was the year the family ate the dog.
 
@@ -10,7 +10,7 @@ The marks below are the ones Sem's mother will make if the people in this book g
 
 Today is **summer 41, Table Year 410**. A year in the common tables belongs to the spring that begins it. Older regional accounts sometimes count from the great southern wave instead. Their year zero is 392. Add 392 to a signed year to get a table year. For example, −113 gives 279, +18 gives 410, and −391 gives 1. For a result of zero or less, subtract it from one to get years before the tables. Dates older than the green comet are estimates. In day books using a three-day anniversary count, the first day is summer 41, the second summer 42 and the third summer 43. The day before the first is summer 40.
 
-In a disagreement, use the [atlas](atlas.md) for routes and seasons, the [regional chapters](README.md#the-referees-shelf) for local institutions, [Hands and wonders](wonders.md) for repeatable craft, this account for the unattended calendar. The [road book](roads.md) records one traveller's experience. A seller's promise there is good evidence of what a customer might hear. It carries no guarantee of service.
+In a disagreement, use the [atlas](../../world/atlas.md) for routes and seasons, the [regional chapters](README.md#the-referees-shelf) for local institutions, [Hands and wonders](../../world/wonders.md) for repeatable craft, this account for the unattended calendar. The [road book](../../world/roads.md) records one traveller's experience. A seller's promise there is good evidence of what a customer might hear. It carries no guarantee of service.
 
 | Question | True even if nobody can prove it in court | Open to the table |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Both banks still need remittances. The winter road code lets the sealed public p
 
 ## Trouble that travels
 
-**A window for a sack of rye.** Hassa's first plea for glass goes west from Pela on summer 44. It can reach Venn on 49–52 and Keret via the next day's post on 70–79. A reply sent on the day of receipt needs another 25–34 days by the same roads. Even at the earliest it reaches Pela on autumn 4. Nobody can credit that letter for a repair in summer. The yard therefore buys the old windows out of two grain warehouses for its first inspection shelter. At the first wetting the dealer repeating the [freight account](trade.md#follow-two-hundred-sacks) loses a buyer who has nowhere dry to stack flour. A plate maker who can cut a discarded pane down to two smaller lights can make an outrageous profit in the interim.
+**A window for a sack of rye.** Hassa's first plea for glass goes west from Pela on summer 44. It can reach Venn on 49–52 and Keret via the next day's post on 70–79. A reply sent on the day of receipt needs another 25–34 days by the same roads. Even at the earliest it reaches Pela on autumn 4. Nobody can credit that letter for a repair in summer. The yard therefore buys the old windows out of two grain warehouses for its first inspection shelter. At the first wetting the dealer repeating the [freight account](../../world/trade.md#follow-two-hundred-sacks) loses a buyer who has nowhere dry to stack flour. A plate maker who can cut a discarded pane down to two smaller lights can make an outrageous profit in the interim.
 
 **The coat at the fair.** The salt cutters need gloves, the western army needs coats, the new Ossen flax is lying in water. A harvest hand named on the truce list, carrying coat samples from White Fold on summer 63, can reach Harrow in three or four days, pay a wake to cross with the milk, take thirteen more to Cress, four to the portage and five to eight at sea to Pela. Add a day to load, two days on to Ossen and any stoppage at the gates. Even with instant passage through the gates and the pace of a walker, 63 + 3 + 13 + 4 + 1 + 5 + 2 brings the samples to the cutter on day 91, the last day of summer. A freight wagon is still barred. The bulk order must wait for a new pass or go by lighter from Sedge Mile. A dyer who bought a promise of summer delivery has almost certainly lost a season. Saving a field of flax at Ossen makes her loss much smaller.
 
