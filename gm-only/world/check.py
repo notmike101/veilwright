@@ -168,6 +168,8 @@ def check(root):
                 "https://oceanservice.noaa.gov/facts/upwelling.html",
                 "https://eros.usgs.gov/earthshots/oxbow-lakes",
                 "https://www.metmuseum.org/art/collection/search/545194",
+                "https://repository.si.edu/server/api/core/bitstreams/df1a0c73-a7d5-47e6-a3b4-0cd978727a68/content",
+                "https://repository.si.edu/server/api/core/bitstreams/e4578d7e-dda8-4112-ad27-f75466f35f7c/content",
             }:
                 continue
             path, _, anchor = link.partition("#")
