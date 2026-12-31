@@ -19,6 +19,7 @@
 | Thumb, Tenne, Grev | [The island](teeth.md#an-ally-on-thumb) · [Two lives](teeth.md#a-house-for-the-other-life) | [Living through winter](teeth.md#the-low-garden) · [Time at sea](teeth.md#how-far-a-voice-can-travel) |
 | Ibb, Wen, Serret, Iss, Burren, Tan, Senn, Caird, Isk, Varrad | [The crown by reign](kings.md#three-reigns-and-a-boat) · [Baret and Luck](kings.md#the-youngest-paymaster) | [First lifting](kings.md#men-who-could-stop-a-ship) · [247](kings.md#the-year-of-one-hand) |
 | Dret, Erel, Marching House, relief clerks, yellow works | [Season in 232 and village in 410](kings.md#a-quarter-in-yellow) | [The quarry in two centuries](kings.md#the-room-with-the-open-windows) |
+| Gres, Areck, Pollo | [Land after 178 years](kings.md#a-strip-of-ground-in-410) | [Tenancies](uplands.md#what-the-grain-kings-eat) |
 | Tin White, Honey, bilingual work | [Village hire](kings.md#the-voice-at-the-south-station) | [The three islands and return to Venn](kings.md#the-quiet-way-back-to-the-coast) |
 | Mair, Narnock, Orol, Vett, Rai, Thim | [Trial in 232](kings.md#the-basin-at-pela) · [Getting to Harrow](kings.md#a-war-heard-twice) | [An escort in 410](kings.md#who-still-takes-the-salt) |
 | Adra, Belen, High Road, Low Court, Axle Houses | [Harrow Court and the pass](currents.md#hadran--two-crowns-on-a-broken-bridge) | [The three staffs](year.md#the-three-staffs) |
@@ -61,6 +62,7 @@
 | Sili, Kiribi crag called the Nail, Panni, Jeva, Arrek | [Bare Walk](yaret.md#the-bare-walk) | [High ground](yaret.md#down-the-long-well) |
 | Luda, Tessik, Urrit, Akkai, Early One | [Shop](yaret.md#the-room-of-borrowed-skins) · [Old sea](yaret.md#the-missing-hundred) | [The second well](yaret.md#begin-in-214) · [Faith](yaret.md#leave-a-place-vacant) |
 | Yaret, Tuvan, Tevek, Paun, Kiribi | [Three gardens](yaret.md#the-three-gardens) · [Scent](yaret.md#the-room-of-borrowed-skins) | [Fire](yaret.md#the-bare-walk) · [Long Well](yaret.md#down-the-long-well) · [Year 214](yaret.md#begin-in-214) |
+| [Way, dream mats and winter fuel](namar.md#the-room-that-has-to-stay-hot) | [The tow hall](namar.md#a-bed-on-the-water) | [Blue to White](namar.md#the-room-that-has-to-stay-hot) |
 | Bri, Alo, Vit, Blue, Ochre, Low Choir | [Veh](namar.md#a-bed-on-the-water) · [Koro](namar.md#the-houses-that-outlive-a-tree) | [Yaret passage](../../world/far.md#the-long-afternoon-in-namar) |
 | Ammet, Dussu, Hunni, Pivik, Mella | [Peth Mill](incomes.md#the-deer-caravan) | [Three Sisters](north.md#across-the-pleats) |
 | Elki, Rassa, Ullem, Doma · Borre, Etan, Neme | [Elef](incomes.md#a-press-at-elef) · [Low Shoe](incomes.md#the-barrel-loft) | [Workshops](uplands.md#the-walk-to-the-lower-sky) · [Coopers](../../world/atlas.md#the-nine-hands-of-white-spit) |

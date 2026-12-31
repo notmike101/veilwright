@@ -133,3 +133,29 @@ Edition **61267e71**, three fresh readers. The earlier survey reached Aloa and Y
 **A junior artist** could now leave, come home and use the old drawings to choose a new inspector. The reader checked a good winter at seventy clear, then tried the early ice and found a hole of 170. See [the rivet maker's second business](moth.md#getting-away-with-your-drawings). At the [second well](yaret.md#begin-in-214) the same reader could protect an older relative with one sheet over in ten days. Travelling together on the raft still required guessing the fare.
 
 The tests cover a choice of starts, with the most persistent uncertainties in the interval between jobs and in territory away from the named towns. A referee can learn more by pressing on one of those margins than by repeating a successful season with the same household. Read the dates in these notes as edition marks. Later changes do not alter what a reader found.
+
+## Across the older roads
+
+Edition **33567b00**. Two final readers combined a new place with an older one. Each had only the books and the indexes. The political consequences in the far period and the time it takes to bring news over the ice proved more useful tests than the date of the intervening battle.
+
+| Question | Pela and Veh | Tine, Tair, Leth and Hesh |
+| --- | --- | --- |
+| Identity | 10 | 10 |
+| Geography | 10 | 10 |
+| Ecology and exchange | 9 | 9 |
+| Time | 9 | 9 |
+| Culture and wonder | 8 | 8 |
+| Power | 8 | 9 |
+| Lives and sites | 9 | 9 |
+| Livelihood | 8 | 10 |
+| Campaign range | 10 | 10 |
+| Discovery | 9 | 10 |
+| Mean | 9.0 | 9.4 |
+
+The first reader reported 8.9. Their individual marks total 49 for Pela and Hadran and 41 for Veh and its neighbours, giving 90 across the pair. We kept the marks and corrected the arithmetic.
+
+**The witness.** By now the reader could leave the salt works after one morning and two evenings of work, reach the ferry as early as 18, take service until the end of summer and send the value of the advance back ahead of a ship. On the slow road a last arrival on 31 would miss the hiring season. Coming back to claim the farm in 410 needed somebody on the property. See [the night at the stumps](kings.md#a-strip-of-ground-in-410). The same reader went upriver in Namar to paint dreams on matting. Eight pinches above rent on a hundred plain rolls, and a great many ways to go hungry while waiting for a wedding. The [fire and the first deposit](namar.md#the-room-that-has-to-stay-hot) belong to that difficulty.
+
+**The counterfactual winter.** A team travelling at thirteen kilometres a day after the sea closed over the Cleft needed all twelve days for 148 kilometres including the backtrack. The reader wanted insurance at the Store more than a heroic rescue. A later departure with trained dogs and old news still left the inland labour fight to run its course. The reader asked how a [bed's public voice](north.md#five-inlets-and-one-fleet) squared with the four good summers and the spring visit at Owit. The short account now points to the inspection.
+
+These last edits are unscored. In these samples embodied experience and the beliefs that shape a second community were harder to show than a first vivid example. No reader tested every place. To try this at a table keep a record of which page people asked for again, what they chose without a suggestion, and the first question that made you close the book and invent an answer.
