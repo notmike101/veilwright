@@ -16,3 +16,5 @@ Open just the sheet for your place and year. You can send its link to the whole 
 | 306 | Danel | [At the ledge](ledge.md) |
 | 384 | The Hesh | [At the bend](bluff.md) |
 | 392 | Enno | [At the end of the line](line.md) |
+| 392 | Usk on summer 40 | [To anybody going east](needle.md) |
+| 392 | Doura on summer 64 | [A roof in the palm of your hand](brush.md) |

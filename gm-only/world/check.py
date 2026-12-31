@@ -59,9 +59,9 @@ def check(root):
     referees = root / "gm-only/world"
     pages = {}
     anchors = {}
-    dated = {"doors", "jars", "line", "beach", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft"}
+    dated = {"doors", "jars", "line", "beach", "needle", "brush", "aloa", "bluff", "second", "ledge", "awning", "lun", "escort", "loft"}
     for shelf, names in (
-        (players, "README aloa atlas awning beach bluff cuff danel devotions doors escort far gleam hiring history index jars ledge line loft lun olt people pilot rainward roads roots second sedge sheets sky tair trade wonders"),
+        (players, "README aloa atlas awning beach bluff brush cuff danel devotions doors escort far gleam hiring history index jars ledge line loft lun needle olt people pilot rainward roads roots second sedge sheets sky tair trade wonders"),
         (referees, "README annals atlas bell-sand cards company congress currents dancers deeps devotions eclipse editorial field-notes first-gardens forest frontiers hesh house incomes inlets "
                    "index islands keth kings meridian mills moth namar north orra painters rainward readings rusk school soundings teeth uplands wave wilds yaret year"),
     ):
