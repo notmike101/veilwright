@@ -22,6 +22,10 @@
 | Combers, loose hair day | [A visitor in 384](bluff.md) |
 | Eastern road, Hesh Ferry, winter post | [The eastern interior](atlas.md#the-empty-stretch-on-the-chart) · [Crossing map](crossing.svg) |
 | Food, beds, clothing, passage, wages | [Bell Sand prices](trade.md#summer-prices-at-bell-sand) |
+| Isker, Innen, Biss, Suv, oil and the Voice | [The nine towns](isker.md#the-road-with-nine-ends) · [A mouth for hire](isker.md#a-mouth-for-hire) |
+| Keel, Crane, Sut, the Saddle | [Stops over the divide](ovens.md#the-bill-pasted-up-at-the-high-door) · [Namar road strip](namar.svg) |
+| Ovva, Nuru, Ihal, Yom, Chiri | [The red river](red.md#going-the-wrong-way) · [A country away from home](red.md#a-country-of-people-away-from-home) |
+| Sani, Great Heel, Door of Rain, Luru, Koro | [Down the Oru](figs.md#mouth-shut) · [The fruit that swims](figs.md#a-mouth-under-water) |
 | Free ports, Bell Sand, Dove, Venn, White Spit | [Nine governments](atlas.md#the-nine-hands-of-white-spit) · [Treaty](history.md#year-279--white-spit) |
 | Grain, measures, rent, freight and population | [Who feeds the towns](trade.md#whose-dinner-is-on-that-boat) |
 | Hiring, leases, taverns, permits and wages | [Bell Sand](hiring.md#bell-sand) · [Orra](hiring.md#orra-on-the-vael) · [Reed Comb](hiring.md#at-the-eastern-crossing) · [Low Shoe](hiring.md#low-shoe) |

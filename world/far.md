@@ -36,6 +36,10 @@ The Thumb pilots receive a portion of the return sale and a berth for a child at
 
 ## The long afternoon in Namar
 
+![The coast road, the high road and the rivers of Namar](namar.svg)
+
+[The nine towns](isker.md) · [Taking a horse across the divide](ovens.md) · [Up the Ovva to Chiri](red.md) · [Down the Oru to Koro](figs.md)
+
 Doura stands about **42 degrees north**, near the fifty-fourth thread east on our sheets. Namari sheets put the first thread through the high ovens inland. A wedding guest can leave Doura with its cold clear spring and come out of the passes in three weeks to see her cousins wading among the late cherries in flood water.
 
 **The Smoke Coast.** The mountain wall takes the rain from the upper Mere. A bank of soft yellow rock slips a handbreadth down every winter to feed the beaches with oven clay. The city sits on three teeth of old black lava sticking through it. Red tile, black stone, immense white laundries beating in the wind. To travel the coast north take a pack goat up the high path above the slip scars. **Isker**, 480 km in twenty-four fair walking days, feeds Doura with oil nuts and dried lentils. Nine independent mother towns there choose a Voice for a single foreign visit. The fastest way to change a policy is to invite the Voice home for a second dinner and see who turns up.
