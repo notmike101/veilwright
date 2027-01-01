@@ -1,6 +1,27 @@
-# GM only · Day one environment workshop
+# GM only · Environment workshop
 
-**Spoilers.** These twelve encounter spaces follow [Act A](../design/day1.md) and the existing [control course](../opening/day-one.md). A visit is a camera and play space. Several visits return to the same district. Travel, knowledge and choice consequences remain with the manuscript and the existing rules. Do not interpret the separate spaces as twelve new settlements.
+**Spoilers.** For the full edition run the following commands from the repository root with Python 3.12 and Blender 5.2.
+
+```powershell
+python -B gm-only/environments/reaches.py
+blender --background --factory-startup -t 6 --python-exit-code 1 --python gm-only/environments/gallery.py -- --full B01 B06 C04 C12 X02 Z02
+```
+
+Keep --full and omit the IDs to render all 52. The Python build writes 682 original payloads plus hashes.json in a fresh .local/reaches-* directory. Expect 52 maps, 260 OBJ files, one material library and 369 LSX item sources. Keep the resulting files private. For the original twelve alone use the commands below.
+
+The combined edition takes control IDs and cross-day handoffs from [the complete course](../opening/visits.py). On a core map, invitations lists the possible detours. Consult the guarded story window before offering one. On a detour, next returns to anchor with the same light phase. Keep each actor's state and resume the interrupted choice. Do not replay arrival events or force a detour to progress. Map metadata does not implement native level changes.
+
+### Staging the extended edition
+
+The 40 plans in extends.txt continue the first-day key below. Zero labels the tenth control. Two equals-marked rows create successive pitches, each descending by the stated drop. Tildes exclude ground beyond the play space, including inland edges. Read each plan with its matching architecture in second.py, third.py or side.py.
+
+- B01 to B05 separate the upper witness line from lower handling space. Keep the stairs scenic and use the continuous grade. B06 to B08 use the timber platform edges to orient the party through changes of activity. Use the southern passing bay at B06 when the centre is occupied. B09 to B12 move the focus between workshops and the return to shelter.
+- C01 to C06 revisit earlier silhouettes with altered apparatus. Offer action from the brass pads, never from the top of a blocked platform. C07 to C12 open a wider public floor. Keep the two approaches to each station clear even when dressing the margins for a crowd.
+- Garden visits use wattle beds instead of casks. Read the pale lanes as passing routes. In the stone cuts, use the broken face and pool edges to distinguish two ways around the centre. Indoors, cases become writing tables. Preserve the lamp line so the return pad remains legible from the opposite side.
+
+## Standalone first day
+
+These twelve encounter spaces follow [Act A](../design/day1.md) and the existing [control course](../opening/day-one.md). A visit is a camera and play space. Several visits return to the same district. Travel, knowledge and choice consequences remain with the manuscript and the existing rules. Do not interpret the separate spaces as twelve new settlements.
 
 ## Build from the repository root
 
