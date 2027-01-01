@@ -4,7 +4,7 @@
 
 ## Current campaign design
 
-Start with [the three-day GM manuscript](design/README.md) for the current sourcebook edition. It includes a referee guide, scene inventory, alternate routes and a separate timing audit. The older rehearsal and native experiments below remain independent reference fixtures. Their history, assets and outcomes do not transfer to the new campaign.
+Start with [the three-day GM manuscript](design/README.md) for the current sourcebook edition. It includes a referee guide, scene inventory, alternate routes and a separate timing audit. Use the [three-day offline runner](opening/journey.md) for paired decisions and optional routes. The older rehearsal and native experiments below remain independent reference fixtures. Their history, assets and outcomes do not transfer to the new campaign.
 
 ## Orvel sourcebook
 

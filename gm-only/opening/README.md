@@ -1,6 +1,6 @@
 # GM only · Opening production book
 
-**Spoilers through B12.** The native set covers A01–04. The offline paired rehearsal continues through [A08](flow.md#continue-through-the-second-cut) and [the end of day two](days.md). Keep this directory and every render off the player display. Start with [the manuscript](../design/day1.md) for the situation and [the rehearsal](flow.md) for a two-seat run. The opening's scene budget in [the book inventory](../design/inventory.json) is 35 + 45 + 40 + 40 = **160 estimated active minutes** on a developed route. Refusals can be much shorter. Neither rendering nor stepping through the ledger measures playtime.
+**Spoilers through all three days.** Use the [continuous paired rehearsal](journey.md) for the full route and optional invitations. The native set covers A01–04. The offline paired rehearsal continues through [A08](flow.md#continue-through-the-second-cut) and [the end of day two](days.md). Keep this directory and every render off the player display. Start with [the manuscript](../design/day1.md) for the situation and [the rehearsal](flow.md) for a two-seat run. The opening's scene budget in [the book inventory](../design/inventory.json) is 35 + 45 + 40 + 40 = **160 estimated active minutes** on a developed route. Refusals can be much shorter. Neither rendering nor stepping through the ledger measures playtime.
 
 ![High Wing, blocking study](views/house.png)
 
