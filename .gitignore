@@ -101,6 +101,12 @@
 !/gm-only/opening/third_c.py
 !/gm-only/opening/test_day_three.py
 !/gm-only/opening/day-three.md
+!/gm-only/opening/visits.py
+!/gm-only/opening/visit_rules.py
+!/gm-only/opening/visit_examples.py
+!/gm-only/opening/visit_labels.py
+!/gm-only/opening/test_visits.py
+!/gm-only/opening/visits.md
 !/gm-only/opening/journey.md
 !/gm-only/opening/rise.py
 !/gm-only/opening/test_rise.py

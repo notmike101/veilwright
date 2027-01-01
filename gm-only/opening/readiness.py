@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 import day_three
+import visits
 from convert import physical, verified_tool
 from goals import HERE, RULES, source
 from invitations import STOPS
@@ -37,11 +38,27 @@ def coverage():
                 uses=len(RULES), missing_core=sorted(core - mapped), missing_optional=sorted(optional))
 
 
-def campaign_coverage(builder=day_three.build):
+def campaign_coverage(builder=visits.build):
     """Count one continuous course. Historical builds overlap it."""
     opening = coverage()
     plan, text = builder()
     names = [scene["scene"] for scene in plan["scenes"]]
+    core = set(opening["missing_core"]) | CONTROLS.keys()
+    optional = set(opening["missing_optional"])
+    owners = [(row["scene"], key) for row in plan["scenes"] for key in row["controls"]]
+    if (len({key for _, key in owners}) != len(owners)
+            or len(set(names)) != len(names) or set(names) - core - optional
+            or any(not s["controls"] for s in plan["scenes"])
+            or sorted(owners) != sorted((p["scene"], p["key"]) for p in plan["placements"])):
+        raise ValueError("Invalid coverage or control ownership")
+    for scene in plan["scenes"]:
+        code = scene["scene"]
+        if code in optional:
+            anchor = visits.WINDOWS[STOPS[code][0]][0]
+            required = {"enter", "pass", "return"} | set(visits.LABELS[code][1])
+            if (scene.get("anchor") != anchor or scene["next"] != anchor or anchor not in names
+                    or set(scene["controls"]) != {code.lower() + "_" + a for a in required}):
+                raise ValueError("Missing visit, action or return")
     bindings = re.findall(r'DB_VW_Open_Key\("([a-f0-9-]+)", "(\w+)"\);', text)
     placements = [(row["id"], row["key"]) for row in plan["placements"]]
     events = re.findall(r'DB_VW_Open_Key\(_ID, "(\w+)"\)', text)
@@ -50,7 +67,8 @@ def campaign_coverage(builder=day_three.build):
             or set(events) != {key for _, key in placements} or len(events) != plan["uses"]):
         raise ValueError("Missing generated action, registration or instance")
     return dict(opening, mapped=len(names), controls=len(placements), uses=len(events),
-                missing_core=sorted(set(opening["missing_core"]) - set(names)),
+                missing_core=sorted(core - set(names)), missing_optional=sorted(optional - set(names)),
+                mapped_core=len(core.intersection(names)), mapped_optional=len(optional.intersection(names)),
                 opening_archive_scope=opening["mapped"], evidence="source only")
 
 
@@ -132,8 +150,9 @@ if __name__ == "__main__":
     cli.add_argument("--phase2", type=Path)
     cli.add_argument("--capture", type=Path)
     cli.add_argument("--require-full", action="store_true")
+    cli.add_argument("--core-only", action="store_true", help="Check the previous three-day edition")
     args = cli.parse_args()
-    report = campaign_coverage()
+    report = campaign_coverage(day_three.build if args.core_only else visits.build)
     if args.phase2:
         report["fixtures"] = snapshots(physical(Path(os.path.abspath(args.phase2))))
     if args.capture:

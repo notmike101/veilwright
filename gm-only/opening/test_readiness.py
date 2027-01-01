@@ -17,7 +17,7 @@ class Readiness(unittest.TestCase):
         self.assertEqual((report["core"], report["optional"]), (36, 16))
         self.assertEqual((report["mapped"], report["controls"], report["uses"]), (4, 11, 14))
         self.assertEqual((len(report["missing_core"]), len(report["missing_optional"])), (32, 16))
-        result = subprocess.run([sys.executable, "-B", str(readiness.HERE / "readiness.py"), "--require-full"],
+        result = subprocess.run([sys.executable, "-B", str(readiness.HERE / "readiness.py"), "--require-full", "--core-only"],
                                 capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Incomplete native source coverage", result.stderr)
