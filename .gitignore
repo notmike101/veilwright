@@ -50,6 +50,11 @@
 !/story/OsiToolsConfig.json
 /gm-only/*
 !/gm-only/*.md
+!/gm-only/environments/
+/gm-only/environments/*
+!/gm-only/environments/*.py
+!/gm-only/environments/banks.txt
+!/gm-only/environments/README.md
 !/gm-only/design/
 /gm-only/design/*
 !/gm-only/design/*.md
@@ -88,6 +93,7 @@
 !/gm-only/opening/afternoon_controls.py
 !/gm-only/opening/evening_controls.py
 !/gm-only/opening/test_day_one.py
+!/gm-only/opening/test_banks.py
 !/gm-only/opening/day-one.md
 !/gm-only/opening/day_two.py
 !/gm-only/opening/morning_controls.py
