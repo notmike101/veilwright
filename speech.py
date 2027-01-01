@@ -33,7 +33,7 @@ def load_model(engine):
     return s.OfflineTts(s.OfflineTtsConfig(model=model, max_num_sentences=1))
 
 
-def render(model, sid, line):
+def render(model, sid, line, speed=1.0):
     import numpy as np
 
     start = time.perf_counter()
@@ -45,7 +45,7 @@ def render(model, sid, line):
             first = time.perf_counter() - start
         return 1
 
-    audio = model.generate(line, sid=sid, callback=receive)
+    audio = model.generate(line, sid=sid, speed=speed, callback=receive)
     elapsed = time.perf_counter() - start
     samples = np.asarray(audio.samples)
     if (not 0 < len(samples) <= audio.sample_rate * 30 or not np.isfinite(samples).all()
@@ -67,13 +67,15 @@ def worker(pipe):
                 vocabulary.add(parts[0])
     model = load_model("kokoro")
     while True:
-        sid, line = pipe.recv()
+        request = pipe.recv()
+        sid, line = request[:2]
+        speed = request[2] if len(request)==3 else 1.0
         # The native lexicon can silently skip words. Fail the whole spoken line instead.
         if not re.fullmatch(r"[A-Za-z]+(?:[,.!?]? [A-Za-z]+)*[.!?]?", line) or any(
                 word not in vocabulary for word in re.findall("[a-z]+", line.lower())):
             pipe.send(None)
             continue
-        rate, pcm, _, _ = render(model, sid, line)
+        rate, pcm, _, _ = render(model, sid, line, speed)
         pipe.send((rate, pcm))
 
 

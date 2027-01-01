@@ -187,7 +187,8 @@ class Reaches(Banks):
             self.assertEqual(visual['placement'],physics['position'])
             r=h.reg(self.maps[0],assets)
             self.assertEqual(r['starts'][0]['at'],r['actors']['L'])
-            self.assertEqual(r['resources']['barrier']['cornerEdges'],1)
+            self.assertEqual(r['resources']['barrier']['cornerEdges'],0)
+            self.assertEqual(r['resources']['barrier']['cornerJoins'],1)
             self.assertEqual(r['resources']['floor']['triangles'],130)
             self.assertEqual(r['transitions'][0]['toLevel'],'VW_Bank_A02')
             self.assertEqual(r['presentation']['profile'],r['presenter']['brief']['profile'])
@@ -215,19 +216,119 @@ class Reaches(Banks):
             code=layout[0]['scene']
             row=next(m for m in self.maps if m['scene']==code)
             cue=staging.cue(row)
-            if code not in ('A01','A02','A03','A04'):
-                self.assertIsNone(cue)
-                continue
+            self.assertIsNotNone(cue)
+            self.assertGreaterEqual(len(cue['beats']),2)
+            self.assertTrue(cue['seats'] and cue['fallback'])
             self.assertEqual(cue['profile'],h.perform.cue(code)['profile'])
             count+=sight.check(*banks.build(*layout))
             for beat in cue['beats']:
                 self.assertTrue(beat['intent'] and beat['subtitle'] and beat['when'])
                 self.assertGreater(beat['seconds'],0)
-        self.assertEqual(count,14)
+        self.assertEqual(set(staging.CUTS),set(h.perform.ROWS))
         import delivery
         lines=list(delivery.lines())
         self.assertEqual(len(lines),count)
-        self.assertEqual(len({voice for _,_,_,voice,_ in lines}),4)
+        self.assertEqual(count,138)
+        self.assertEqual(len({voice for _,_,_,voice,_ in lines}),17)
         for _,_,_,_,text in lines:
             self.assertRegex(text,r'^[A-Za-z]+(?:[,.!?]? [A-Za-z]+)*[.!?]?$')
             self.assertLessEqual(len(text),160)
+
+    def test_private_cues_and_materials(self):
+        import delivery
+        import perform
+        import cue_sounds as foley
+        self.assertEqual(perform.PROFILES.keys(),perform.CAST.keys())
+        self.assertEqual({p['sound'] for p in perform.PROFILES.values()},set(foley.KINDS))
+        for row in self.maps:
+            code=row['scene']
+            profile=perform.cue(code)['direction']
+            self.assertTrue(all(profile[k] for k in ('name','motive','diction','prosody')))
+            self.assertTrue(.9<=profile['speed']<=1.1)
+            for index in (0,1):
+                self.assertIsNone(delivery.public_line(code,index))
+                self.assertIsNone(delivery.public_line(code,index,shared='yes'))
+                self.assertIsNone(delivery.public_line(code,index,shared=True))
+                line=delivery.public_line(code,index,shared=True,present=True)
+                if code in ('Z01','Z02'):
+                    if index==0:
+                        self.assertIsNone(line)
+                    else:
+                        self.assertEqual(line['speaker'],perform.SPEAKERS['crew'])
+                    continue
+                self.assertEqual(set(line),{'text','speaker','speed'})
+                self.assertEqual(line['speaker'],perform.cue(code)['speaker'])
+                self.assertNotIn(profile['motive'],line['text'])
+                self.assertEqual(line['speed'],profile['speed'])
+                if index==0:
+                    self.assertEqual(line['text'],profile['fallback'])
+            for index in (-1,True,99):
+                self.assertIsNone(delivery.public_line(code,index,shared=True,present=True))
+        self.assertIsNone(delivery.public_line('unknown',1,shared=True,present=True))
+        sounds=set()
+        for kind in foley.KINDS:
+            for take in range(3):
+                pcm=foley.samples(kind,take)
+                self.assertEqual(len(pcm),foley.RATE*2)
+                self.assertEqual(pcm,foley.samples(kind,take))
+                self.assertNotIn(pcm,sounds)
+                sounds.add(pcm)
+
+    def test_contact_input_clearance(self):
+        from collections import Counter
+        from tempfile import TemporaryDirectory
+        import handoff as h
+        joined=fixes=inside=0
+        h.ROOT.mkdir(exist_ok=True)
+        h.mesh.physical(h.ROOT)
+        with TemporaryDirectory(dir=h.ROOT) as d:
+            for row in self.maps:
+                src=h.sub(Path(d)/row['scene'])
+                for k in ('walk.obj','barriers.obj','map.json'):
+                    (src/k).write_bytes(self.files[src.name+'/'+k])
+                out=h.sub(src/'contact')
+                walk,walls=h.contact.export(src,out)['parts']
+                pts,faces=h.contact.read(out/'VW_Barriers.obj',True)
+                edges=Counter((f[i-1],f[i]) for f in faces for i in range(3))
+                self.assertTrue(all(n==edges[b,a]==1 for (a,b),n in edges.items()))
+                self.assertEqual(walls['sharedEdges'],0)
+                self.assertEqual(walk['triangles'],self.files[src.name+'/walk.obj'].count(b'\nf '))
+                if not walls['joins']:
+                    continue
+                joined+=1
+                fixes+=len(walls['joins'])
+                inside+=sum(all(b['max'][i]-b['min'][i]==.25 for i in (0,2)) for b in walls['joins'])
+                # Top triangles occur in rectangular pairs. Their projections
+                # cover the full height of each extruded obstacle.
+                caps=set()
+                for face in faces:
+                    corners=[pts[k] for k in face]
+                    if all(p[1]==4.5 for p in corners):
+                        x,y,z=zip(*corners)
+                        caps.add((min(x)+13,max(x)+13,min(z)+4,max(z)+4))
+                self.assertTrue(caps)
+                def clear(a,b):
+                    l,r=sorted([a[0],b[0]])
+                    t,u=sorted([a[1],b[1]])
+                    self.assertTrue(l==r or t==u)
+                    self.assertTrue(all(max(x-r,l-X,z-u,t-Z)>=.875 for x,X,z,Z in caps))
+                cells,marks,stops=banks.routes(row['deck'],len(row['placements']))
+                free={p for p,k in cells.items() if k in 'LRX.='}
+                def centre(p):
+                    return 2*p[0]+1,2*p[1]+1
+                for p in free:
+                    for q in banks.neighbours(p)&free:
+                        clear(centre(p),centre(q))
+                for item,options in zip(row['placements'],stops):
+                    for x,_,z in item['approaches']:
+                        p=(int(x//2),int(z//2))
+                        self.assertIn(p,free)
+                        clear(centre(p),(x,z))
+                    for first,second in [('L','R'),('R','L')]:
+                        # One visitor takes a stand while the other holds.
+                        # The partner must reach a different side, then exit.
+                        a,b=marks[first],marks[second]
+                        choices=options & banks.flood(a,free-{b})
+                        self.assertTrue(any((options & (reach:=banks.flood(b,free-{q}))) and
+                                            marks['X'] in reach for q in choices if q!=marks['X']))
+        self.assertEqual((joined,fixes,inside),(27,54,10))
