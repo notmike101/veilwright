@@ -215,7 +215,7 @@ python -B gm-only/opening/readiness.py --phase2 ../phase2 --capture .local/nativ
 python -B gm-only/opening/readiness.py --require-full
 ```
 
-The third command deliberately fails on missing native coverage. Inspect the returned IDs. The 36 core scenes and 16 optional visits have [paired rehearsal](journey.md) decisions. The archived opening maps four core scenes in one quest. The [Day 1 control course](day-one.md) reuses their decisions and adds eight more core scenes on a separate proposed level. The CLI counts twelve mapped entries once. The four-scene archive remains independently checked. The later yard design has no control binding. There is no automatic ledger transfer to native flags.
+The third command deliberately fails on missing native coverage. Inspect the returned IDs. The 36 core scenes and 16 optional visits have [paired rehearsal](journey.md) decisions. The archived opening maps four core scenes in one quest. The [Day 1 control course](day-one.md) reuses their decisions and adds eight more core scenes on a separate proposed level. The [two-day source](day-two.md) continues through B12. The CLI counts 24 mapped entries once. The four-scene archive remains independently checked. The separate yard layout study is not the physical course. There is no automatic ledger transfer to native flags.
 
 | Cut | Controls | Required two-seat evidence |
 | --- | --- | --- |

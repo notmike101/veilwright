@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 
-import day_one
+import day_two
 from convert import physical, verified_tool
 from goals import HERE, RULES, source
 from invitations import STOPS
@@ -37,10 +37,10 @@ def coverage():
                 uses=len(RULES), missing_core=sorted(core - mapped), missing_optional=sorted(optional))
 
 
-def campaign_coverage():
-    """Count the validated Day 1 course once. Its first four scenes replace the opening."""
+def campaign_coverage(builder=day_two.build):
+    """Count one continuous course. Historical builds overlap it."""
     opening = coverage()
-    plan, text = day_one.build()
+    plan, text = builder()
     names = [scene["scene"] for scene in plan["scenes"]]
     bindings = re.findall(r'DB_VW_Open_Key\("([a-f0-9-]+)", "(\w+)"\);', text)
     placements = [(row["id"], row["key"]) for row in plan["placements"]]

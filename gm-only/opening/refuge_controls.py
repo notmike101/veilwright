@@ -1,0 +1,148 @@
+"""GM only. B09-B12, two groups of four. Keep attendance off shared notifications."""
+from goals import Use
+
+
+STATIONS = {
+    "B09": {
+        "b09_prints": ("Follow the pot marks", 3, 3),
+        "b09_agreed": ("Use an agreed introduction", 12, 3),
+        "b09_job": ("Offer the watcher a post", 3, 8),
+        "b09_host": ("Bring a host by invitation", 12, 8),
+        "b09_leave": ("Leave the way clear", 3, 13),
+        "b09_alarm": ("Sound the alarm", 12, 13),
+    },
+    "B10": {
+        "b10_tubs": ("Clear four loft frames", 13, 3),
+        "b10_arm": ("Offer an arm by consent", 13, 8),
+        "b10_east": ("Bring tools to the loft", 13, 13),
+        "b10_relief": ("Replace the missing hand", 3, 3),
+        "b10_gate": ("Mind the vineyard gate", 3, 8),
+        "b10_punt": ("Hire a punt", 7, 8),
+        "b10_west": ("Escort to the vines", 3, 13),
+        "b10_end": ("Close the last crossing", 8, 14),
+    },
+    "B11": {
+        "b11_teeth": ("Fit the teeth", 3, 3),
+        "b11_hook": ("Compare the repeated hook", 12, 3),
+        "b11_hear": ("Offer a grievance hearing", 8, 6),
+        "b11_strap": ("Free the satchel strap", 3, 10),
+        "b11_queue": ("Form a protective queue", 12, 10),
+        "b11_yield": ("Yield the tally and warn", 8, 14),
+    },
+    "B12": {
+        "b12_post": ("Knock on the post", 3, 3),
+        "b12_cloth": ("Lift a cloth", 8, 3),
+        "b12_look": ("Check from the lookout", 13, 3),
+        "b12_floors": ("Ask for a floor count", 3, 8),
+        "b12_hosts": ("Check with the hosts", 13, 8),
+        "b12_wake": ("Take the waking shift", 3, 13),
+        "b12_relief": ("Relieve the first watch", 8, 13),
+        "b12_sleep": ("Close the night watch", 13, 13),
+    },
+}
+
+RULES = (
+    Use("b09_prints", "B08 -B09 -B09_Path", "Member", "B09_Path", "B09_Guide",
+        "At each bend the pots have left two rings. Wait for an answer before going farther."),
+    Use("b09_agreed", "B08 -B09 -B09_Path Q2_Trusted", "Member A08_Helper",
+        "B09_Path B09_Agreed", "B09_Guide",
+        "The agreed signal carries over the rain. Bring a host to the meeting."),
+    Use("b09_job", "B08 -B09 B09_Path -B09_Job", "Member -B09_Guide", "B09_Job", "B09_Employer",
+        "The watcher takes a paid shift at the post. His wash tub rolls into the reeds."),
+    Use("b09_host", "B08 -B09 B09_Path -Q2_Exposed", "Member B09_Guide", "B09_Consent B09", "B09_Admitted",
+        "The host waits under the eaves. Ask about each journey separately."),
+    Use("b09_host", "B08 -B09 B09_Path Q2_Exposed B09_Job", "Member B09_Guide",
+        "B09_Consent B09", "B09_Admitted",
+        "The host waits under the eaves. Ask about each journey separately."),
+    Use("b09_leave", "B08 -B09 -Q2_Exposed A07_Intact -A11_LadderClosed -B05_ShadeTorn",
+        "Member", "B09_Independent B09", "B09_SteppedBack",
+        "The night ferrier takes the last fares. Leave the footway free."),
+    # A quiet refusal is still possible when the independent crossing is blocked.
+    *(Use("b09_leave", "B08 -B09 " + blocked, "Member", "B09_Stayed B09", "B09_SteppedBack",
+          "The path stays quiet. The ferrier draws the empty boat in.")
+      for blocked in ("Q2_Exposed", "-Q2_Exposed A07_Lost",
+                      "-Q2_Exposed A07_Intact A11_LadderClosed",
+                      "-Q2_Exposed A07_Intact -A11_LadderClosed B05_ShadeTorn")),
+    Use("b09_alarm", "B08 -B09", "Member", "B09_Alarm B09", "B09_Shouted",
+        "A runner slips past the drying rail. The hosts shut their gates."),
+
+    # Only the invited guide may confirm a household's arrival. Each room holds one group.
+    Use("b10_tubs", "B09 -B10 B09_Consent -B10_Loft", "Member", "B10_Loft", "B10_MovedTubs",
+        "The last varnish tub tips out a dead moth. The loft keeper agrees to open up."),
+    Use("b10_arm", "B09 -B10 B10_Loft -B10_Arm", "Member B09_Admitted", "B10_Arm", "B10_Support",
+        "An arm is accepted for the stair. The tools must make the trip too."),
+    Use("b10_east", "B09 -B10 B10_Arm A07_Intact -B10_East", "Member B09_Admitted",
+        "B10_East", "B10_EscortEast", "The saw case clears the turn. A lamp burns behind the varnish glass."),
+    Use("b10_east", "B09 -B10 B10_Arm A07_Lost A08_Recovered -B10_East", "Member B09_Admitted",
+        "B10_East", "B10_EscortEast", "The recovered case clears the turn. A lamp burns behind the varnish glass."),
+    Use("b10_relief", "B09 -B10 B09_Consent B05_ShadeTorn -B10_Extra", "Member",
+        "B10_Extra", "B10_Substitute", "The torn shade ties up a grower. The substitute still needs a gate hand."),
+    Use("b10_gate", "B09 -B10 B09_Consent -B05_ShadeTorn -B10_Vines", "Member",
+        "B10_Vines", "B10_Keeper", "The gate is staffed. Check the ladder or hire a punt."),
+    Use("b10_gate", "B09 -B10 B10_Extra -B10_Vines", "Member -B10_Substitute",
+        "B10_Vines", "B10_Keeper", "The second hand takes the gate. Check the ladder or hire a punt."),
+    Use("b10_punt", "B09 -B10 B10_Vines -B10_Punt -B10_West", "Member",
+        "B10_Punt", "B10_Boat", "The punt noses up under the gravel tongue. The boatman waits for the guide."),
+    Use("b10_west", "B09 -B10 B10_Vines -B10_Punt A07_Intact -A11_LadderClosed -B10_West",
+        "Member B09_Admitted", "B10_West", "B10_EscortWest",
+        "The ladder holds. A grower closes the shutters against the rain."),
+    Use("b10_west", "B09 -B10 B10_Vines B10_Punt -B10_West", "Member B09_Admitted",
+        "B10_West", "B10_EscortWest", "The punt returns empty. A grower closes the shutters against the rain."),
+    Use("b10_end", "B09 -B10 B09_Independent", "Member", "B10_West B10_Pella B10", "B10_Closed",
+        "The night ferrier takes the ladder up. An argument breaks out in the yard."),
+    Use("b10_end", "B09 -B10 -B09_Independent", "Member", "B10", "B10_Closed",
+        "The night ferrier takes the ladder up. An argument breaks out in the yard."),
+
+    Use("b11_teeth", "B10 -B11 -B11_Fit -B11_Free", "Member", "B11_Fit", "B11_Tester",
+        "Two teeth seat in the gaps. The rest bite at the wrong pitch. Ask someone else about the hook."),
+    Use("b11_hook", "B10 -B11 B11_Fit -B11_Free", "Member -B11_Tester", "B11_Hearing B11", "B11_Reader",
+        "The singer draws the same hook for a willing departure. The claimant asks for the tooth punch."),
+    Use("b11_hear", "B10 -B11", "Member", "B11_Hearing B11", "B11_Sponsor",
+        "The claimant puts her own name to the grievance. The porch falls quiet."),
+    Use("b11_strap", "B10 -B11 -B11_Free", "Member", "B11_Free", "B11_Grapple",
+        "The strap slides free. The runner pulls the cord. Beam workers spill into the yard."),
+    Use("b11_queue", "B10 -B11 B11_Free", "Member -B11_Grapple", "B11_Loft B11", "B11_Line",
+        "The queue closes around the bearer. The closed book goes upstairs."),
+    Use("b11_yield", "B10 -B11", "Member", "B11_Taken B11", "B11_Warned",
+        "The book passes the gate. A warning goes down the side lane."),
+
+    Use("b12_post", "B11 -B12 -B12_Signal -B12_Cloth", "Member B09_Admitted",
+        "B12_Post B12_Signal", "B12_Knocked", "The post carries a knock through the floor."),
+    Use("b12_cloth", "B11 -B12 -B12_Signal -B12_Cloth", "Member",
+        "B12_Cloth", "B12_Lifted", "Rain swallows a shout. Try the lookout, clear of the booth wall."),
+    Use("b12_look", "B11 -B12 B12_Cloth -B12_Signal", "Member -B12_Lifted",
+        "B12_Signal", "B12_Lookout", "The cloth flashes white over the booth. The caller nods."),
+    Use("b12_floors", "B11 -B12 -B12_Floors", "Member B09_Admitted", "B12_Floors", "B12_Counter",
+        "The cook keeps one cup under a blanket. Leave the dishes out of the count."),
+    Use("b12_hosts", "B11 -B12 B12_Floors B10_East -B12_Checked", "Member -B12_Counter",
+        "B12_Checked", "B12_Verifier", "The two reckonings agree. No roll is posted."),
+    Use("b12_hosts", "B11 -B12 B12_Floors -B10_East B10_West -B12_Checked", "Member -B12_Counter",
+        "B12_Checked", "B12_Verifier", "The two reckonings agree. No roll is posted."),
+    Use("b12_wake", "B11 -B12 -B12_Watch", "Member", "B12_Watch", "B12_First",
+        "One volunteer keeps the first watch. Who takes the next?"),
+    Use("b12_relief", "B11 -B12 B12_Watch -B12_Relief", "Member -B12_First", "B12_Relief", "B12_Second",
+        "A fresh hand takes the post. The first volunteer can sleep."),
+    *(Use("b12_sleep", "B11 -B12 " + guards, "Member", "Q6_" + result + " B12", "B12_Closed",
+          "The last lamp goes out. Rain drums on the blue roofs.")
+      for guards, result in (("B10_East B10_West", "Clear"), ("B10_East -B10_West", "Half"),
+                             ("-B10_East B10_West", "Half"), ("-B10_East -B10_West", "Full"))),
+)
+
+_MEET = ((1, "b09_prints"), (2, "b09_job"), (1, "b09_host"))
+_EAST = ((2, "b10_tubs"), (1, "b10_arm"), (1, "b10_east"))
+_WEST = ((2, "b10_gate"), (1, "b10_punt"), (1, "b10_west"))
+_EXTRA = ((1, "b10_relief"),)
+_NIGHT = ((1, "b10_end"), (2, "b11_teeth"), (1, "b11_hook"), (1, "b12_post"),
+          (1, "b12_floors"), (2, "b12_hosts"), (2, "b12_wake"), (1, "b12_relief"), (1, "b12_sleep"))
+ROUTES = {
+    "refusal": ((1, "b09_alarm"), (2, "b10_end"), (1, "b11_yield"),
+                (1, "b12_cloth"), (2, "b12_look"), (1, "b12_sleep")),
+    "west": _MEET + _WEST + _NIGHT,
+    "wing_west": _MEET + _EXTRA + _WEST + _NIGHT,
+    "east": _MEET + _EAST + _NIGHT,
+    "both": _MEET + _EAST + _WEST + _NIGHT,
+    "wing_both": _MEET + _EAST + _EXTRA + _WEST + _NIGHT,
+    "trusted": ((1, "b09_agreed"), (1, "b09_host"), (2, "b10_gate"), (1, "b10_west"),
+                (1, "b10_end"), (2, "b11_strap"), (1, "b11_queue"), (2, "b12_sleep")),
+    "independent": ((2, "b09_leave"), (2, "b10_end"), (1, "b11_hear"), (2, "b12_sleep")),
+}
