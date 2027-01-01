@@ -89,6 +89,11 @@ root.mkdir(exist_ok=True)
 dest = Path(mkdtemp(prefix='bank-art-',dir=root))
 print(dest,flush=True)
 requested = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-for layout in banks.layouts():
+layouts = banks.layouts
+if '--full' in requested:
+    import reaches
+    requested.remove('--full')
+    layouts = reaches.layouts
+for layout in layouts():
     if not requested or layout[0]['scene'] in requested:
         preview(*banks.build(*layout),dest)

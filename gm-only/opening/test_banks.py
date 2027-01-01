@@ -10,6 +10,8 @@ from xml.etree import ElementTree as ET
 import day_one
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'environments'))
 import banks
+import reaches
+import visits
 
 
 def polygons(data):
@@ -23,17 +25,22 @@ def polygons(data):
 
 
 class Banks(unittest.TestCase):
+    layouts = staticmethod(banks.layouts)
+    plan = staticmethod(day_one.build)
+    count, controls, payloads = 12, 60, 133
+    digest = 'e83c5330e4f476433501f2c7fd4cd2ec4cc8733188b8ae130015030f8a745779'
+
     @classmethod
     def setUpClass(cls):
-        cls.files = dict(banks.sources())
+        cls.files = dict(banks.sources(cls.layouts))
         cls.maps = [json.loads(data) for name,data in cls.files.items() if name.endswith('/map.json')]
 
     def test_identity(self):
-        original = day_one.build()[0]
+        original = self.plan()[0]
         self.assertEqual([m['scene'] for m in self.maps],[s['scene'] for s in original['scenes']])
-        self.assertEqual(len(self.maps),12)
-        self.assertEqual(len({self.files[m['scene']+'/setpiece.obj'] for m in self.maps}),12)
-        self.assertEqual(len({tuple(m['deck']) for m in self.maps}),12)
+        self.assertEqual(len(self.maps),self.count)
+        self.assertEqual(len({self.files[m['scene']+'/setpiece.obj'] for m in self.maps}),self.count)
+        self.assertEqual(len({tuple(m['deck']) for m in self.maps}),self.count)
         actual = []
         for m,src in zip(self.maps,original['scenes']):
             for k,v in src.items():
@@ -45,8 +52,14 @@ class Banks(unittest.TestCase):
                 self.assertEqual(attrs['LevelName'],m['level'])
                 self.assertEqual(list(map(float,attrs['Position'].split())),p['at'])
                 actual.append((p['scene'],p['key'],p['id']))
-        self.assertEqual(actual,[(p['scene'],p['key'],p['id']) for p in original['placements']])
-        self.assertEqual(len(actual),60)
+        # The course appends invitation controls after the core block. Verify
+        # the physical pad sequence within each map and every original ID.
+        lookup = {(p['scene'],p['key']):p['id'] for p in original['placements']}
+        self.assertEqual(len(lookup),len(original['placements']))
+        self.assertEqual(len(lookup),len(actual))
+        self.assertEqual(actual,[(s['scene'],key,lookup[s['scene'],key])
+                                 for s in original['scenes'] for key in s['controls']])
+        self.assertEqual(len(actual),self.controls)
 
     def test_walk_readback(self):
         for m in self.maps:
@@ -117,6 +130,8 @@ class Banks(unittest.TestCase):
 
     def test_reject_bad_layouts(self):
         grid = self.maps[0]['deck']
+        with self.assertRaises(ValueError):
+            banks.routes(grid,11)
         for bad in (grid[:-1], [s.replace('2','1') for s in grid],
                     [s.replace('B','~') for s in grid],grid[:6]+['#'*13]+grid[7:]):
             with self.assertRaises(ValueError):
@@ -124,7 +139,26 @@ class Banks(unittest.TestCase):
 
     def test_repeat(self):
         expected = {name:sha256(data).hexdigest() for name,data in self.files.items()}
-        self.assertEqual(len(expected),133)
+        self.assertEqual(len(expected),self.payloads)
         self.assertEqual(sha256(banks.dump(expected)).hexdigest(),
-                         'e83c5330e4f476433501f2c7fd4cd2ec4cc8733188b8ae130015030f8a745779')
-        self.assertEqual(expected,{k:sha256(v).hexdigest() for k,v in banks.sources()})
+                         self.digest)
+        self.assertEqual(expected,{k:sha256(v).hexdigest() for k,v in banks.sources(self.layouts)})
+
+
+class Reaches(Banks):
+    layouts = staticmethod(reaches.layouts)
+    plan = staticmethod(visits.build)
+    count, controls, payloads = 52, 369, 682
+    digest = '2b589aec42970be821c8fac787236dff648f56d90bee6a9f994fe4a1e3c642df'
+
+    def test_return_to_host(self):
+        scenes = {m['scene']:m for m in self.maps}
+        invitations = [key for m in self.maps for key in m.get('invitations',[])]
+        self.assertCountEqual(invitations,visits.STOPS.keys())
+        for code,(beat,*_) in visits.STOPS.items():
+            anchor = visits.WINDOWS[beat][0]
+            self.assertIn(code,scenes[anchor]['invitations'])
+            self.assertEqual(scenes[code]['next'],anchor)
+            self.assertEqual(scenes[code]['phase'],scenes[anchor]['phase'])
+        for day,next_day in [('A12','B01'),('B12','C01')]:
+            self.assertEqual(scenes[day]['next'],next_day)

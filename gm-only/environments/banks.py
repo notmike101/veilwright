@@ -48,14 +48,14 @@ def routes(grid, count):
         raise ValueError('Bounds')
     cells = {(i,j):k for j,row in enumerate(grid) for i,k in enumerate(row)}
     marks = {k:p for p,k in cells.items() if k not in BLOCKED+'.='}
-    if (set(marks) != set('LRGX'+'1234567'[:count]) or
+    if (count>10 or set(marks) != set('LRGX'+'1234567890'[:count]) or
             any(list(cells.values()).count(k)!=1 for k in marks)):
         raise ValueError('Missing, duplicate or foreign station')
     if {p for p,k in cells.items() if k=='B'} != {(x,y) for x in range(4,9) for y in (0,1)}:
         raise ValueError('Set footprint')
     # Block the whole control cell, even though the item only occupies its centre.
     free = {p for p,k in cells.items() if k not in BLOCKED and not k.isdigit()}
-    approaches = [neighbours(marks[str(i+1)]) & free for i in range(count)]
+    approaches = [neighbours(marks[str((i+1)%10)]) & free for i in range(count)]
     if flood(marks['L'],free)!=free or any(len(a)<2 for a in approaches):
         raise ValueError('Isolated floor or single-sided use')
     for actor in 'LR':
@@ -105,17 +105,17 @@ def shoreline(props, rng, index):
                     props.face('reed',[(a-.07,b,-1.42),(a+.07,b,-1.42),(a+.33,b,.79)])
 
 
-def build(row, items, material, drop, grid):
+def build(row, items, material, drop, grid, art=None):
     scene = row['scene']
     index = int(scene[1:])-1
     cells, marks, approaches = routes(grid,len(items))
     slopes = [j for j,s in enumerate(grid) if '=' in s]
-    if len(slopes)!=int(drop>0) or not 0<=drop<=.64 or any(k in slopes for _,k in marks.values()):
+    if bool(slopes)!=(drop>0) or not 0<=drop<=.64 or len(slopes)>2 or any(k in slopes for _,k in marks.values()):
         raise ValueError('Slope or landing')
-    lip = 4-2*slopes[0] if slopes else 0
+    lips = [4-2*j for j in slopes]
 
     def grade(y):
-        return -drop * min(1,max(0,(lip-y)/2))
+        return -drop * sum(min(1,max(0,(lip-y)/2)) for lip in lips)
 
     def pos(p):
         i,j = p
@@ -126,7 +126,7 @@ def build(row, items, material, drop, grid):
         return [13+x,round(2+grade(y),4),4-y]
 
     def place(i, item):
-        pad = marks[str(i+1)]
+        pad = marks[str((i+1)%10)]
         x,y = pos(pad)
         stops = []
         for cell in sorted(approaches[i] - {marks['G']}):
@@ -134,9 +134,12 @@ def build(row, items, material, drop, grid):
             stops.append([13+x+1.5*dx,round(2+grade(y-1.5*dy),4),4-y+1.5*dy])
         return dict(item, at=native(pad), approaches=stops)
 
-    rng = Random(418+index)
+    rng = Random(418+index if not art else scene)
     setpiece, floor, props, walk, barriers = [Mesh() for _ in range(5)]
-    (dawn,noon,dusk)[index//4].build(scene,setpiece)
+    if art:
+        art.build(scene,setpiece)
+    else:
+        (dawn,noon,dusk)[index//4].build(scene,setpiece)
     if not all(-5<=x<=5 and 0<=y<=4 and 0<=z<=6 for x,y,z in setpiece.points):
         raise ValueError('Architecture outside reserved footprint')
     lamps, solids = [], []
@@ -144,7 +147,7 @@ def build(row, items, material, drop, grid):
         x,y = pos(p)
         h = grade(y)
         if k not in '~B#':
-            paving(floor,material,x,y,grade,rng)
+            paving(floor,art.surface(material,p) if art else material,x,y,grade,rng)
         if k not in '~B':
             for i,j in DIRECTIONS:
                 if cells.get((p[0]+i,p[1]-j),'~')=='~':
@@ -155,10 +158,11 @@ def build(row, items, material, drop, grid):
         if k in BLOCKED:
             barriers.box('stone',x,y,1.5,2,2,6)
             if k not in '~B':
-                if slopes and p[1]==slopes[0]:
+                if p[1] in slopes:
                     props.box('ash',x,y,h,1.9,1.94,drop+.04)
                     h += drop/2+.02
-                dressing(props,k,x,y,h,rng)
+                if not art or not art.prop(props,k,x,y,h,rng):
+                    dressing(props,k,x,y,h,rng)
                 solids.append([k,13+x,round(2+h,4),4-y])
             if k=='t':
                 lamps.append([x+.45,y,h+2])
@@ -188,21 +192,25 @@ def build(row, items, material, drop, grid):
                 props.box('brass',x+dx,y,h+.012,.07,.88,.024)
                 for dy in (-.41,.41):
                     props.box('brass',x+dx*.72,y+dy,h+.012,.27,.065,.024)
-    floor.box('water',0,-6,-1.49,84,70,.1)
-    for _ in range(360):
+    floor.box(art.base if art else 'water',0,-6,-1.49,84,70,.1)
+    for _ in range(0 if art else 360):
         props.box('teal',rng.uniform(-17,17),rng.uniform(-20,6),-1.44,rng.uniform(.1,1.6),.038,.02)
     foundation = 'timber' if material=='plank' else 'stone'
     floor.box(foundation,0,2,-.84,10,4,1.68)
     for dx in range(-4,5,2):
         props.box('oak' if material=='plank' else 'ash',dx,.09,-.48,1.97,.24,.95)
-    shoreline(props,rng,index)
+    if art:
+        art.horizon(props,rng)
+    else:
+        shoreline(props,rng,index)
     for mesh in (setpiece,floor,props,barriers):
         mesh.weld()
     level = 'VW_Bank_'+scene
+    phase = art.phase if art else index//4
     data = dict(**row, level=level, deck=grid, surface=material, drop=drop,
                 actors={key:native(marks[key]) for key in 'LRGX'},
                 placements=[place(i,item) for i,item in enumerate(items)], solids=solids,
-                lamps=lamps, sun=[27,15,6][index//4], phase=index//4)
+                lamps=lamps, sun=[27,15,6][phase], phase=phase)
     return data,dict(setpiece=setpiece, floor=floor, dressing=props, walk=walk, barriers=barriers)
 
 
@@ -210,13 +218,13 @@ def dump(value):
     return (json.dumps(value,indent=2,sort_keys=True)+'\n').encode()
 
 
-def sources():
+def sources(entries=layouts):
     colors = []
     for key, color in PALETTE.items():
         rgb = ' '.join(f'{(v/255)**2.2:.5f}' for v in bytes.fromhex(color))
         colors.append(f'newmtl {key}\nKd {rgb}\n')
     yield 'bank.mtl','\n'.join(colors).encode('ascii')
-    for layout in layouts():
+    for layout in entries():
         data, meshes = build(*layout)
         prefix = data['scene']+'/'
         yield prefix+'map.json',dump(data)
@@ -226,14 +234,14 @@ def sources():
             yield prefix+'Items/'+item['id']+'.lsx',day_one.item_xml(item,data['level'])
 
 
-if __name__=='__main__':
+def write(entries=layouts, prefix='banks-'):
     root = HERE.parents[1]/'.local'
     root.mkdir(exist_ok=True)
     if root.resolve()!=root or root.is_junction():
         raise ValueError('Physical storage only')
-    dest = Path(mkdtemp(prefix='banks-',dir=root))
+    dest = Path(mkdtemp(prefix=prefix,dir=root))
     hashes = {}
-    for name,data in sources():
+    for name,data in sources(entries):
         out = dest/name
         out.parent.mkdir(exist_ok=True,parents=True)
         with out.open('xb') as f:
@@ -241,3 +249,7 @@ if __name__=='__main__':
         hashes[name] = sha256(out.read_bytes()).hexdigest()
     (dest/'hashes.json').write_bytes(dump(hashes))
     print(dest, len(hashes), sha256(dump(hashes)).hexdigest())
+
+
+if __name__=='__main__':
+    write()

@@ -54,6 +54,7 @@
 /gm-only/environments/*
 !/gm-only/environments/*.py
 !/gm-only/environments/banks.txt
+!/gm-only/environments/extends.txt
 !/gm-only/environments/README.md
 !/gm-only/design/
 /gm-only/design/*
