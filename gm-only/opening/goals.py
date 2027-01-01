@@ -90,8 +90,15 @@ def source():
     markers = sorted({r.marker for r in RULES})
     if set(markers) - {"send"} - block["markers"].keys():
         raise ValueError("Unknown placement")
-    # VW_A_Open is the logical layout inside the existing VW_A01 editor seed.
-    header = """Version 1
+    return render("VW_A01", RULES)
+
+
+def render(level, uses):
+    """One registration procedure for a single physical level and its complete rule set."""
+    if not level.isascii() or not level.isidentifier():
+        raise ValueError("Invalid level")
+    markers = sorted({r.marker for r in uses})
+    header = f"""Version 1
 SubGoalCombiner SGC_AND
 INITSECTION
 KBSECTION
@@ -102,7 +109,7 @@ THEN
 PROC_VW_Open_Register();
 
 IF
-GameStarted("VW_A01", 1)
+GameStarted("{level}", 1)
 THEN
 PROC_VW_Open_Register();
 
@@ -111,7 +118,7 @@ PROC_VW_Open_Register()
 THEN
 """
     bindings = "\n".join(f'DB_VW_Open_Key("{item_id(m)}", "{m}");' for m in markers)
-    rules = "\n\n".join(map(rule_text, RULES))
+    rules = "\n\n".join(map(rule_text, uses))
     return f"{header}{bindings}\n\n{rules}\n\nEXITSECTION\nENDEXITSECTION\n"
 
 
