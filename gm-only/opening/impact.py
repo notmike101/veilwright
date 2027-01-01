@@ -6,7 +6,7 @@ PROMPTS = {
     "i_brush": ("C06", "A bucket circles twice. Offer dry sweepings or a sorting team, slip through the fuel pen or inspect the snag."),
     "i_loop": ("C06", "A seller drops the return loop. Show the snag, free the near end from the pen or haul with a partner."),
     "i_tree": ("C06", "The willow starts over. Prop it with the pen or give a helper the end if the stair goes."),
-    "i_beds": ("C07", "The flour between the boards darkens. Divert the drip, build a raised walk or arrange a bed with consent. A borrowed sorting platform cannot keep bedding dry."),
+    "i_beds": ("C07", "The flour between the boards darkens. Divert the drip, build a raised walk or arrange a bed with consent. Try another repair with a partner testing the dry approach. A borrowed sorting platform cannot keep bedding dry."),
     "i_watch": ("C07", "The seam reaches the middle. Who takes the first watch and who relieves them? No names on the door."),
     "i_coat": ("C08", "Two halves and two blankets. Compare the tear and ask what each blanket held. A coat cannot answer for a person."),
     "i_search": ("C08", "Work from the last solid position. Locate a reply, then bring the person up to dry boards. A missed search stays open."),
@@ -84,7 +84,7 @@ def menu(s, seat):
     elif beat == "i_beds" and bank == "upstream":
         options += ["towpath", "inland"]
     elif beat == "i_beds" and bank in ("north", "south"):
-        options += ["gutter", "walk", "bunk" if bank == "north" else "curtain"]
+        options += ["gutter", "walk", "repair", "test", "bunk" if bank == "north" else "curtain"]
         if bank == "north" and s.get("optional", {}).get("Y03", {}).get("loan"):
             options.append("platform")
     elif beat == "i_watch" and bank in ("north", "south"):
@@ -200,12 +200,17 @@ def resolve(s, moves):
         return "i_beds"
     if beat == "i_beds":
         i["off_queue"] = r.get("on_mats", 0)
+        # Test is a witnessed successful dry walk, never a remote endorsement.
+        i["repair_tested"] = actions == {"repair", "test"} and len(set(r["location"].values())) == 1
         i["return_route"] = {}
         if "platform" in actions:
             i["sorting_deck"] = [p for p, move in moves.items() if move == "platform"]
         for seat, action in moves.items():
             if action in ("towpath", "inland"):
                 i["return_route"][seat] = action
+            elif action in ("repair", "test"):
+                if i["repair_tested"]:
+                    i["beds"][r["location"][seat]] = ["repair"]
             elif action in actions and action != "platform":
                 beds = i["beds"].setdefault(r["location"][seat], [])
                 if action not in beds:
