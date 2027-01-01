@@ -1,5 +1,6 @@
 """Offline split-level assembly. All UUIDs except source handles are proposed assignments."""
 import argparse
+import cue_sounds as foley
 from hashlib import sha256
 import shutil
 from pathlib import Path
@@ -81,7 +82,7 @@ def reg(row,assets):
         if not walk:
             models[part]=dict(root=uid(name+'/root'),placement=uid(name+'/item'),at=POS)
         models[part].update(physics=uid(name+'/physics'),walkOn=walk,contact=code+'/contact/'+p['name']+'.obj',
-                            triangles=p['triangles'],cornerEdges=p['sharedEdges'])
+                            triangles=p['triangles'],cornerEdges=p['sharedEdges'],cornerJoins=len(p['joins']))
     verify(models['floor']['walkOn'] and not models['barrier']['walkOn'],'collision')
     actors=row['actors']
     # Reserve backup start slots on distinct flat accessible cells near the party.
@@ -99,9 +100,12 @@ def reg(row,assets):
     starts=[dict(player=i,id=uid(code+'/start/'+str(i)),template='e1dd1fce-eb20-4824-b232-5a78344351b1',at=p)
             for i,p in enumerate(seats)]
     cue=perform.cue(code)
+    cuts=staging.cue(row)
+    verify(cuts and cuts['profile']==cue['profile'],'missing or wrong speaker')
     verify(perform.ROWS[code]['site']==row['site'],'cast location')
-    proxy=bindings.FEMALE if cue['profile'] in ('iri','pella','tenni','osh') else bindings.MALE
+    proxy=bindings.FEMALE if cue['voiceRole'] in ('iri','pella','tenni','osh','bess') else bindings.MALE
     host=dict(id=uid(code+'/presenter'),template=proxy,brief=cue,
+              sounds=[f"foley/{cue['direction']['sound']}-{i}.wav" for i in range(3)],
               at=actors['G'],role='local stand-in only; never transfer player membership')
     items=[]
     for item in row['placements']:
@@ -124,7 +128,7 @@ def reg(row,assets):
     for edge in out:
         edge.update(fromMark=actors['X'],toLevel='VW_Bank_'+edge['target'],carry=['world','L','R'],auto=False)
     return dict(level=level,scene=code,physical=prefix,gm=True,starts=starts,presenter=host,items=items,
-                presentation=staging.cue(row),
+                presentation=cuts,
                 resources=models,transitions=out,actors=actors,
                 lamps=[[round(13+x,4),round(2+z,4),round(4-y,4)] for x,y,z in row['lamps']],
                 sun=row['sun'],minimapRequiredXZ=[0,0,26,20],probeCentre=[13,5,10],
@@ -175,6 +179,8 @@ def validate(rows,goal,original,plan):
         verify([p['at'] for p in r['starts'][:2]]==[r['actors'][k] for k in 'LR'],'slot identity')
         verify(r['resources']['floor']['walkOn'] and not r['resources']['barrier']['walkOn'],'contact')
     verify(len(set(ids))==len(ids)==1305,'id collision or missing resource')
+    verify(all(not r['resources']['barrier']['cornerEdges'] for r in rows),'open seam')
+    verify(all(len(r['presentation']['beats'])>=2 for r in rows),'missing performance')
     return len(ids)
 
 
@@ -237,7 +243,8 @@ def rehearsal(folder,assets):
     print('identities',total,'briefs',len(profiles),'routes 4 negatives 9')
     print('edges',Counter(e['kind'] for r in records for e in r['transitions']))
     print('visual triangles',sum(load(assets/r['scene']/'visual.json')['triangles'] for r in records))
-    print('diagonal contacts',[(r['scene'],r['resources']['barrier']['cornerEdges']) for r in records if r['resources']['barrier']['cornerEdges']])
+    print('shots',sum(len(r['presentation']['beats']) for r in records))
+    print('corner joins',sum(r['resources']['barrier']['cornerJoins'] for r in records))
     print('goal',digest(folder/'VWReach23.txt'))
     print('bytes',sum(f.stat().st_size for p in (assets,folder) for f in p.rglob('*') if f.is_file()))
 
@@ -273,9 +280,10 @@ def build():
         verify(visual['placement']==physics['position']==POS,'origin')
         write(dest/'visual.json',visual)
         rows.append(reg(load(src/'map.json'),assets))
-    write(assets/'receipt.json',inventory(assets))
     goal=story(original,rows)
     total=validate(rows,goal,original,plan)
+    foley.export(sub(assets/'foley'))
+    write(assets/'receipt.json',inventory(assets))
     mat=textures(assets/'textures',sub(folder/'dds'))
     (folder/'VWReach23.txt').write_bytes(goal.encode())
     for row in rows:

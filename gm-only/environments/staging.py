@@ -71,6 +71,15 @@ CUTS = {
 }
 
 
+from early_cuts import CUTS as EARLY
+from late_cuts import CUTS as LATE
+
+if CUTS.keys() & EARLY.keys() or (CUTS.keys() | EARLY.keys()) & LATE.keys():
+    raise ValueError('Duplicate visit')
+CUTS.update(EARLY)
+CUTS.update(LATE)
+
+
 def cue(row):
     scene = row['scene']
     if scene not in CUTS:

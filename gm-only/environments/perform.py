@@ -1,5 +1,10 @@
 """Performer briefs for unscripted local speech. No synthesized audio or actor imitation."""
 import json
+from ensemble import PROFILES
+
+# Local English presets. Profiles retain a single speaker across return visits.
+SPEAKERS = dict(iri=3,pella=20,sol=13,jori=8,kett=25,tenni=9,osh=21,nio=26,
+                cast=18,crew=14,growers=22,gardeners=5,ulli=11,bess=2,etti=15,hesh=27,merrit=10)
 from pathlib import Path
 
 BOOK=Path(__file__).resolve().parents[1]/'design'
@@ -59,10 +64,16 @@ CAST={
           'Ask which detail convinced them. Keep copying, attribution and consent separate.'),
 }
 
+def voice_role(code):
+    # In these visits the conflict owner is elsewhere. Only a witness can speak.
+    return 'crew' if code in ('Z01','Z02') else ROWS[code]['role']
+
+
 def cue(code):
     row=ROWS[code]
-    role=row['role']
+    role=voice_role(code)
     voice,gesture,limit=CAST[role]
-    return dict(profile=role,voice=voice,blocking=gesture,limit=limit,
+    return dict(profile=row['role'],voiceRole=role,speaker=SPEAKERS[role],direction=PROFILES[role],
+                voice=voice,blocking=gesture,limit=limit,
                 source=row['file'],gmOnlyObjective=row['objective'],
                 delivery='local generation from observed facts only; suppress private facts; public subtitle fallback')
