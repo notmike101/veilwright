@@ -7,8 +7,6 @@ import re
 import struct
 from uuid import UUID, uuid5
 
-from PIL import Image
-
 from goals import LEVER_TEMPLATE
 
 HERE = Path(__file__).resolve().parent
@@ -104,11 +102,12 @@ def manifest(block, bounds, goal):
                 material=material,maps=maps,models=models,placements=rows)
 
 
-def textures(dest):
+def textures(dest, geometry=WORK/"geometry"):
+    from PIL import Image
     # Use the existing local Base_PBR working convention. Check channel order in editor.
     planes={}
     for source in ("Color","Normal","RMH"):
-        with Image.open(WORK/"geometry"/f"VW_Workshop_{source}.png") as im:
+        with Image.open(geometry/f"VW_Workshop_{source}.png") as im:
             assert im.mode=="RGB" and im.size==(2560,2048)
             planes[source]=im.resize((1024,1024), Image.Resampling.LANCZOS).split()
     r,g,b=planes["Normal"]

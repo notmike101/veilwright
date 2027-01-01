@@ -162,3 +162,72 @@ class Reaches(Banks):
             self.assertEqual(scenes[code]['phase'],scenes[anchor]['phase'])
         for day,next_day in [('A12','B01'),('B12','C01')]:
             self.assertEqual(scenes[day]['next'],next_day)
+
+    def test_offline_handoff(self):
+        from tempfile import TemporaryDirectory
+        import handoff as h
+        import session_fixture
+        self.assertEqual(session_fixture.exercise(),14)
+        self.assertEqual(h.PIN,self.digest)
+        h.ROOT.mkdir(exist_ok=True)
+        h.mesh.physical(h.ROOT)
+        with TemporaryDirectory(dir=h.ROOT,prefix='handoff-') as d:
+            root=Path(d)
+            source=h.sub(root/'source')
+            assets=h.sub(root/'assets')
+            for name,data in self.files.items():
+                if name=='bank.mtl' or name.startswith('A01/'):
+                    (source/name).parent.mkdir(parents=True,exist_ok=True)
+                    (source/name).write_bytes(data)
+            src=source/'A01'
+            dest=h.sub(assets/'A01')
+            visual=h.mesh.export(src,h.sub(dest/'visual'))
+            h.write(dest/'visual.json',visual)
+            physics=h.contact.export(src,h.sub(dest/'contact'))
+            self.assertEqual(visual['placement'],physics['position'])
+            r=h.reg(self.maps[0],assets)
+            self.assertEqual(r['starts'][0]['at'],r['actors']['L'])
+            self.assertEqual(r['resources']['barrier']['cornerEdges'],1)
+            self.assertEqual(r['resources']['floor']['triangles'],130)
+            self.assertEqual(r['transitions'][0]['toLevel'],'VW_Bank_A02')
+            self.assertEqual(r['presentation']['profile'],r['presenter']['brief']['profile'])
+            h.write(root/'inventory.json',h.inventory(root))
+            pin=h.digest(root/'inventory.json')
+            path=dest/'contact/VW_Walk.obj'
+            path.write_bytes(path.read_bytes()+b'\n')
+            with self.assertRaisesRegex(ValueError,'changed files'):
+                h.inspect(root.name,pin)
+            with self.assertRaises(ValueError):
+                h.inspect('../'+root.name,pin)
+            with self.assertRaises(ValueError):
+                h.reg(self.maps[0],assets)
+
+    def test_cuts_and_registrations(self):
+        import handoff as h
+        import sight
+        import staging
+        goal=h.story(visits.build()[1],self.maps)
+        self.assertEqual(goal.count('GameStarted("VW_Bank_'),52)
+        self.assertEqual(goal.count('CharacterUsedItemTemplate('),1445)
+        self.assertNotIn('GameStarted("VW_All52"',goal)
+        count=0
+        for layout in reaches.layouts():
+            code=layout[0]['scene']
+            row=next(m for m in self.maps if m['scene']==code)
+            cue=staging.cue(row)
+            if code not in ('A01','A02','A03','A04'):
+                self.assertIsNone(cue)
+                continue
+            self.assertEqual(cue['profile'],h.perform.cue(code)['profile'])
+            count+=sight.check(*banks.build(*layout))
+            for beat in cue['beats']:
+                self.assertTrue(beat['intent'] and beat['subtitle'] and beat['when'])
+                self.assertGreater(beat['seconds'],0)
+        self.assertEqual(count,14)
+        import delivery
+        lines=list(delivery.lines())
+        self.assertEqual(len(lines),count)
+        self.assertEqual(len({voice for _,_,_,voice,_ in lines}),4)
+        for _,_,_,_,text in lines:
+            self.assertRegex(text,r'^[A-Za-z]+(?:[,.!?]? [A-Za-z]+)*[.!?]?$')
+            self.assertLessEqual(len(text),160)
