@@ -90,6 +90,33 @@ class DayTwo(Course, unittest.TestCase):
         self.assertEqual(report["missing_core"], [f"C{i:02d}" for i in range(1, 13)])
         self.assertEqual((report["opening_archive_scope"], len(report["missing_optional"])), (4, 16))
 
+    def test_two_approaches_on_flat_floor(self):
+        # A conservative source check only. No engine AI grid or animations here.
+        # Sample half-metre centres with one metre clear of each fixed point.
+        width, depth = self.plan["extent"]
+        free = set(product(range(2, 2*width-1), range(2, 2*depth-1)))
+        sites = []
+        for row in self.plan["placements"]:
+            x, _, z = row["at"]
+            cx, cz = 2*x, 2*z
+            nearby = {(i, j): (i-cx)**2 + (j-cz)**2
+                      for i in range(int(cx)-3, int(cx)+4) for j in range(int(cz)-3, int(cz)+4)}
+            # Leave half a sample in reserve between cardinal neighbours.
+            free.difference_update(p for p, d in nearby.items() if d < 2.5**2)
+            sites.append((row["key"], {p for p, d in nearby.items() if d <= 3**2}))
+        starts = [(x*2, z*2) for x, _, z in self.plan["starts"]]
+        reached = set()
+        pending = starts[:1]
+        while pending:
+            x, z = pending.pop()
+            if (x, z) in free:
+                free.remove((x, z))
+                reached.add((x, z))
+                pending.extend(((x-1, z), (x+1, z), (x, z-1), (x, z+1)))
+        self.assertTrue(set(starts) <= reached)
+        for key, nearby in sites:
+            self.assertTrue(any(dist(a, b) >= 3 for a, b in combinations(reached & nearby, 2)), key)
+
     def test_invalid_extensions(self):
         for change in (dict(world="A11 -B01"), dict(actor=""), dict(world="A12 -B01 A05_Carrier"),
                        dict(set_world="A12"), dict(marker="b02_sieve"), dict(public='unsafe"')):
