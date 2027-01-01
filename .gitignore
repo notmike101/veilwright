@@ -107,6 +107,9 @@
 !/gm-only/opening/visit_labels.py
 !/gm-only/opening/test_visits.py
 !/gm-only/opening/visits.md
+!/gm-only/opening/compiler_readback.py
+!/gm-only/opening/test_compiler_readback.py
+!/gm-only/opening/compiler-readback.md
 !/gm-only/opening/journey.md
 !/gm-only/opening/rise.py
 !/gm-only/opening/test_rise.py
