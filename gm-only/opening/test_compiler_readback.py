@@ -93,6 +93,23 @@ class SyntheticReceipts(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 self.verify(receipt)
 
+    def test_exact_error_variable_traces(self):
+        create = '>>> call CreateVariable("Error")'
+        assign = '>>> call SetVariableType("Error, 4")'
+        traces = (create + "\r\n" + assign + "\r\n") * 5
+        script, kb = reader.source(self.manifest)
+
+        def check(extra):
+            reader.check_text(script, kb, self.generated, self.export, traces + extra + self.log)
+
+        check("")
+        check(assign + "\n" + create + "\n")
+        for line in (create + " suffix", assign + " ", " " + create, '>>> call CreateVariable("Error", 1)',
+                     '>>> call SetVariableType("Error, 4", 5)', '>>> call SetVariableType("Error, 5")',
+                     "Warning: unresolved reference", "Error: invalid event", assign + " Warning: missing"):
+            with self.subTest(line=line), self.assertRaisesRegex(reader.Rejected, "Unexpected diagnostic"):
+                check(line + "\n")
+
     def test_semantic_changes_with_fresh_digests(self):
         g = self.generated
         declarations = [line for line in g.splitlines() if line.startswith('DB_VW_Open_Key("')]

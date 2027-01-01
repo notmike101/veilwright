@@ -84,7 +84,10 @@ def check_text(script, kb, generated, exported, log):
     require(rows(log.split(SUMMARY, 1)[1]) in ([], ["=== DEBUG HOOK 7 Logging ===",
                                                      "=== DEBUG HOOK 7 Logging End ==="]),
             "Unexpected trailing log output")
-    other = log.replace(SUMMARY, "")
+    # The compiler traces a variable literally named Error.
+    traces = {'>>> call SetVariableType("Error, 4")', '>>> call CreateVariable("Error")'}
+    other = "\n".join(line for line in log.replace("\r\n", "\n").split("\n") if line not in traces)
+    other = other.replace(SUMMARY, "")
     require(not re.search(r'\b(?:warnings?|errors?|fatal|exception)\b', other, re.I),
             "Unexpected diagnostic")
 
