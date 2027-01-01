@@ -82,6 +82,8 @@
 !/gm-only/opening/journey.py
 !/gm-only/opening/invitations.py
 !/gm-only/opening/test_journey.py
+!/gm-only/opening/readiness.py
+!/gm-only/opening/test_readiness.py
 !/gm-only/opening/journey.md
 !/gm-only/opening/rise.py
 !/gm-only/opening/test_rise.py

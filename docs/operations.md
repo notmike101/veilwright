@@ -92,6 +92,29 @@ function Measure-VeilwrightReserve($Root, $Stage, $Archive, $Restore) {
 4. Only after all checks pass, snapshot just the mutable test targets and current profiles and settings into a fresh private directory. Hash each copy. Reuse the verified immutable baseline read-only. Preserve every remaining verified recovery set. Never start a full-copy backup automatically. Recheck free bytes before staging, build, package, launch, archive and restore with the remaining allocations. Record the minimum sampled free bytes per volume and the sample times. Label unobserved intervals explicitly. Two endpoint readings cannot establish a continuous low-water mark.
 5. Stop new work if headroom falls short. Preserve the rollback window. Close writers, archive only attributable deltas, restore only known test mutations from verified copies and compare the entire inventory again. If an unexpected newer file appears, preserve both versions and investigate before replacing anything. Verify links, processes and both firewall policy stores independently. Keep manifests and reports private.
 
+## Single-volume rollback budget
+
+Sample free bytes throughout the source gate. Volume-wide differences include unrelated writes and can miss allocations between samples. They cannot set the native budget.
+
+This opening rehearsal example rounds each file to 4,096-byte clusters. Replace these figures with current measured bounds before scheduling a native run.
+
+| Allocation | Illustrative bytes | Basis |
+| --- | ---: | --- |
+| Staging | 1,361,559,552 | Input tree 560,492,544 plus trial output 211,906,560 plus a conservative 589,160,448 allowance for mutable document and editor copies |
+| Archive | 24,285,184 | One additional input ZIP |
+| Replacement workspace | 4,516,081,664 | Room for every recoverable file alongside its target without creating another backup |
+| Simultaneous subtotal | 5,901,926,400 | Before cache growth, additional evidence archives, other writers and filesystem overhead |
+
+This is a planning scenario. Count a retained file again only when another copy will coexist. Unknown cache growth, missing snapshots or unverified payloads block launch. Never extrapolate a whole campaign by multiplying the opening footprint.
+
+Complete hashing before isolation. Measure restoration and verification separately. The prior trial used 36 minutes of automatic protection with a hard limit of 45 minutes from first mutation. Begin cleanup by minute 25 or earlier if closing, restoration, full rehash and independent checks need more than the remaining eleven minutes. Use the earlier deadline. Never extend a guard to complete a test.
+
+## Two-seat transport boundary
+
+The [direct connection preflight](live.md) can reject unsafe configurations. It cannot prove runtime isolation. The historical LAN procedure is outside loopback-only scope. Use offline paired decisions and separately authorized standalone preparation for host-side checks. Neither establishes client isolation or simultaneous occupancy.
+
+An actual pair needs a supported GM direct-IP mode with platform transport absent, no LAN discovery, no saved destination or relay, and verified loopback-only traffic in both directions for all three processes. Prove containment independently before hosting. A hidden listing, an inbound-only rule and a loopback destination are insufficient. If the runtime enables P2P or containment cannot be established, stop before a lobby. Even a separately authorized isolated lab needs a supported connection method and the same evidence. Never substitute a server ID.
+
 ## Native save plan
 
 The game owns the actual characters, inventory, combat and geometry. The external GM owns only story facts and delivery history. Prove the following procedure in disposable saves before real play.
