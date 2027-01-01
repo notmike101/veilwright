@@ -16,7 +16,7 @@ DAWN = (
 )
 
 
-def build():
+def batches():
     # A single level preserves the exact global and object flags, without a guessed
     # teleport API or a second registration procedure. B01 starts just south of A12.
     first = morning.STATIONS["B01"]
@@ -25,9 +25,12 @@ def build():
     stations = dict(morning.STATIONS, B01={"b01_dawn": ("Resume together", 8, 2), **first})
     rules = DAWN + tuple(replace(r, world=r.world + " B01_Awake") if r.marker in first else r
                          for r in morning.RULES)
-    batches = day_one.BATCHES + ((stations, rules), (relay.STATIONS, relay.RULES),
-                                 (refuge.STATIONS, refuge.RULES))
-    return day_one.build(batches, level=LEVEL, through=2)
+    return day_one.BATCHES + ((stations, rules), (relay.STATIONS, relay.RULES),
+                              (refuge.STATIONS, refuge.RULES))
+
+
+def build():
+    return day_one.build(batches(), level=LEVEL, through=2)
 
 
 if __name__ == "__main__":

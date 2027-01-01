@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 
-import day_two
+import day_three
 from convert import physical, verified_tool
 from goals import HERE, RULES, source
 from invitations import STOPS
@@ -37,7 +37,7 @@ def coverage():
                 uses=len(RULES), missing_core=sorted(core - mapped), missing_optional=sorted(optional))
 
 
-def campaign_coverage(builder=day_two.build):
+def campaign_coverage(builder=day_three.build):
     """Count one continuous course. Historical builds overlap it."""
     opening = coverage()
     plan, text = builder()

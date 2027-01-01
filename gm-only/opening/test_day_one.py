@@ -42,36 +42,56 @@ class Course(EmittedGoal):
                     for personal, flag, _ in guards:
                         for slot in ((1, 2) if personal else (0,)):
                             keep[slot].add(flag)
-            pending = list(frontier)
-            frontier = set()
-            seen = set()
-            while pending:
-                flags = pending.pop()
-                if flags in seen:
-                    continue
-                seen.add(flags)
-                enabled = 0
-                for seat, key in product((1, 2), scene["controls"]):
-                    matches = [n for n, (guards, _) in enumerate(self.rules[key])
-                               if all((name in flags[seat if personal else 0]) == value
-                                      for personal, name, value in guards)]
-                    if not matches:
-                        continue
-                    self.assertEqual(len(matches), 1, key)
-                    enabled += 1
-                    visited.add((key, matches[0]))
-                    self.flags = [set(group) for group in flags]
-                    self.use(seat, key)
-                    self.assertNotEqual(self.flags, list(flags))
-                    if scene["scene"] in self.flags[0]:
-                        for player, marker in product((1, 2), scene["controls"]):
-                            self.use(player, marker, False)
-                        frontier.add(tuple(frozenset(group & live) for group, live in zip(self.flags, keep)))
-                    else:
-                        pending.append(tuple(map(frozenset, self.flags)))
-                self.assertGreater(enabled, 0, (scene["scene"], flags))
+            # Histories with identical current guards share the same local search.
+            # Reattach dormant facts on exit. The emitted language only sets flags.
+            reads = [set(), set(), set()]
+            for key in scene["controls"]:
+                for guards, _ in self.rules[key]:
+                    for personal, flag, _ in guards:
+                        for slot in ((1, 2) if personal else (0,)):
+                            reads[slot].add(flag)
+            exits = {}
+            following = set()
+            for history in frontier:
+                entry = tuple(flags & used for flags, used in zip(history, reads))
+                if entry not in exits:
+                    exits[entry] = set(self.explore(scene, entry, keep, visited))
+                    self.assertTrue(exits[entry])
+                dormant = tuple(flags & live for flags, live in zip(history, keep))
+                for result in exits[entry]:
+                    following.add(tuple(x | y for x, y in zip(dormant, result)))
+            frontier = following
             self.assertTrue(frontier)
         self.assertEqual(len(visited), self.plan["uses"])
+
+    def explore(self, scene, entry, keep, visited):
+        pending = [entry]
+        seen = set()
+        while pending:
+            flags = pending.pop()
+            if flags in seen:
+                continue
+            seen.add(flags)
+            enabled = 0
+            for seat, key in product((1, 2), scene["controls"]):
+                matches = [n for n, (guards, _) in enumerate(self.rules[key])
+                           if all((name in flags[seat if personal else 0]) == value
+                                  for personal, name, value in guards)]
+                if not matches:
+                    continue
+                self.assertEqual(len(matches), 1, key)
+                enabled += 1
+                visited.add((key, matches[0]))
+                self.flags = [set(group) for group in flags]
+                self.use(seat, key)
+                self.assertNotEqual(self.flags, list(flags))
+                if scene["scene"] in self.flags[0]:
+                    for player, marker in product((1, 2), scene["controls"]):
+                        self.use(player, marker, False)
+                    yield tuple(frozenset(group & live) for group, live in zip(self.flags, keep))
+                else:
+                    pending.append(tuple(map(frozenset, self.flags)))
+            self.assertGreater(enabled, 0, (scene["scene"], flags))
 
 
 class DayOne(Course, unittest.TestCase):

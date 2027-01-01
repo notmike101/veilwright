@@ -19,11 +19,7 @@ import relay_controls
 from test_day_one import Course
 
 
-class DayTwo(Course, unittest.TestCase):
-    def setUp(self):
-        self.plan, text = day_two.build()
-        self.parse(text)
-
+class Continuous(Course):
     def play(self, path, flip=False):
         for seat, key in path:
             self.use(3 - seat if flip else seat, key)
@@ -35,38 +31,32 @@ class DayTwo(Course, unittest.TestCase):
         self.use(1, "b01_dawn")
         self.use(2, "b01_dawn")
 
-    def test_source_readback(self):
-        # Compare all previously emitted files, not just the registration count.
-        previous = day_one.sources()
-        self.assertEqual(sha256(previous["manifest.json"]).hexdigest(),
-                         "32120f2d1967b352f1e393bed1bcc92f985fc54f40a6f1329e3199bd5d7eb022")
-        original, _ = day_one.build()
-        self.assertEqual(self.plan["placements"][:60], original["placements"])
-        files = day_one.sources(day_two.build)
-        self.assertEqual(files, day_one.sources(day_two.build))
+    def check_sources(self, builder, level, days, controls, uses):
+        files = day_one.sources(builder)
+        self.assertEqual(files, day_one.sources(builder))
         manifest = json.loads(files.pop("manifest.json"))
         self.assertEqual(manifest.pop("sha256"), {k: sha256(v).hexdigest() for k, v in files.items()})
         self.assertEqual(manifest, self.plan)
-        goal = files.pop("Story/RawFiles/Goals/VW_Days12.txt")
+        goal = files.pop(f"Story/RawFiles/Goals/{level}.txt")
         self.assertEqual(goal, self.text.replace("\n", "\r\n").encode("ascii"))
-        self.assertEqual(self.text.count('GameStarted("VW_Days12", 1)'), 1)
-        self.assertEqual(self.text.count("CharacterUsedItemTemplate("), 175)
-        self.assertEqual(len(files), 151)
-        self.assertEqual(manifest["extent"], [64, 96])
+        self.assertEqual(self.text.count(f'GameStarted("{level}", 1)'), 1)
+        self.assertEqual(self.text.count("CharacterUsedItemTemplate("), uses)
+        self.assertEqual(len(files), controls)
+        self.assertEqual(manifest["extent"], [64, days*48])
         self.assertEqual(len(self.bindings), len(files))
         for i, scene in enumerate(manifest["scenes"]):
-            self.assertEqual(scene["scene"], "AB"[i//12] + f"{i%12+1:02d}")
-            self.assertEqual(scene["next"], manifest["scenes"][i+1]["scene"] if i < 23 else None)
+            self.assertEqual(scene["scene"], "ABC"[i//12] + f"{i%12+1:02d}")
+            self.assertEqual(scene["next"], manifest["scenes"][i+1]["scene"] if i < days*12-1 else None)
         points = list(manifest["starts"])
         for row in manifest["placements"]:
             uid = str(uuid5(UUID("3b9b2db1-8faf-48b1-b0a8-33a2e359a301"), "item:" + row["key"]))
             key = self.bindings[uid]
             self.assertEqual(key, row["key"])
-            root = ET.fromstring(files.pop(f"Levels/VW_Days12/Items/{uid}.lsx"))
+            root = ET.fromstring(files.pop(f"Levels/{level}/Items/{uid}.lsx"))
             item, = root.findall(".//node[@id='GameObjects']")
             fields = {a.get("id"): a.get("value") for a in item.iter("attribute")}
             self.assertEqual(fields["MapKey"], uid)
-            self.assertEqual(fields["LevelName"], "VW_Days12")
+            self.assertEqual(fields["LevelName"], level)
             self.assertEqual(fields["Type"], "item")
             self.assertEqual(self.triggers[key], {"PUZ_Lever_Floor_A_" + fields["TemplateName"]})
             self.assertEqual(fields["TemplateName"], "b2caaad3-a783-43ea-a371-dcb77628823d")
@@ -80,15 +70,11 @@ class DayTwo(Course, unittest.TestCase):
             self.assertEqual(points[-1], row["at"])
             index = 4*int(z//16) + (int(x//16) if z//16 % 2 == 0 else 3-int(x//16))
             self.assertEqual(y, 0)
-            self.assertTrue(2 <= x <= 62 and 2 <= z <= 94)
+            self.assertTrue(2 <= x <= 62 and 2 <= z <= days*48-2)
             self.assertEqual(row["scene"], manifest["scenes"][index]["scene"])
             self.assertIn(key, manifest["scenes"][index]["controls"])
         self.assertFalse(files)
         self.assertTrue(all(dist(a, b) >= 2 for a, b in combinations(points, 2)))
-        report = readiness.campaign_coverage()
-        self.assertEqual((report["mapped"], report["controls"], report["uses"]), (24, 151, 175))
-        self.assertEqual(report["missing_core"], [f"C{i:02d}" for i in range(1, 13)])
-        self.assertEqual((report["opening_archive_scope"], len(report["missing_optional"])), (4, 16))
 
     def test_two_approaches_on_flat_floor(self):
         # A conservative source check only. No engine AI grid or animations here.
@@ -116,6 +102,25 @@ class DayTwo(Course, unittest.TestCase):
         self.assertTrue(set(starts) <= reached)
         for key, nearby in sites:
             self.assertTrue(any(dist(a, b) >= 3 for a, b in combinations(reached & nearby, 2)), key)
+
+
+class DayTwo(Continuous, unittest.TestCase):
+    def setUp(self):
+        self.plan, text = day_two.build()
+        self.parse(text)
+
+    def test_source_readback(self):
+        # Compare all previously emitted files, not just the registration count.
+        previous = day_one.sources()
+        self.assertEqual(sha256(previous["manifest.json"]).hexdigest(),
+                         "32120f2d1967b352f1e393bed1bcc92f985fc54f40a6f1329e3199bd5d7eb022")
+        original, _ = day_one.build()
+        self.assertEqual(self.plan["placements"][:60], original["placements"])
+        self.check_sources(day_two.build, "VW_Days12", 2, 151, 175)
+        report = readiness.campaign_coverage(day_two.build)
+        self.assertEqual((report["mapped"], report["controls"], report["uses"]), (24, 151, 175))
+        self.assertEqual(report["missing_core"], [f"C{i:02d}" for i in range(1, 13)])
+        self.assertEqual((report["opening_archive_scope"], len(report["missing_optional"])), (4, 16))
 
     def test_invalid_extensions(self):
         for change in (dict(world="A11 -B01"), dict(actor=""), dict(world="A12 -B01 A05_Carrier"),
