@@ -84,6 +84,11 @@
 !/gm-only/opening/test_journey.py
 !/gm-only/opening/readiness.py
 !/gm-only/opening/test_readiness.py
+!/gm-only/opening/day_one.py
+!/gm-only/opening/afternoon_controls.py
+!/gm-only/opening/evening_controls.py
+!/gm-only/opening/test_day_one.py
+!/gm-only/opening/day-one.md
 !/gm-only/opening/journey.md
 !/gm-only/opening/rise.py
 !/gm-only/opening/test_rise.py

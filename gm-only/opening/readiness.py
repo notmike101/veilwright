@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 
+import day_one
 from convert import physical, verified_tool
 from goals import HERE, RULES, source
 from invitations import STOPS
@@ -15,6 +16,7 @@ CONTROLS = {"A01": ("apron", "bank"), "A02": ("shelf", "drum", "fork"),
 
 
 def coverage():
+    """Scope of the retained opening build only, independent of newer source."""
     book = json.loads((HERE.parent / "design/inventory.json").read_text(encoding="utf8"))
     layout = json.loads((HERE / "block.json").read_text(encoding="utf8"))
     core = {row["id"] for row in book["scenes"] if row["quest"]}
@@ -33,6 +35,23 @@ def coverage():
             raise ValueError("Control assigned to the wrong scene")
     return dict(core=len(core), optional=len(optional), mapped=len(mapped), controls=len(controls),
                 uses=len(RULES), missing_core=sorted(core - mapped), missing_optional=sorted(optional))
+
+
+def campaign_coverage():
+    """Count the validated Day 1 course once. Its first four scenes replace the opening."""
+    opening = coverage()
+    plan, text = day_one.build()
+    names = [scene["scene"] for scene in plan["scenes"]]
+    bindings = re.findall(r'DB_VW_Open_Key\("([a-f0-9-]+)", "(\w+)"\);', text)
+    placements = [(row["id"], row["key"]) for row in plan["placements"]]
+    events = re.findall(r'DB_VW_Open_Key\(_ID, "(\w+)"\)', text)
+    if (names[:len(CONTROLS)] != list(CONTROLS) or sorted(bindings) != sorted(placements)
+            or len(set(uid for uid, _ in bindings)) != len(placements)
+            or set(events) != {key for _, key in placements} or len(events) != plan["uses"]):
+        raise ValueError("Missing generated action, registration or instance")
+    return dict(opening, mapped=len(names), controls=len(placements), uses=len(events),
+                missing_core=sorted(set(opening["missing_core"]) - set(names)),
+                opening_archive_scope=opening["mapped"], evidence="source only")
 
 
 def digest(path):
@@ -114,7 +133,7 @@ if __name__ == "__main__":
     cli.add_argument("--capture", type=Path)
     cli.add_argument("--require-full", action="store_true")
     args = cli.parse_args()
-    report = coverage()
+    report = campaign_coverage()
     if args.phase2:
         report["fixtures"] = snapshots(physical(Path(os.path.abspath(args.phase2))))
     if args.capture:

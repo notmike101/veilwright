@@ -8,9 +8,9 @@ from uuid import UUID, uuid5
 from goals import HERE, OUTPUT, source
 
 
-class OpeningGoal(unittest.TestCase):
-    def setUp(self):
-        self.text = source()
+class EmittedGoal:
+    def parse(self, text):
+        self.text = text
         self.bindings = dict(re.findall(r'DB_VW_Open_Key\("([a-f0-9-]+)", "(\w+)"\);', self.text))
         self.rules = {}
         # Read the generated conditions and calls, independently of the author's Use rows.
@@ -53,6 +53,11 @@ class OpeningGoal(unittest.TestCase):
                 for actor, name in writes:
                     self.flags[seat if actor else 0].add(name)
         self.assertEqual(applicable, int(expect), (seat, marker, self.flags))
+
+
+class OpeningGoal(EmittedGoal, unittest.TestCase):
+    def setUp(self):
+        self.parse(source())
 
     def test_source(self):
         if OUTPUT.exists():
