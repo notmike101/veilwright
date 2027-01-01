@@ -55,6 +55,10 @@ No paid model service is called by the rehearsal. Development time, inference el
 
 ## Before allocating a native trial
 
+For a migrated checkout, first record the absolute working directory and verify every worktree pointer, source root, interpreter, tool, cache, temporary directory and output destination against the current local volume. Reject stale absolute destinations, including paths embedded inside old recovery manifests. Preserve the original manifest byte for byte. Compare a separate, reviewed inventory by root role and relative path against current hashes before trusting it. Never follow a historical path to another drive.
+
+On a single C volume, count the project, game, editor, profiles, staging, archives and recovery writes together. Measure actual free bytes again before the run. The size of a retained backup is neither the peak write estimate nor permission to create a second copy. Offline source checks allocate zero native staging, native archive and native restoration bytes. Their dependencies, caches and temporary ledgers still use space. A native run needs fresh measured bounds in all three categories.
+
 Work privately, with the editor, game and sync writers idle. Resolve each destination including junction targets first. The mounted project leaves consume space on the backing volume. Account separately for the installation, Documents, temporary build space, profiles, caches, archives and restore staging. Neither spare room on another volume nor expected cleanup counts towards recovery.
 
 1. Pin a retained recovery manifest and its SHA-256 from the previous successful rollback. Verify the retained originals against it. Check the live game and editor file versions **and** executable hashes. Rebuild the entire live manifest from the same roots and compare paths and hashes, including profiles, settings, saves and dependencies. Stop on extra, missing or changed files, links, unreadable paths, a different version or a missing restore source. A new legitimate save needs a newly reviewed baseline. Never revert it to make the comparison pass.
@@ -85,7 +89,7 @@ function Measure-VeilwrightReserve($Root, $Stage, $Archive, $Restore) {
 }
 ```
 
-4. Only after all checks pass, snapshot just the mutable test targets and current profiles and settings into a fresh private directory. Hash each copy. Reuse the verified immutable baseline read-only. Keep both retained recovery sets. Never start a full-copy backup automatically. Recheck free bytes before staging, build, package, launch, archive and restore with the remaining allocations. Record the minimum sampled free bytes per volume and the sample times. Label unobserved intervals explicitly. Two endpoint readings cannot establish a continuous low-water mark.
+4. Only after all checks pass, snapshot just the mutable test targets and current profiles and settings into a fresh private directory. Hash each copy. Reuse the verified immutable baseline read-only. Preserve every remaining verified recovery set. Never start a full-copy backup automatically. Recheck free bytes before staging, build, package, launch, archive and restore with the remaining allocations. Record the minimum sampled free bytes per volume and the sample times. Label unobserved intervals explicitly. Two endpoint readings cannot establish a continuous low-water mark.
 5. Stop new work if headroom falls short. Preserve the rollback window. Close writers, archive only attributable deltas, restore only known test mutations from verified copies and compare the entire inventory again. If an unexpected newer file appears, preserve both versions and investigate before replacing anything. Verify links, processes and both firewall policy stores independently. Keep manifests and reports private.
 
 ## Native save plan
