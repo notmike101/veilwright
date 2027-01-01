@@ -10,7 +10,7 @@ From the checkout root with Python 3.12 run
 python -B gm-only/opening/day_three.py
 python -B gm-only/opening/day_three.py --write-source
 python -B -m unittest discover -s gm-only/opening -p test_day_three.py
-python -B gm-only/opening/readiness.py
+python -B gm-only/opening/readiness.py --core-only
 ```
 
 The second command writes a new private directory under .local. Verify its manifest before any later import. The generator writes numeric LSX for 234 fixed controls, a single ASCII CRLF goal with 303 guarded uses, and a manifest covering all 235 inputs. No layer, terrain, compiled story or installable package is emitted.
@@ -39,7 +39,7 @@ The 64 by 144 metre flat course keeps the first 151 placements. At the west end 
 | C11 | Alternate caller and operator. Check the handover before teaching the drill. Prior evidence limits the account. |
 | C12 | The author keeps or retracts the first version. The other member may pass or offer an invited sentence or tested drill. Two different members can add a wordless telling. Carrying out the bowl alone adds none. |
 
-The three cut flags are exclusive per cut. Shared notifications contain no private testimony. The flags model selected branches and do not sync the full referee ledger. Optional visits remain outside this build and the full coverage command must still fail.
+The three cut flags are exclusive per cut. Shared notifications contain no private testimony. The flags model selected branches and do not sync the full referee ledger. Optional visits remain outside this build. Use --core-only with --require-full to verify that omission. The [expanded course](visits.md) is the new default readiness target.
 
 ## Evidence boundary
 

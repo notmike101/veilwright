@@ -40,7 +40,7 @@ class DayThree(Continuous, unittest.TestCase):
         previous, old_goal = day_two.build()
         self.assertEqual(previous["placements"], self.plan["placements"][:151])
         self.assertIn(old_goal.split("IF\nCharacterUsedItemTemplate(", 1)[1].split("EXITSECTION")[0], self.text)
-        report = readiness.campaign_coverage()
+        report = readiness.campaign_coverage(day_three.build)
         self.assertEqual((report["mapped"], report["controls"], report["uses"]), (36, 234, 303))
         self.assertEqual(report["missing_core"], [])
         self.assertEqual((report["opening_archive_scope"], len(report["missing_optional"])), (4, 16))
