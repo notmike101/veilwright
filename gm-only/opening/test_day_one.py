@@ -15,13 +15,72 @@ import readiness
 from test_goals import EmittedGoal
 
 
-class DayOne(EmittedGoal, unittest.TestCase):
+class Course(EmittedGoal):
+    def morning(self, result):
+        self.flags = [set(), set(), set(), set()]
+        for seat, key in ((1, "bank"), (2, "shelf"), (1, "stage"), (2, "catch"),
+                          (2, "model"), (1, "model")):
+            self.use(seat, key)
+        key = {"Held": "wardrobe", "Shared": "shoe", "Lost": "send"}[result]
+        self.use(1, key)
+        if result != "Held":
+            self.use(2, key)
+
+    def test_all_reachable_controls(self):
+        # After a cut, forget only flags that no remaining guard can observe.
+        scenes = deepcopy(self.plan["scenes"])
+        # The last A02 handle is usable after its cut until either A03 sight is taken.
+        scenes[1]["controls"].remove("fork")
+        scenes[2]["controls"].append("fork")
+        frontier = {(frozenset(),) * 3}
+        visited = set()
+        for i, scene in enumerate(scenes):
+            future = [key for later in scenes[i+1:] for key in later["controls"]]
+            keep = [set(), set(), set()]
+            for key in future:
+                for guards, _ in self.rules[key]:
+                    for personal, flag, _ in guards:
+                        for slot in ((1, 2) if personal else (0,)):
+                            keep[slot].add(flag)
+            pending = list(frontier)
+            frontier = set()
+            seen = set()
+            while pending:
+                flags = pending.pop()
+                if flags in seen:
+                    continue
+                seen.add(flags)
+                enabled = 0
+                for seat, key in product((1, 2), scene["controls"]):
+                    matches = [n for n, (guards, _) in enumerate(self.rules[key])
+                               if all((name in flags[seat if personal else 0]) == value
+                                      for personal, name, value in guards)]
+                    if not matches:
+                        continue
+                    self.assertEqual(len(matches), 1, key)
+                    enabled += 1
+                    visited.add((key, matches[0]))
+                    self.flags = [set(group) for group in flags]
+                    self.use(seat, key)
+                    self.assertNotEqual(self.flags, list(flags))
+                    if scene["scene"] in self.flags[0]:
+                        for player, marker in product((1, 2), scene["controls"]):
+                            self.use(player, marker, False)
+                        frontier.add(tuple(frozenset(group & live) for group, live in zip(self.flags, keep)))
+                    else:
+                        pending.append(tuple(map(frozenset, self.flags)))
+                self.assertGreater(enabled, 0, (scene["scene"], flags))
+            self.assertTrue(frontier)
+        self.assertEqual(len(visited), self.plan["uses"])
+
+
+class DayOne(Course, unittest.TestCase):
     def setUp(self):
         self.plan, text = day_one.build()
         self.parse(text)
 
     def test_course(self):
-        report = readiness.campaign_coverage()
+        report = readiness.campaign_coverage(day_one.build)
         self.assertEqual((report["mapped"], report["controls"], report["uses"]), (12, 60, 65))
         self.assertEqual(report["opening_archive_scope"], 4)
         self.assertEqual(len(report["missing_core"]), 24)
@@ -86,16 +145,6 @@ class DayOne(EmittedGoal, unittest.TestCase):
             with self.assertRaises(ValueError):
                 day_one.build(groups)
 
-    def morning(self, result):
-        self.flags = [set(), set(), set(), set()]
-        for seat, key in ((1, "bank"), (2, "shelf"), (1, "stage"), (2, "catch"),
-                          (2, "model"), (1, "model")):
-            self.use(seat, key)
-        key = {"Held": "wardrobe", "Shared": "shoe", "Lost": "send"}[result]
-        self.use(1, key)
-        if result != "Held":
-            self.use(2, key)
-
     def test_connected_outcomes(self):
         seen = set()
         count = 0
@@ -120,53 +169,6 @@ class DayOne(EmittedGoal, unittest.TestCase):
                 seen.add((q1, q2, q3))
                 count += 1
         self.assertEqual((count, len(seen)), (132, 27))
-
-    def test_all_reachable_controls(self):
-        # After a cut, forget only flags that no remaining guard can observe.
-        scenes = deepcopy(self.plan["scenes"])
-        # The last A02 handle is usable after its cut until either A03 sight is taken.
-        scenes[1]["controls"].remove("fork")
-        scenes[2]["controls"].append("fork")
-        frontier = {(frozenset(),) * 3}
-        visited = set()
-        for i, scene in enumerate(scenes):
-            future = [key for later in scenes[i+1:] for key in later["controls"]]
-            keep = [set(), set(), set()]
-            for key in future:
-                for guards, _ in self.rules[key]:
-                    for personal, flag, _ in guards:
-                        for slot in ((1, 2) if personal else (0,)):
-                            keep[slot].add(flag)
-            pending = list(frontier)
-            frontier = set()
-            seen = set()
-            while pending:
-                flags = pending.pop()
-                if flags in seen:
-                    continue
-                seen.add(flags)
-                enabled = 0
-                for seat, key in product((1, 2), scene["controls"]):
-                    matches = [n for n, (guards, _) in enumerate(self.rules[key])
-                               if all((name in flags[seat if personal else 0]) == value
-                                      for personal, name, value in guards)]
-                    if not matches:
-                        continue
-                    self.assertEqual(len(matches), 1, key)
-                    enabled += 1
-                    visited.add((key, matches[0]))
-                    self.flags = [set(group) for group in flags]
-                    self.use(seat, key)
-                    self.assertNotEqual(self.flags, list(flags))
-                    if scene["scene"] in self.flags[0]:
-                        for player, marker in product((1, 2), scene["controls"]):
-                            self.use(player, marker, False)
-                        frontier.add(tuple(frozenset(group & live) for group, live in zip(self.flags, keep)))
-                    else:
-                        pending.append(tuple(map(frozenset, self.flags)))
-                self.assertGreater(enabled, 0, (scene["scene"], flags))
-            self.assertTrue(frontier)
-        self.assertEqual(len(visited), self.plan["uses"])
 
     def test_custody_and_recovery(self):
         self.morning("Held")

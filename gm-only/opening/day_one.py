@@ -28,10 +28,10 @@ BATCHES = ((MORNING, goals.RULES), (afternoon_controls.STATIONS, afternoon_contr
            (evening_controls.STATIONS, evening_controls.RULES))
 
 
-def build(batches=BATCHES):
+def build(batches=BATCHES, *, level=LEVEL, through=1):
     """Lay out a serpentine course in metres. Keep actions and placements inseparable."""
     book = json.loads((goals.HERE.parent / "design/inventory.json").read_text(encoding="utf8"))
-    day = [s for s in book["scenes"] if s["day"] == 1 and s["quest"]]
+    day = [s for s in book["scenes"] if s["day"] <= through and s["quest"]]
     cuts = {q["cut"]: q for q in book["quests"]}
     if [s["id"] for s in day] != [scene for group, _ in batches for scene in group]:
         raise ValueError("Missing or reordered scene")
@@ -66,15 +66,16 @@ def build(batches=BATCHES):
         if {key for station in group.values() for key in station} != {r.marker for r in rules}:
             raise ValueError("Unbound station or action")
         uses.extend(rules)
-    validate_rules(uses, owners, cuts)
-    text = goals.render(LEVEL, uses)
-    plan = dict(level=LEVEL, unit="metre", axes="east up south", extent=[64, 64],
+    order = [row["id"] for row in day]
+    validate_rules(uses, owners, cuts, dict(zip(order[1:], order)))
+    text = goals.render(level, uses)
+    plan = dict(level=level, unit="metre", axes="east up south", extent=[64, max(64, 16*((len(day)+3)//4))],
                 starts=[[5, 0, 3], [11, 0, 3], [5, 0, 5], [11, 0, 5]],
                 scenes=scenes, placements=rows, uses=len(uses))
     return plan, text
 
 
-def validate_rules(uses, owners, cuts):
+def validate_rules(uses, owners, cuts, predecessor):
     known_world = {name for rule in uses for name in rule.set_world.split()}
     known_actor = {name for rule in uses for name in rule.set_actor.split()}
     outcomes = {}
@@ -97,7 +98,7 @@ def validate_rules(uses, owners, cuts):
         guards = set(rule.world.split())
         flags = set(rule.set_world.split())
         actors = set(rule.set_actor.split())
-        previous = f"A{int(scene[1:])-1:02d}"
+        previous = predecessor[scene]
         if not {previous, "-" + scene} <= guards or "Member" not in rule.actor.split():
             raise ValueError("Missing transition or party guard")
         allowed = set()
@@ -121,7 +122,7 @@ def validate_rules(uses, owners, cuts):
             raise ValueError("Missing quest alternative")
 
 
-def item_xml(row):
+def item_xml(row, level=LEVEL):
     """Original DE numeric LSX source. Layer membership belongs to the destination editor."""
     root = ET.Element("save")
     ET.SubElement(root, "version", major="3", minor="6", revision="6", build="0",
@@ -135,7 +136,7 @@ def item_xml(row):
 
     attr(item, "MapKey", 22, row["id"])
     attr(item, "Name", 23, "VW_item_" + row["key"])
-    attr(item, "LevelName", 22, LEVEL)
+    attr(item, "LevelName", 22, level)
     attr(item, "Type", 22, "item")
     attr(item, "TemplateName", 22, row["template"])
     attr(item, "DisplayName", 28, row["label"], handle="ResStr_" + row["id"].replace("-", ""))
@@ -149,26 +150,27 @@ def item_xml(row):
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
-def sources():
-    plan, text = build()
-    files = {"Story/RawFiles/Goals/VW_Day01.txt": text.replace("\n", "\r\n").encode("ascii")}
+def sources(builder=build):
+    plan, text = builder()
+    level = plan["level"]
+    files = {f"Story/RawFiles/Goals/{level}.txt": text.replace("\n", "\r\n").encode("ascii")}
     for row in plan["placements"]:
-        files[f"Levels/{LEVEL}/Items/{row['id']}.lsx"] = item_xml(row)
+        files[f"Levels/{level}/Items/{row['id']}.lsx"] = item_xml(row, level)
     plan["sha256"] = {name: sha256(data).hexdigest() for name, data in files.items()}
     files["manifest.json"] = (json.dumps(plan, indent=2) + "\n").encode()
     return files
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def emit(builder, prefix, description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--write-source", action="store_true")
-    files = sources()
+    files = sources(builder)
     if parser.parse_args().write_source:
         private = goals.HERE.parents[1] / ".local"
         if private.resolve() != private or private.is_junction():
             raise SystemExit("Use physical private storage")
         private.mkdir(exist_ok=True)
-        dest = Path(tempfile.mkdtemp(prefix="day-one-", dir=private))
+        dest = Path(tempfile.mkdtemp(prefix=prefix, dir=private))
         for name, data in files.items():
             path = dest / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -176,3 +178,7 @@ if __name__ == "__main__":
                 output.write(data)
         print(dest.name)
     print(len(files), "text sources including manifest,", sum(map(len, files.values())), "bytes")
+
+
+if __name__ == "__main__":
+    emit(build, "day-one-", __doc__)
