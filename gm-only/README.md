@@ -6,6 +6,8 @@
 
 Start with [the three-day GM manuscript](design/README.md) for the current sourcebook edition. It includes a referee guide, scene inventory, alternate routes and a separate timing audit. Use the [three-day offline runner](opening/journey.md) for paired decisions and optional routes. The older rehearsal and native experiments below remain independent reference fixtures. Their history, assets and outcomes do not transfer to the new campaign.
 
+See [Day 1 environment production](environments/README.md) for the twelve offline physical layouts, editable Blender build and placement readback.
+
 ## Orvel sourcebook
 
 [Referee guide and setting spoilers](world/README.md) · [Player-safe book](../world/README.md). Run `python -B gm-only/world/check.py` from the repository root to check the split and links. Review new prose and chart labels for spoilers separately.
