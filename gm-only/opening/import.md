@@ -205,6 +205,31 @@ The detached environment trial used source `0f59260`, game 3.6.117.3735 and edit
 * **Limits.** Saved stair samples were 1.50 and 1.25 m against authored 1.336 and 1.002 m. A side-facing actor showed toe overhang. A perpendicular stair view and saved actor heights remain outstanding. Start words were 80, 0, 0, 0. All eleven controls offered a cursor and an ordinary approach, some with visible arm movement. The NPC cannot exercise adventurer-only rules. No four-spawn, two-client or persistent progression result follows. Automatic approval review denied the explicit save as a persistent Documents write. The normal exit produced matching level caches. No reload was attempted.
 * **Recovery.** The game and editor closed before rollback. Thirteen originals were restored and 31 new files archived and removed. All 32,740 hashes matched the retained manifest. All four temporary links were absent, both policy stores matched and no test process remained. The post-check recorded 12,158,373,888 free bytes on the scratch volume. No continuous free-space minimum was measured. Roughly eight minutes of GM inspection included automation and setup and count as zero timed adventurer minutes.
 
+## Read-only coverage and migrated receipts
+
+From the production worktree run these with Python 3.12. The first command only needs source. The second assumes a physical sibling fixture directory and an earlier preparation capture below this checkout. None starts a converter or writes native resources.
+
+```powershell
+python -B gm-only/opening/readiness.py
+python -B gm-only/opening/readiness.py --phase2 ../phase2 --capture .local/native-41
+python -B gm-only/opening/readiness.py --require-full
+```
+
+The third command deliberately fails on missing native coverage. Inspect the returned IDs. The 36 core scenes and 16 optional visits have [paired rehearsal](journey.md) decisions. The opening maps four core scenes in one quest. The later yard design has no control binding. There is no automatic ledger transfer to native flags.
+
+| Cut | Controls | Required two-seat evidence |
+| --- | --- | --- |
+| A01 | apron or bank | Only the first valid action advances. Check each actor's eligibility. |
+| A02 | shelf or drum, optional fork | Have the other adventurer take the second job. Reject late changes at the next cut. |
+| A03 | stage and catch, then model | Use separate observers. The first model operator cannot confirm their own finding. |
+| A04 | wardrobe, shoe or send | Exercise refusal and confirmation separately. Check one terminal result, then retry every handle from both seats. |
+
+The archived audit recomputes the 77-file manifest, compares both saved package copies and checks raw source against the generator. The preparation text has 416 knowledge-base lines. The raw goal also includes six nonblank structural lines. The audit cannot extract a package, decode bytecode or prove loading. A changed payload needs a fresh compile and independent readback.
+
+For the separate historical [probe](../../docs/probe.md), use `guard-start` for before, `clear` for after, `storm` for the preset and `native-resave` for the saved reference. The scene and two cache hashes of `pair` match `clear`. The folder named `after` lacks the required fixture. The converter lives under `lslib/Packed/Tools`. The audit checks the pinned distribution, extracted tools and snapshot relationships. It cannot infer actor counts from opaque binary files.
+
+The older `gm-only/stage.py` requires its three inputs under its own physical `.local`. A sibling path correctly fails. For a later authorized detached conversion, use the checkout owning those snapshots with a matching reviewed script, or verify small private copies inside the consuming checkout. Never relax path checks, follow stale links or write to a live campaign.
+
 ## Two-avatar acceptance on the exact compiled revision
 
 Record the package SHA-256, module revision, scene-cache ID, AI grid hash and build time. Use two disposable adventurers under local isolation only. Verify [the guarded route and its refusal](goals.md#referee-card), including handoff of a repeated lever to the other character. Reject any inventory UI or unintended loot.

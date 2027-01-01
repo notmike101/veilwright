@@ -45,13 +45,19 @@ try {
 
     assert.equal((await event(1, 1, 'p1', 'inspect')).cue, 'inspect');
     assert.equal((await event(2, 1, 'p2', 'bypass')).cue, 'bypass');
-    assert.equal((await event(3, 1, 'host', 'close')).state.day, 2);
+    const dayOneClose = await event(3, 1, 'host', 'close');
+
+    assert.equal(dayOneClose.cue, 'checkpoint');
+    assert.equal(dayOneClose.state.day, 2);
     const recalled = await event(4, 2, 'p1', 'inspect');
 
     assert.equal(recalled.cue, 'return');
     assert.equal(recalled.state.bypasses, 1);
     assert.equal((await event(5, 2, 'p2', 'other')).source, 'offline');
-    assert.equal((await event(6, 2, 'host', 'close')).state.day, 3);
+    const dayTwoClose = await event(6, 2, 'host', 'close');
+
+    assert.equal(dayTwoClose.cue, 'checkpoint');
+    assert.equal(dayTwoClose.state.day, 3);
     const elapsed = performance.now() - start;
 
     console.info('Six offline events across fresh processes in %d ms. Day two recalled the bypass.', Math.round(elapsed));
@@ -59,10 +65,18 @@ try {
 
     assert.ok(duplicate.duplicate && !duplicate.cue);
     await assert.rejects(event(2, 1, 'p1', 'bypass'), /Conflicting/);
+    await assert.rejects(event(1, 1, 'p1', 'bypass'), /Conflicting/);
     await assert.rejects(event(7, 2, 'p1', 'inspect'), /Checkpoint/);
     await assert.rejects(event(8, 3, 'p1', 'inspect'), /Checkpoint/);
     await assert.rejects(event(7, 3, 'p1', 'close'), /Invalid/);
+    await assert.rejects(event(0, 1, 'p1', 'inspect'), /Invalid rehearsal event/);
+    await assert.rejects(event(7, 4, 'p1', 'inspect'), /Invalid rehearsal event/);
+    await assert.rejects(event(7, 3, 'p9', 'inspect'), /Invalid rehearsal event/);
     await assert.rejects(call('event', '{'), /Invalid/);
+    const oversized = JSON.stringify({ seq: 1, day: 1, actor: 'p1', action: 'x'.repeat(300) });
+
+    await assert.rejects(call('event', oversized), /Expected one small event/);
+    await assert.rejects(call('pause'), /Use event, status, stop or resume/);
     assert.equal((await call('stop')).stopped, true);
     await assert.rejects(event(7, 3, 'p1', 'other'), /stopped/);
     assert.equal((await call('resume')).seq, 6);
