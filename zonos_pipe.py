@@ -1,5 +1,5 @@
 """Opt-in serial, shared-only ZONOS3 pipe. The sink receives mono float32 at 44.1 kHz."""
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 import hashlib
 import io
 import json
@@ -137,51 +137,70 @@ class WarmSession:
     def closed(self):
         return self._closed.is_set()
 
-    def close(self):
-        self._closed.set()
-        proc = self._proc
-        if proc is not None and proc.poll() is None:
-            proc.kill()
-        # A sink can request shutdown inside deliver. The lock owner reaps on exit.
-        if self._lock.acquire(blocking=False):
-            try:
-                self._reap()
-            finally:
-                self._lock.release()
+    @property
+    def cleanup_pending(self):
+        return self.closed and self._proc is not None
 
-    def _reap(self):
+    def _stop(self):
         self._closed.set()
         proc = self._proc
         if proc is not None:
-            if proc.poll() is None:
-                proc.kill()
+            with suppress(OSError):
+                if proc.poll() is None:
+                    proc.kill()
+
+    def close(self):
+        """False means cleanup is unconfirmed. Retain this session for another close."""
+        if not self._lock.acquire(blocking=False):
+            # Interrupt a blocked read. Only the lock owner can close the pipes.
+            self._stop()
+            return False
+        try:
+            return self._reap()
+        finally:
+            self._lock.release()
+
+    def _reap(self):
+        self._stop()
+        proc = self._proc
+        if proc is None:
+            return True
+        try:
             proc.wait(timeout=2)
-            proc.stdin.close()
-            proc.stdout.close()
-            self._proc = None
+        except (subprocess.TimeoutExpired, OSError):
+            return False
+        finally:
+            for pipe in (proc.stdin, proc.stdout):
+                with suppress(OSError):
+                    pipe.close()
+        self._proc = None
+        return True
 
     @contextmanager
     def _deadline(self, seconds):
-        def expire():
-            self._closed.set()
-            self._proc.kill()
-
-        timer = threading.Timer(seconds, expire)
+        timer = threading.Timer(seconds, self._stop)
         timer.start()
         try:
             yield
         finally:
             timer.cancel()
             timer.join()
-            if self.closed:
-                self._reap()
 
     def start(self, root, worker_sha, folder, pin):
         """Preflight local files, then bound worker preload independently from cues."""
+        binding = (root, worker_sha, folder, pin)
+        if self._binding is not None and self._binding != binding:
+            self.close()
+            return False
         with self._lock:
-            binding = (root, worker_sha, folder, pin)
-            if self.closed or self._proc is not None:
-                return self.ready and self._binding == binding
+            if self.closed:
+                return False
+            if self._proc is not None:
+                if self._binding == binding and self.ready:
+                    return True
+                self._reap()
+                return False
+            self._binding = binding
             self._slots = {}
             try:
                 slots, data = _references(folder, pin)
@@ -200,7 +219,6 @@ class WarmSession:
                     self._proc.stdin.flush()
                     if status(self._proc) != 0:
                         raise RuntimeError("Preload failed")
-                    self._binding = binding
                     self._slots = slots
                 if self.ready:
                     return True
@@ -211,13 +229,15 @@ class WarmSession:
 
     def deliver(self, role, text, *, current, emit, stop):
         """No waiting queue, substitution or retry. A caller can cancel via stop."""
+        if self.closed:
+            return "subtitle"
         if not self._lock.acquire(blocking=False):
             return "busy"
         sent = False
         try:
             if not self.ready:
                 if self._proc is not None:
-                    self._reap()
+                    self._closed.set()
                 return "subtitle"
             key = self._casting.get(role)
             if not isinstance(key, str) or key not in self._approved or key not in self._slots or emit is None:

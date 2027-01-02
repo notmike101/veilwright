@@ -90,6 +90,53 @@ class Warm(unittest.TestCase):
         self.assertTrue(self.proc.stdin.closed)
         self.assertEqual(self.cue(), "subtitle")
 
+    def test_failed_wait_keeps_cleanup_pending(self):
+        self.assertTrue(self.start())
+        self.proc.wait.side_effect = [z.subprocess.TimeoutExpired("worker", 2), 1]
+        self.assertIs(self.session.close(), False)
+        self.assertTrue(self.session.closed)
+        self.assertTrue(self.session.cleanup_pending)
+        self.assertTrue(self.proc.stdin.closed and self.proc.stdout.closed)
+        self.assertFalse(self.start())
+        self.assertEqual(self.cue(), "subtitle")
+        self.proc.wait.assert_called_once_with(timeout=2)
+        self.assertIs(self.session.close(), True)
+        self.assertFalse(self.session.cleanup_pending)
+        self.assertTrue(self.session.close())
+        self.assertEqual(self.proc.wait.call_count, 2)
+
+    def test_changed_binding_retires_old_worker(self):
+        self.assertTrue(self.start())
+        self.assertFalse(self.session.start(Path("."), "worker", Path("."), "changed"))
+        self.assertTrue(self.session.closed)
+        self.assertFalse(self.session.ready)
+        self.assertFalse(self.start())
+        with patch.object(z, "stream_shared") as stream:
+            self.assertEqual(self.cue(), "subtitle")
+            stream.assert_not_called()
+        self.launch.assert_called_once()
+        self.proc.wait.assert_called_once_with(timeout=2)
+
+    def test_rebind_inside_sink_stops_next_chunk(self):
+        self.assertTrue(self.start())
+        rebound = []
+        def sink(chunk):
+            self.outputs.append(chunk)
+            rebound.append(self.session.start(Path("."), "worker", Path("."), "changed"))
+
+        def stream(proc, slot, text, stop, current, emit):
+            emit(b"first")
+            emit(b"late")
+            return "stale"
+
+        with patch.object(z, "stream_shared", side_effect=stream):
+            self.assertEqual(self.cue(stream_sink=sink), "interrupted")
+        self.assertEqual(rebound, [False])
+        self.assertEqual(self.outputs[1:], [b"first"])
+        self.assertTrue(self.session.closed)
+        self.assertFalse(self.session.cleanup_pending)
+        self.proc.wait.assert_called_once_with(timeout=2)
+
     def test_dead_worker(self):
         self.assertTrue(self.start())
         self.proc.poll.return_value = 8
