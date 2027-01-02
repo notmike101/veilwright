@@ -24,6 +24,31 @@ def polygons(data):
             yield [vertices[int(i)-1] for i in values]
 
 
+def corridor(a, b):
+    """Conservative swept box for a cardinal walk. Allow 6 cm for flush inlays."""
+    x,y,z = zip(a,b)
+    return min(x)-.32,max(x)+.32,min(y)-.32,max(y)+.32,min(z)+.06,max(z)+2
+
+
+def obstruction(face, paths):
+    x,y,z = zip(*face)
+    l,r,b,t,low,high = min(x),max(x),min(y),max(y),min(z),max(z)
+    for left,right,bottom,top,ground,head in paths:
+        if r>left and l<right and t>bottom and b<top and high>ground and low<head:
+            return left,right,bottom,top,ground,head
+
+
+class Corridor(unittest.TestCase):
+    def test_between_centres(self):
+        a,b = (0,0,0),(2,0,0)
+        wall = [(1,-1,0),(1,1,0),(1,0,2)]
+        self.assertIsNone(obstruction(wall,[corridor(a,a),corridor(b,b)]))
+        paths = [corridor(a,b)]
+        self.assertIsNotNone(obstruction(wall,paths))
+        self.assertIsNone(obstruction([(x,y,z+2.5) for x,y,z in wall],paths))
+        self.assertIsNone(obstruction([(0,.4,0),(2,.4,0),(1,.4,2)],paths))
+
+
 class FaceCharts(unittest.TestCase):
     def test_twisted_fan_keeps_shared_uv_and_separate_normals(self):
         from tempfile import TemporaryDirectory
@@ -182,7 +207,7 @@ class Reaches(Banks):
     layouts = staticmethod(reaches.layouts)
     plan = staticmethod(visits.build)
     count, controls, payloads = 52, 369, 682
-    digest = 'f56ef5039141c901b1c9498440da989401558af916008d5e43f0263f3e9f3f0e'
+    digest = 'a9a4286e7673ebf80580fbf9612c6630db0d78c4d3823a29b5944b7a159fd495'
 
     def test_shore_atlas(self):
         from tempfile import TemporaryDirectory
@@ -227,16 +252,29 @@ class Reaches(Banks):
             points = list(row["actors"].values())
             for p in row["placements"]:
                 points.extend([p["at"], *p["approaches"]])
-            # Conservative broad phase at marked points. Ignore surface inlays below 6 cm.
+            paths = [corridor((x-13,4-z,h-2),(x-13,4-z,h-2)) for x,h,z in points]
+            walk = list(polygons(self.files[code+"/walk.obj"]))
+            # The first and opposite corners span each planar 2 m cell, including ramps.
+            centres = {}
+            for tri in walk[::2]:
+                xyz = tuple((u+v)/2 for u,v in zip(tri[0],tri[2]))
+                centres[xyz[:2]] = xyz
+            expected = {(2*i-12,3-2*j) for j,line in enumerate(row["deck"])
+                        for i,mark in enumerate(line) if mark not in banks.BLOCKED}
+            self.assertEqual(set(centres), expected)
+            self.assertEqual(len(walk), 2*len(expected))
+            for (x,y),a in centres.items():
+                for q in ((x+2,y),(x,y+2)):
+                    if q in centres:
+                        paths.append(corridor(a,centres[q]))
+            self.assertEqual(len(paths)-len(points), {"B06":138,"C01":108}[code])
+            for item in row["placements"]:
+                for x,h,z in item["approaches"]:
+                    cell = (2*(x//2)-12,3-2*(z//2))
+                    paths.append(corridor(centres[cell],(x-13,4-z,h-2)))
             for part in ("dressing","setpiece"):
-                for face in polygons(self.files[f"{code}/{part}.obj"]):
-                    xs,ys,zs = zip(*face)
-                    lo,hi = min(zs),max(zs)
-                    left,right = min(xs)-.32,max(xs)+.32
-                    back,front = min(ys)-.32,max(ys)+.32
-                    for x,h,z in points:
-                        if left < x-13 < right and back < 4-z < front:
-                            self.assertTrue(hi <= h-2+.06 or lo >= h, (code,part,x,h,z,face))
+                for face in polygons(self.files[code+"/"+part+".obj"]):
+                    self.assertIsNone(obstruction(face,paths), (code,part,face))
 
     def test_return_to_host(self):
         scenes = {m['scene']:m for m in self.maps}
