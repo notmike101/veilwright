@@ -263,6 +263,7 @@ class Reaches(Banks):
                 for q in ((x+2,y),(x,y+2)):
                     if q in centres:
                         paths.append(corridor(a,centres[q]))
+            self.assertEqual(len(paths)-len(points), {"B06":138,"C01":108}[code])
             for part in ("dressing","setpiece"):
                 for face in polygons(self.files[code+"/"+part+".obj"]):
                     self.assertIsNone(obstruction(face,paths), (code,part,face))
