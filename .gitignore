@@ -15,6 +15,7 @@
 !/probe.mjs
 !/voice.ps1
 !/speech.py
+!/zonos_pipe.py
 !/bridge.py
 !/batch.py
 !/receipts.py
@@ -35,6 +36,9 @@
 !/test/dialogue.py
 !/test/voices.py
 !/test/voice_lab.py
+!/test/zonos.cpp
+!/test/zonos.py
+!/test/zonos_build.py
 !/test/mailbox.py
 !/test/observe.py
 !/test/rejoin.py

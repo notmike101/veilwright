@@ -363,6 +363,43 @@ def playback(root):
         device.PlaySound.assert_called_once()
 
 
+def replay(root):
+    """Mock-only regression: replayed receipts never trigger a second playback.
+
+    speech.py reserve() answers a repeated cue with duplicate (same fingerprint)
+    or conflict (changed text) and no file, while the old valid WAV remains on
+    disk. bridge.speak() must return False without invoking the device.
+    """
+    generation = "b" * 32
+    key = "client." + generation
+    name = hashlib.sha256(key.encode()).hexdigest() + ".wav"
+    voice = root / ".local/voice"
+    audio = voice / name
+    with wave.open(str(audio), "wb") as out:
+        out.setparams((1, 2, 24000, 0, "NONE", ""))
+        out.writeframes(b"\xe8\x03" * 32)
+    original = audio.read_bytes()
+    ready = dict(id=key, status="ready", text="Lift it softly.", file=name)
+    device = Mock(SND_MEMORY=4, SND_NODEFAULT=2)
+    before = sorted(path.relative_to(root).as_posix() for path in root.rglob("*"))
+    with patch.object(bridge, "ROOT", root / ".local/bridge"), patch.dict(sys.modules, winsound=device), \
+            patch.object(subprocess, "run") as process:
+        process.return_value.stdout = json.dumps(ready)
+        assert bridge.speak(generation, "A") is True
+        device.PlaySound.assert_called_once()
+        for status in ("duplicate", "conflict"):
+            process.return_value.stdout = json.dumps(dict(id=key, status=status))
+            assert bridge.speak(generation, "A") is False
+        # Fail closed on a receipt that binds another generation or another cue.
+        for wrong in (dict(ready, id="client." + "c" * 32), dict(ready, text="Lift it firmly.")):
+            process.return_value.stdout = json.dumps(wrong)
+            assert bridge.speak(generation, "A") is False
+        assert device.PlaySound.call_count == 1
+    assert audio.read_bytes() == original
+    assert sorted(path.relative_to(root).as_posix() for path in root.rglob("*")) == before
+    print("Mock-only replay checks passed: one playback, no extra files, closed on wrong receipt")
+
+
 def benchmark():
     model = bridge.Narrator()
     outputs = set()
@@ -384,6 +421,7 @@ if __name__ == "__main__":
         box = root / ".local/bridge/mailbox"
         box.mkdir(parents=True)
         playback(root)
+        replay(root)
         with tempfile.TemporaryDirectory(dir=root) as isolated:
             audience(Path(isolated))
         failures(box)
