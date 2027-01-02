@@ -223,7 +223,9 @@ class Warm(unittest.TestCase):
 @unittest.skipUnless(find_spec("numpy"), "PCM requires numpy")
 class References(unittest.TestCase):
     def test_exact_slot_identity_and_bytes(self):
-        with tempfile.TemporaryDirectory() as directory:
+        local = Path(__file__).resolve().parents[2] / ".local"
+        local.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=local) as directory:
             root = Path(directory)
             rows = []
             for i in range(3):
