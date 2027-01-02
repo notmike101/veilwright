@@ -49,6 +49,7 @@ def kokoro(out):
 
 
 def pocket(out):
+    from copy import deepcopy
     import numpy as np
     import psutil
     import torch
@@ -76,6 +77,8 @@ def pocket(out):
     if model.has_voice_cloning:
         raise ValueError("Only the public preset edition is permitted")
     state = model.get_state_for_audio_prompt(root / "alba.safetensors")
+
+    original = deepcopy(state)
 
     def run(name, index, start=None):
         stop = threading.Event()
@@ -107,18 +110,24 @@ def pocket(out):
         print(json.dumps(dict(report, dt=dt, chunks=len(chunks), rtf=dt*24000/len(samples),
                               rss=psutil.Process().memory_info().peak_wset)))
 
-    run("cold", 0, START)
+    def check(*args):
+        run(*args)
+        torch.testing.assert_close(state, original, rtol=0, atol=0, equal_nan=True)
+
+    check("cold", 0, START)
     for repeat in range(2):
         for index in range(3):
-            run(f"p{repeat}-{index}", index)
+            check(f"p{repeat}-{index}", index)
     arrival = clock()
-    run("queue0", 0, arrival)
-    run("queue1", 1, arrival)
-    run("cancel", 0)
-    run("fresh", 2)
+    check("queue0", 0, arrival)
+    check("queue1", 1, arrival)
+    check("cancel", 0)
+    check("fresh", 2)
 
 
-def ming(out):
+def verify_ming():
+    if not sys.dont_write_bytecode:
+        raise SystemExit("Run with python -B to keep bytecode out of the reviewed Ming tree")
     for name, pin in (
         ("model", "cd90fc8df13d7f9f3903f43dd68ca7aaf503245a9ec4a3b9fddcab1ae53a12f7"),
         ("ming", "a27dc9779418cad8c19f99b459236820f304ce4dd3fe30b10742ae2b25a9b1d4"),
@@ -131,6 +140,10 @@ def ming(out):
                             bytes.fromhex(digest(path)))
         if tree.hexdigest() != pin:
             raise ValueError(f"Unreviewed inputs in {name}")
+
+
+def ming(out):
+    verify_ming()
     import torch
     import torchaudio
     import soundfile as sf

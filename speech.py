@@ -68,6 +68,9 @@ def worker(pipe):
     model = load_model("kokoro")
     while True:
         request = pipe.recv()
+        if request is None:
+            pipe.send(True)
+            continue
         sid, line = request[:2]
         speed = request[2] if len(request)==3 else 1.0
         # The native lexicon can silently skip words. Fail the whole spoken line instead.
@@ -75,7 +78,13 @@ def worker(pipe):
                 word not in vocabulary for word in re.findall("[a-z]+", line.lower())):
             pipe.send(None)
             continue
-        rate, pcm, _, _ = render(model, sid, line, speed)
+        try:
+            result = render(model, sid, line, speed)
+        except ValueError:
+            # Preserve the loaded voice after one invalid line.
+            pipe.send(None)
+            continue
+        rate, pcm, _, _ = result
         pipe.send((rate, pcm))
 
 
@@ -109,6 +118,18 @@ class Synth:
                 self.process.start()
             finally:
                 child.close()
+
+    def prepare(self):
+        """Optional loading barrier during setup, before any cue or subtitle."""
+        try:
+            self.start()
+            self.pipe.send(None)
+            if self.pipe.poll(15) and self.pipe.recv() is True:
+                return True
+        except (EOFError, OSError, RuntimeError):
+            pass
+        self.close()
+        return False
 
     def render(self, sid, text, speed=1.0):
         try:

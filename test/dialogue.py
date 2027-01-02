@@ -76,5 +76,33 @@ def check():
     print(f"Restart, missing model and replay checks passed. Stalled worker fallback in {elapsed:.2f}s.")
 
 
+def warm():
+    """Separate fixed workload. Do not count model loading against an active cue."""
+    sys.path.insert(0, str(SOURCE.parent))
+    import speech
+
+    synth = speech.Synth()
+    try:
+        start = time.perf_counter()
+        assert synth.prepare()
+        print(f"Worker prepared in {time.perf_counter()-start:.3f}s")
+        clips = set()
+        for voice in "abcd":
+            start = time.perf_counter()
+            result = synth.render(speech.VOICES[voice], "Three blue blocks. Please check the box.")
+            print(f"{voice} {time.perf_counter()-start:.3f}s")
+            assert result and result[0] == 24000 and result[1]
+            clips.add(hashlib.sha256(result[1]).digest())
+        assert len(clips) == 4
+        assert synth.render(3, "Unknown zzzzzzz.") is None
+    finally:
+        synth.close()
+
+
 if __name__ == "__main__":
-    check()
+    if not __debug__:
+        raise SystemExit("Enable assertions")
+    if sys.argv[1:] == ["--warm"]:
+        warm()
+    else:
+        check()

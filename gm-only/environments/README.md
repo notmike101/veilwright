@@ -173,7 +173,7 @@ The missing list remains **104**. A bank record references a future Bullet file.
 
 ## Shared speech ownership
 
-[delivery.deliver](delivery.py) is a synchronous GM entry point for the authored 138 beats and 17 reachable neutral prompts. Use a separate persistent speech receipts database with the same cues schema as speech.py. Never write these rows into the engagement journal. Start one speech.Synth with start() during scene preparation, reuse and close it. The four legacy diagnostic IDs still belong only to the narrow diagnostic CLI.
+[delivery.deliver](delivery.py) is a synchronous GM entry point for the authored 138 beats and 17 reachable neutral prompts. Use a separate persistent speech receipts database with the same cues schema as speech.py. Never write these rows into the engagement journal. Call prepare() on one speech.Synth during scene preparation, check its result, reuse and close it. The four legacy diagnostic IDs still belong only to the narrow diagnostic CLI.
 
 The trusted caller must supply the same durable generation (32 lowercase hex) and positive sequence on a retry. visible(generation, sequence, scene, number) may return literal True only for that current shared observation with the actual speaker present and both players authorized. A client acknowledgment alone cannot establish this. No private delivery through a shared sink. The adapter takes fixed copy from public_line, never a GM prompt or arbitrary client text. It reserves one delivery before the subtitle callback, then chooses either approved raw mono 24 kHz signed 16-bit little-endian PCM or the exact authored Kokoro preset and speed. A bad approved digest or synthesis timeout leaves subtitles. Never treat a reservation as proof of hearing.
 
