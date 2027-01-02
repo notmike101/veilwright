@@ -80,6 +80,9 @@ def streams(tree, name, prepare=False):
         raise ValueError('Unexpected single-mesh binding')
     tri, = geo.findall('.//{*}triangles')
     inputs = tri.findall('{*}input')
+    if ({item.get('semantic') for item in inputs} != {'VERTEX', 'NORMAL', 'TEXCOORD'}
+            or sorted(int(item.get('offset', '-1')) for item in inputs) != [0, 1, 2]):
+        raise ValueError('Expected three distinct vertex, normal and UV input slots')
     stride = len(inputs)
     corners = 3 * int(tri.get('count'))
     indices = list(map(int, tri.findtext('{*}p').split()))

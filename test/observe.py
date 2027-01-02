@@ -87,6 +87,7 @@ def exchange(box, db, seat, case):
     assert pair.commit(db, SAVE, seats, proof) == "duplicate"
     state, _ = engagement.resume(db)
     assert state["requests"] == {"A02": [seat]} and not state["ledger"]["resolutions"]
+    return seats
 
 
 def reload_rearm(box, db, seat):

@@ -42,6 +42,7 @@
 !/test/zonos_build.py
 !/test/mailbox.py
 !/test/observe.py
+!/test/linked.py
 !/test/rejoin.py
 !/test/batch.py
 !/test/batch.json
@@ -83,6 +84,7 @@
 !/gm-only/opening/test_intent.py
 !/gm-only/opening/test_selector.py
 !/gm-only/opening/test_physics_bank.py
+!/gm-only/opening/test_convert.py
 !/gm-only/opening/test_engagement.py
 !/gm-only/opening/positions.json
 !/gm-only/opening/opposition.py
