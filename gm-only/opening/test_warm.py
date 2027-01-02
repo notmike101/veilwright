@@ -66,12 +66,12 @@ class Warm(unittest.TestCase):
                         stdin=BytesIO(), stdout=BytesIO(bytes(4)))) as launch:
                     launch.return_value.poll.return_value = None
                     self.assertTrue(session.start(Path("."), "worker", Path("."), "pin"))
-                    self.assertEqual(self.cue(i, session=session), "subtitle")
+                    self.assertEqual(self.cue(i, session=session, stop=threading.Event()), "subtitle")
                     session.close()
             stream.assert_not_called()
             def send(proc, slot, text, stop, current, emit):
                 self.assertEqual(slot, "ref1")
-                self.assertEqual(self.cue(5), "busy")
+                self.assertEqual(self.cue(5, stop=threading.Event()), "busy")
                 emit(b"first")
                 self.active = False
                 emit(b"lost")
@@ -81,6 +81,41 @@ class Warm(unittest.TestCase):
             self.active = True
             self.assertEqual(self.cue(4), "duplicate")
             self.assertEqual([x for x in self.outputs if isinstance(x, bytes)], [b"first"])
+
+    def test_partial_wiring_is_terminal_subtitle(self):
+        session = Mock()
+        for seq, changes in enumerate((dict(stream_sink=None), dict(stop=None),
+                                       dict(session=None), dict(stream_sink=1), dict(stop=False)), 1):
+            args = dict(session=session) | changes
+            self.assertEqual(self.cue(seq, **args), "subtitle")
+            self.assertEqual(self.cue(seq), "duplicate")
+        session.deliver.assert_not_called()
+        self.assertEqual(len(self.outputs), 5)
+        self.assertTrue(all(isinstance(x, str) for x in self.outputs))
+
+    def test_adapter_failure_consumes_receipt_without_fallback(self):
+        session = Mock()
+        saved = []
+        def broken(role, text, *, current, emit, stop):
+            saved.append(emit)
+            emit(b"first")
+            raise RuntimeError("private failure details")
+        session.deliver.side_effect = broken
+        self.assertEqual(self.cue(session=session), "interrupted")
+        self.assertTrue(self.stop.is_set())
+        saved[0](b"late")
+        self.assertEqual(self.outputs[1:], [b"first"])
+        self.assertEqual(self.cue(), "duplicate")
+        session.deliver.side_effect = RuntimeError("private failure details")
+        self.assertEqual(self.cue(2, session=session, stop=threading.Event()), "adapter-error")
+        self.assertEqual(self.cue(2), "duplicate")
+        session.deliver.side_effect = None
+        for seq, invalid in enumerate(("stream", "ready", None, ["private"], {"message":"private"}), 3):
+            session.deliver.return_value = invalid
+            self.assertEqual(self.cue(seq, session=session, stop=threading.Event()), "adapter-error")
+            self.assertEqual(self.cue(seq), "duplicate")
+        self.assertEqual(len(self.outputs), 8)
+        self.assertNotIn("private", repr(self.outputs))
 
     def test_preload_failure_and_close(self):
         self.proc.stdout = BytesIO(b"")
@@ -159,7 +194,7 @@ class Warm(unittest.TestCase):
             self.assertEqual(self.outputs[1:], [b"first"])
             self.assertTrue(self.session.closed)
             self.assertTrue(self.proc.stdout.closed)
-            self.assertEqual(self.cue(2), "subtitle")
+            self.assertEqual(self.cue(2, stop=threading.Event()), "subtitle")
 
     @unittest.skipUnless(find_spec("numpy"), "PCM requires numpy")
     def test_cancel_and_fresh_on_same_pipe(self):
@@ -182,7 +217,7 @@ class Warm(unittest.TestCase):
         with patch.object(z, "stream_shared", side_effect=revoke) as stream:
             self.assertEqual(self.cue(), "interrupted")
             self.assertEqual(self.outputs[1:], [b"first"])
-            self.assertEqual(self.cue(2), "subtitle")
+            self.assertEqual(self.cue(2, stop=threading.Event()), "subtitle")
             stream.assert_called_once()
 
 @unittest.skipUnless(find_spec("numpy"), "PCM requires numpy")

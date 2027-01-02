@@ -1,6 +1,7 @@
 """Public cue selection and optional silent CPU timing. Never send the GM brief."""
 from pathlib import Path
 from time import perf_counter
+from threading import Event
 import argparse
 from hashlib import sha256
 import json
@@ -43,6 +44,35 @@ def voice_key(role, line):
                              separators=(',', ':')).encode()).hexdigest()
 
 
+def _stream_cue(session, role, text, current, sink, stop):
+    """One synchronous trusted adapter. Never release a reservation on failure."""
+    if session is None or not callable(sink) or not isinstance(stop, Event) or stop.is_set():
+        return 'subtitle'
+    attempted = accepted = False
+
+    def forward(chunk):
+        nonlocal attempted, accepted
+        if stop.is_set():
+            return
+        attempted = True
+        accepted = False
+        sink(chunk)
+        accepted = True
+
+    try:
+        result = session.deliver(role, text, current=current, emit=forward, stop=stop)
+    except Exception:
+        # An external adapter can fail after a sink write. Never expose its payload.
+        return 'interrupted' if attempted else 'adapter-error'
+    finally:
+        stop.set()
+    if attempted:
+        return 'stream' if accepted and type(result) is str and result == 'stream' else 'interrupted'
+    if type(result) is str and result in ('busy', 'subtitle', 'interrupted'):
+        return result
+    return 'adapter-error'
+
+
 def deliver(db, synth, scene, number, *, generation, sequence, visible, subtitle, emit,
             approved=None, baked=None, session=None, stream_sink=None, stop=None):
     """Trusted serial GM caller supplies current shared observation and owned sinks.
@@ -72,12 +102,8 @@ def deliver(db, synth, scene, number, *, generation, sequence, visible, subtitle
     subtitle(line['text'])
     if not current():
         return 'stale'
-    if session is not None:
-        # A stream owns the whole audible cue, including failure after a partial line.
-        if stream_sink is None or stop is None:
-            return 'subtitle'
-        return session.deliver(perform.voice_role(scene), line['text'], current=current,
-                               emit=stream_sink, stop=stop)
+    if session is not None or stream_sink is not None or stop is not None:
+        return _stream_cue(session, perform.voice_role(scene), line['text'], current, stream_sink, stop)
     if approved is not None and key in approved:
         if (not isinstance(baked, bytes) or not 0 < len(baked) <= 24000*2*30
                 or len(baked)%2 or sha256(baked).hexdigest() != approved[key]):

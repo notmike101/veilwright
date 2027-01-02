@@ -60,4 +60,19 @@ Call `close()` in a finally block. The `closed` flag forbids further delivery. O
 
 Use the existing GM delivery function with `session`, a separate nonblocking `stream_sink` for 44.1 kHz mono float samples and a fresh `threading.Event` as `stop`. Only use a trusted shared cue. The visibility callback must track both observers, speaker presence and visit ownership. Subtitles and replay reservations precede audio. Busy cues keep their subtitle with no waiting queue. Stop is cooperative at chunk boundaries. The four-second deadline kills a stalled child and cannot interrupt a blocked caller callback. The sink owns flushing on cancellation. Streaming has exclusive ownership even when interrupted. No resampling, device or native client is connected.
 
-A silent dry run substituted three neutral fixture roles and isolated in-memory test grants at the cue boundary. Preload including local validation took 11.56 seconds. Four complete renders reproduced the held WAV hashes using the same encoder. One additional request stopped after one chunk and the following render completed on that worker. No production casting changed.
+A silent dry run substituted three neutral fixture roles and isolated in-memory test grants at the cue boundary. Preload including local validation took 11.75 seconds on the merged-base repeat. Completed calls delivered first PCM in 277–311 ms. Four complete renders reproduced the held WAV hashes using the same encoder. One additional request stopped after one chunk and the following render completed on that worker. No production casting changed.
+
+### Terminal delivery results
+
+The director checks observation and selects a public line before reserving the visit and sequence. Invalid input (`invalid`) and invisible or unknown cues (`suppressed`) reserve nothing. An existing reservation yields `duplicate` or `conflict`. All later outcomes consume the receipt, even when the subtitle or first chunk never arrives. Only a new observed event can supply a new sequence. Never retry by inventing a sequence.
+
+| Result | Meaning after reservation |
+| --- | --- |
+| `stale` | Observation changed before or immediately after the subtitle. |
+| `subtitle` | No stream sent. Includes partial wiring, a stopped event, an unavailable worker or missing approval. |
+| `busy` | Another caller owns the worker. No queue or automatic retry. |
+| `adapter-error` | The adapter raised or returned an unknown or inconsistent status before any sink call. |
+| `interrupted` | The adapter reported interruption or output may already have reached the sink. Flush pending playback. |
+| `stream` | The synchronous sink accepted chunks and the adapter reported completion. Device playback remains unverified. |
+
+Supplying any streaming argument selects this path exclusively. Use a fresh stop event per call. The adapter owns per-chunk observation and grant checks. The director closes the event on return, discards error details and never substitutes baked or legacy speech. Keep the adapter and sink trusted and synchronous.
