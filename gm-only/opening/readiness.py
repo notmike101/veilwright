@@ -16,9 +16,16 @@ CONTROLS = {"A01": ("apron", "bank"), "A02": ("shelf", "drum", "fork"),
             "A03": ("stage", "catch", "model"), "A04": ("wardrobe", "shoe", "send")}
 
 
+def _inventory():
+    return json.loads((HERE.parent / "design/inventory.json").read_text(encoding="utf8"))
+
+
 def coverage():
     """Scope of the retained opening build only, independent of newer source."""
-    book = json.loads((HERE.parent / "design/inventory.json").read_text(encoding="utf8"))
+    return _opening(_inventory())
+
+
+def _opening(book):
     layout = json.loads((HERE / "block.json").read_text(encoding="utf8"))
     core = {row["id"] for row in book["scenes"] if row["quest"]}
     optional = {row["id"] for row in book["scenes"] if not row["quest"]}
@@ -40,10 +47,13 @@ def coverage():
 
 def campaign_coverage(builder=visits.build):
     """Count one continuous course. Historical builds overlap it."""
-    opening = coverage()
+    book = _inventory()
+    opening = _opening(book)
     plan, text = builder()
     names = [scene["scene"] for scene in plan["scenes"]]
-    core = set(opening["missing_core"]) | CONTROLS.keys()
+    course = [row["id"] for row in book["scenes"] if row["quest"]]
+    core = set(course)
+    successors = dict(zip(course, course[1:] + [None]))
     optional = set(opening["missing_optional"])
     owners = [(row["scene"], key) for row in plan["scenes"] for key in row["controls"]]
     if (len({key for _, key in owners}) != len(owners)
@@ -51,12 +61,18 @@ def campaign_coverage(builder=visits.build):
             or any(not s["controls"] for s in plan["scenes"])
             or sorted(owners) != sorted((p["scene"], p["key"]) for p in plan["placements"])):
         raise ValueError("Invalid coverage or control ownership")
+    # A historical cut can end locally or point at its still-unmapped continuation.
+    last = next((code for code in reversed(course) if code in names), None)
     for scene in plan["scenes"]:
         code = scene["scene"]
-        if code in optional:
+        if code in core:
+            allowed = (successors[code], None) if code == last else (successors[code],)
+            if "next" not in scene or scene["next"] not in allowed:
+                raise ValueError("Invalid core successor")
+        else:
             anchor = visits.WINDOWS[STOPS[code][0]][0]
             required = {"enter", "pass", "return"} | set(visits.LABELS[code][1])
-            if (scene.get("anchor") != anchor or scene["next"] != anchor or anchor not in names
+            if (scene.get("anchor") != anchor or scene.get("next") != anchor or anchor not in names
                     or set(scene["controls"]) != {code.lower() + "_" + a for a in required}):
                 raise ValueError("Missing visit, action or return")
     bindings = re.findall(r'DB_VW_Open_Key\("([a-f0-9-]+)", "(\w+)"\);', text)

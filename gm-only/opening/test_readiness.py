@@ -8,6 +8,7 @@ import tempfile
 from unittest import mock
 import unittest
 
+import day_one
 import readiness
 
 
@@ -21,6 +22,37 @@ class Readiness(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Incomplete native source coverage", result.stderr)
+
+    def test_core_successors_and_terminal(self):
+        plan, text = readiness.visits.build()
+        core = [s for s in plan["scenes"] if s["quest"]]
+        self.assertEqual(len(core), 36)
+        self.assertEqual([s["next"] for s in core], [s["scene"] for s in core[1:]] + [None])
+        self.assertEqual(readiness.campaign_coverage(lambda: (plan, text))["mapped"], 52)
+        for index, target in ((0, "nonexistent-test-only"), (0, None), (0, core[2]["scene"]),
+                              (0, core[0]["scene"]), (-1, core[0]["scene"]), (0, [])):
+            with self.subTest(index=index, target=target):
+                row = core[index]
+                saved = row["next"]
+                row["next"] = target
+                with self.assertRaisesRegex(ValueError, "core successor"):
+                    readiness.campaign_coverage(lambda: (plan, text))
+                row["next"] = saved
+        del core[-1]["next"]
+        with self.assertRaisesRegex(ValueError, "core successor"):
+            readiness.campaign_coverage(lambda: (plan, text))
+
+    def test_partial_course_reports_known_missing_successor(self):
+        plan, text = day_one.build()
+        expected = readiness.campaign_coverage(lambda: (plan, text))
+        self.assertEqual((expected["mapped_core"], len(expected["missing_core"])), (12, 24))
+        target = readiness.day_three.build()[0]["scenes"][12]["scene"]
+        plan["scenes"][-1]["next"] = target
+        self.assertIn(target, expected["missing_core"])
+        self.assertEqual(readiness.campaign_coverage(lambda: (plan, text)), expected)
+        plan["scenes"][-1]["next"] = "nonexistent-test-only"
+        with self.assertRaisesRegex(ValueError, "core successor"):
+            readiness.campaign_coverage(lambda: (plan, text))
 
     def test_closed_readback(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())
