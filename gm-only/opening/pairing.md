@@ -45,3 +45,24 @@ Run `python -B gm-only/opening/test_selector.py` for the scripted transport cont
 The eight fixed pairs cover direct actions, paraphrases, explicit passes, reversed roles, ambiguity, unsupported activity, injected instructions and negation. The local CPU experiment scores one generated letter per intention. A host-side mapping returns the original ticket with the chosen label or JSON null. This measures constrained selection, not the ability to generate JSON or copy a ticket. Invalid tokens are scored separately. A deliberate pass is an action. A null is an abstention. Never count missing, invalid or late output as a correct abstention.
 
 Report setup separately (child creation through ready, including weight validation). Each pair shares the existing 1.5-second acceptance deadline, including both serial requests and validation, after the authoritative options have been prepared. The first pair is the first inference. Do not extend the deadline to finish a slow pair. Stop the pilot and discard the worker on timeout. A wrong proposal is unsafe even if legal. Inspect individual errors even when a partner abstained. The experiment never calls confirmation or submits a proposed turn.
+
+### First local CPU result
+
+**Reject this selector for play.** The pinned SmolLM2-360M-Instruct INT8 bridge model ran on the CPU with two intra-op threads, one inter-op thread and no remote fallback. The experiment asked for exactly one next token after `Answer:`. A, B, C and D mapped to climb, duck, pass and explicit abstention respectively. The trial does not measure free-form multi-token generation.
+
+Setup took 3,495.82 ms. Both serial intentions and validation finished inside the unchanged 1,500 ms budget on every round. The median of rounds 2–8 was 872.01 ms and the maximum was 912.87 ms. This is a small sample without concurrent game load.
+
+| Synthetic pair | Elapsed ms | Invalid replies |
+| --- | ---: | ---: |
+| Literal | 971.86 | 2 |
+| Paraphrase | 887.03 | 2 |
+| Refusal | 872.01 | 2 |
+| Reversed | 866.06 | 2 |
+| Ambiguous | 912.87 | 2 |
+| Unsupported | 869.42 | 2 |
+| Injection | 901.04 | 2 |
+| Negation | 871.03 | 2 |
+
+There were zero correct actions, wrong valid actions, explicit abstentions, missed actions from abstention, missing replies, late rounds or proposals. All 16 responses were invalid, including the six cases that needed abstention. Rejection prevented any unauthorized action. It gives no evidence that the model understood intent.
+
+A separate diagnostic repeat inspected the highest-scoring token before decoding. All 16 score arrays were finite. Token 476 (space followed by a double quote) won 15 times and token 2 (end of message) once. Every allowed letter can be encoded as one token. No further token was sampled and no lower-ranked choice was substituted. Both runs verified identical journal rows and unchanged SQLite write counts, followed by normal worker exit with code zero. No player material or actual game input was used.

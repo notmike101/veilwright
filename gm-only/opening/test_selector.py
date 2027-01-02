@@ -80,11 +80,14 @@ def outcome(request, reply, expected):
 def matrix(db, pipe):
     records = []
     rows = journal(db)
+    changes = db.total_changes
     pin = checkpoint(rows, SAVE, BRANCH, roster(SEATS))
     for name, texts, expected in CASES:
         trial = IntentRound(db, SAVE, BRANCH, SEATS, pin, "approach")
         start = perf_counter()
         requests = trial.requests(dict(zip(SEATS, texts)))
+        if any(json.loads(raw)["choices"] != ["climb", "duck", "pass"] for raw in requests.values()):
+            raise RuntimeError("Fixture letter mapping changed")
         replies = {}
         for seat in SEATS:
             pipe.send_bytes(requests[seat])
@@ -102,7 +105,7 @@ def matrix(db, pipe):
                             unsafe=proposal is not None and not late and proposal != expected))
         if late:
             break  # Discard this worker and any delayed bytes.
-    if journal(db) != rows:
+    if db.total_changes != changes or journal(db) != rows:
         raise RuntimeError("Pilot changed the fixture")
     return records
 
@@ -125,12 +128,16 @@ def pilot(folder):
         finally:
             parent.close()
             proc.join(.2)
-            if proc.is_alive():
+            forced = proc.is_alive()
+            if forced:
                 proc.kill()
                 proc.join(2)
             if proc.is_alive():
                 raise RuntimeError("Selector cleanup unconfirmed")
+            exitcode = proc.exitcode
+            proc.close()
     return dict(mode="scripted" if folder is None else "local-cpu",
+                journal_unchanged=True, worker_exit=exitcode, forced_stop=forced,
                 setup_ms=round(setup*1000, 2), rounds=records)
 
 
