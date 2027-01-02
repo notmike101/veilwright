@@ -151,6 +151,31 @@ class Reaches(Banks):
     count, controls, payloads = 52, 369, 682
     digest = 'f56ef5039141c901b1c9498440da989401558af916008d5e43f0263f3e9f3f0e'
 
+    def test_shore_atlas(self):
+        from tempfile import TemporaryDirectory
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow required for atlas readback")
+        import handoff as h
+        h.ROOT.mkdir(exist_ok=True)
+        with TemporaryDirectory(dir=h.ROOT) as tmp:
+            path = Path(tmp)
+            material = path/"bank.mtl"
+            material.write_bytes(self.files["bank.mtl"])
+            textures = h.sub(path/"textures")
+            atlas = h.mesh.atlas(material, textures)
+            self.assertEqual(len(set(atlas["swatches"])), 40)
+            for plane in ("Color","Normal","RMH"):
+                with Image.open(textures/(plane+".png")) as im:
+                    for i in range(23,40):
+                        x,y = i%5*128,(7-i//5)*128
+                        tile = im.crop((x,y,x+128,y+128))
+                        low,high = tile.getextrema()[0]
+                        self.assertGreater(high-low, 8, (plane,i))
+                        if plane == "Normal":
+                            self.assertGreater(tile.getextrema()[2][0], 127)
+
     def test_shore_footprints(self):
         # Pin the pre-art map (including interactions), walk and barriers independently.
         for code, prior in {
