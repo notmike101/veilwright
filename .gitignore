@@ -38,6 +38,7 @@
 !/test/voice_lab.py
 !/test/zonos.cpp
 !/test/zonos.py
+!/test/voice_manifest.py
 !/test/zonos_build.py
 !/test/mailbox.py
 !/test/observe.py
@@ -201,6 +202,7 @@
 !/gm-only/opening/export.cpp
 !/gm-only/opening/test_cook.py
 !/gm-only/opening/test_speech.py
+!/gm-only/opening/test_voice_manifest.py
 !/gm-only/opening/cards.py
 !/gm-only/opening/cards.md
 !/gm-only/opening/cards/
