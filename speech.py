@@ -68,6 +68,9 @@ def worker(pipe):
     model = load_model("kokoro")
     while True:
         request = pipe.recv()
+        if request is None:
+            pipe.send(True)
+            continue
         sid, line = request[:2]
         speed = request[2] if len(request)==3 else 1.0
         # The native lexicon can silently skip words. Fail the whole spoken line instead.
@@ -75,7 +78,13 @@ def worker(pipe):
                 word not in vocabulary for word in re.findall("[a-z]+", line.lower())):
             pipe.send(None)
             continue
-        rate, pcm, _, _ = render(model, sid, line, speed)
+        try:
+            result = render(model, sid, line, speed)
+        except ValueError:
+            # Preserve the loaded voice after one invalid line.
+            pipe.send(None)
+            continue
+        rate, pcm, _, _ = result
         pipe.send((rate, pcm))
 
 
@@ -88,12 +97,84 @@ def reserve(db, cue, sid, text):
         return "duplicate" if old == fingerprint else "conflict"
 
 
+class Synth:
+    """One serialized CPU worker. A timeout discards the pipe and its late results."""
+    process = None
+
+    def close(self):
+        if self.process is not None:
+            self.pipe.close()
+            if self.process.pid:
+                self.process.terminate()
+                self.process.join(1)
+            self.process = None
+
+    def start(self):
+        """Optionally load before a scene. No speech or cue reservation."""
+        if self.process is None:
+            self.pipe, child = mp.Pipe()
+            self.process = mp.Process(target=worker, args=(child,), daemon=True)
+            try:
+                self.process.start()
+            finally:
+                child.close()
+
+    def prepare(self):
+        """Optional loading barrier during setup, before any cue or subtitle."""
+        try:
+            self.start()
+            self.pipe.send(None)
+            if self.pipe.poll(15) and self.pipe.recv() is True:
+                return True
+        except (EOFError, OSError, RuntimeError):
+            pass
+        self.close()
+        return False
+
+    def render(self, sid, text, speed=1.0):
+        try:
+            self.start()
+            self.pipe.send((sid, text, speed))
+            if not self.pipe.poll(4):
+                raise TimeoutError
+            return self.pipe.recv()
+        except (EOFError, OSError, RuntimeError):
+            self.close()
+            return None
+
+
+def stream_shared(model, state, text, stop, current, emit):
+    """Serial trusted shared-only sink. Do not substitute another voice mid-line."""
+    if (stop.is_set() or current() is not True or not isinstance(text, str)
+            or not 1 <= len(text) <= 160 or not text.isprintable() or not text.strip()
+            or model.sample_rate != 24000):
+        return "suppressed"
+    import numpy as np
+
+    frames = 0
+    try:
+        for chunk in model.generate_audio_stream(state, text, stop=stop):
+            samples = chunk.detach().cpu().numpy().reshape(-1)
+            frames += len(samples)
+            if not len(samples) or frames > 30 * 24000 or not np.isfinite(samples).all():
+                return "invalid"
+            pcm = (np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes()
+            if stop.is_set() or current() is not True:
+                return "stale"
+            emit(pcm)
+        if stop.is_set() or current() is not True:
+            return "stale"
+        return "complete" if frames else "subtitle"
+    finally:
+        stop.set()
+
+
 def main():
     sys.stdin.reconfigure(encoding="utf-8")
     ROOT.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(ROOT / "receipts.sqlite", timeout=0.2)
     db.execute("CREATE TABLE IF NOT EXISTS cues(id TEXT PRIMARY KEY, fingerprint BLOB NOT NULL)")
-    process = None
+    synth = Synth()
     try:
         for raw in sys.stdin:
             try:
@@ -113,33 +194,20 @@ def main():
                 print(json.dumps(dict(id=cue, status=status)), flush=True)
                 continue
             reply = dict(id=cue, status="subtitle", text=text)
-            try:
-                if process is None:
-                    pipe, child = mp.Pipe()
-                    process = mp.Process(target=worker, args=(child,), daemon=True)
-                    process.start()
-                    child.close()
-                pipe.send((sid, text))
-                if not pipe.poll(4):
-                    raise TimeoutError
-                result = pipe.recv()
-                if result:
-                    rate, pcm = result
+            result = synth.render(sid, text)
+            if result:
+                rate, pcm = result
+                try:
                     name = hashlib.sha256(cue.encode()).hexdigest() + ".wav"
                     with (ROOT / name).open("xb") as file, wave.open(file, "wb") as audio:
                         audio.setparams((1, 2, rate, 0, "NONE", ""))
                         audio.writeframes(pcm)
                     reply.update(status="ready", file=name)
-            except (EOFError, OSError, RuntimeError, wave.Error):
-                if process is not None and process.pid:
-                    process.terminate()
-                    process.join(1)
-                process = None
+                except (OSError, wave.Error):
+                    pass
             print(json.dumps(reply), flush=True)
     finally:
-        if process is not None:
-            process.terminate()
-            process.join(1)
+        synth.close()
         db.close()
 
 

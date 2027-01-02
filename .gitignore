@@ -34,6 +34,7 @@
 !/test/direct.ps1
 !/test/dialogue.py
 !/test/voices.py
+!/test/voice_lab.py
 !/test/mailbox.py
 !/test/observe.py
 !/test/rejoin.py
@@ -195,6 +196,7 @@
 !/gm-only/opening/cook.py
 !/gm-only/opening/export.cpp
 !/gm-only/opening/test_cook.py
+!/gm-only/opening/test_speech.py
 !/gm-only/opening/cards.py
 !/gm-only/opening/cards.md
 !/gm-only/opening/cards/

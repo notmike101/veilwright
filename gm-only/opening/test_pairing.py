@@ -118,3 +118,48 @@ class Pairing(unittest.TestCase):
         engagement.resume(self.db, [5,*list(course())[4]])
         with self.assertRaises(ValueError):
             pair.commit(self.db, SAVE, SEATS, evidence)
+
+    def test_save_change_after_arm_fails_closed_without_journal_row(self):
+        evidence = proof(self.pair, self.ticket)
+        with self.assertRaises(ValueError):
+            self.pair.commit(self.db, b"a different save", SEATS, evidence)
+        with self.assertRaises(ValueError):
+            Pair(self.db, b"a different save", BRANCH, SEATS, expected=self.pair.pin)
+        self.assertEqual(len(journal(self.db)), 4)
+
+    def test_journal_sequence_gap_rejected_without_additional_row(self):
+        evidence = proof(self.pair, self.ticket)
+        self.db.execute("DELETE FROM engagement WHERE seq=2")
+        self.db.commit()
+        with self.assertRaises(ValueError):
+            self.pair.commit(self.db, SAVE, SEATS, evidence)
+        with self.assertRaises(ValueError):
+            Pair(self.db, SAVE, BRANCH, SEATS)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM engagement").fetchone()[0], 3)
+
+    def test_same_seat_and_code_rejects_duplicate_action_without_row(self):
+        self.assertEqual(self.pair.commit(self.db, SAVE, SEATS, proof(self.pair, self.ticket)), "recorded")
+        self.assertEqual(len(journal(self.db)), 5)
+        twin = Pair(self.db, SAVE, BRANCH, SEATS)
+        self.assertEqual(twin.code, self.pair.code)
+        ticket = twin.arm(self.db, SAVE, SEATS)
+        evidence = proof(twin, ticket)
+        with self.assertRaises(ValueError):
+            twin.commit(self.db, SAVE, SEATS, evidence)
+        self.assertEqual(len(journal(self.db)), 5)
+
+    def test_stale_second_pair_commit_rejected_single_authoritative_row(self):
+        first = Pair(self.db, SAVE, BRANCH, SEATS)
+        second = Pair(self.db, SAVE, BRANCH, SEATS)
+        self.assertEqual((first.pin, first.number), (second.pin, second.number))
+        first.arm(self.db, SAVE, SEATS)
+        second.arm(self.db, SAVE, SEATS)
+        first_evidence = proof(first, first.ticket)
+        second_evidence = proof(second, second.ticket)
+        self.assertEqual(first.commit(self.db, SAVE, SEATS, first_evidence), "recorded")
+        with self.assertRaises(ValueError):
+            second.commit(self.db, SAVE, SEATS, second_evidence)
+        rows = journal(self.db)
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(rows[-1], [5, self.pair.code, "request", "p1", first.control])
+        self.assertEqual(sum(1 for row in rows if row[1] == self.pair.code and row[2] == "request"), 1)
