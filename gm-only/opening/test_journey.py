@@ -232,6 +232,41 @@ class Journey(unittest.TestCase):
         self.assertEqual(s["impact"]["beds_lost"], ["south"])
         self.assertEqual(journey.menu(s, "p1"), ["pass"])
 
+    def test_restart_mid_detour_rejects_shortcut_and_recovers(self):
+        name = "detour-" + secrets.token_hex(7)
+        path = journey.path_for(name)
+        self.assertFalse(path.exists())
+        self.addCleanup(path.unlink, missing_ok=True)
+        with closing(sqlite3.connect(path)) as db:
+            self.db = db
+            anchor = self.play(START.split("approach")[0])
+            pending = self.play("X01 soil pass")
+        cmd = [sys.executable, "-B", str(journey.rehearse.HERE / "journey.py"), "--trial", name]
+        seq = str(pending["seq"] + 1)
+        # Neither jumping to the suspended exchange nor one invalid seat spends the turn.
+        for action in ("approach climb duck", "X01 clear off-script"):
+            result = subprocess.run(cmd + ["--record", seq, *action.split()], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, b"")
+            self.assertNotIn(b"off-script", result.stderr)
+            with closing(sqlite3.connect(path)) as db:
+                self.assertEqual(journey.resume(db), (pending, "loaded"))
+
+        record = cmd + ["--record", seq, "X01", "pass", "pass"]
+        for status in ("recorded", "duplicate"):
+            self.assertEqual(json.loads(subprocess.check_output(record)),
+                             dict(seq=int(seq), status=status, stopped=False, complete=False))
+        with closing(sqlite3.connect(path)) as db:
+            self.db = db
+            recovered, _ = journey.resume(db)
+            self.assertEqual(recovered["beat"], anchor["beat"])
+            self.assertEqual(recovered["optional"]["X01"]["first"], {"p1":"soil", "p2":"pass"})
+            self.assertFalse(recovered["optional"]["X01"]["wheel"])
+            self.reject("X01 soil salt")
+            continued = self.play("approach climb duck")
+            self.assertEqual(continued["seq"], int(seq) + 1)
+            self.assertEqual(continued["optional"], recovered["optional"])
+
     def test_cli_privacy_and_restart(self):
         name = "third-" + secrets.token_hex(7)
         path = journey.path_for(name)

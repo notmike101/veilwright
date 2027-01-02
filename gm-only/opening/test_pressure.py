@@ -97,6 +97,21 @@ class Pressure(unittest.TestCase):
                 self.assertTrue(s["individual"][culprit]["rewards"])
                 self.assertEqual(bool(s["individual"][partner]["rewards"]), reaction == "accomplice")
 
+    def test_confirmation_excludes_only_responsible_seats(self):
+        for culprit, partner in (p.SEATS, p.SEATS[::-1]):
+            for reaction in ("accomplice", "protect", "absent", "dissent"):
+                for source in (culprit, partner, "tally"):
+                    with self.subTest(culprit=culprit, reaction=reaction, source=source):
+                        rows = events(f"A02 harm first {culprit} {reaction} sol lutt",
+                                      "A11 report first company lutt",
+                                      f"A11 confirm first company {source}")
+                        if source == culprit or (source == partner and reaction == "accomplice"):
+                            with self.assertRaises(ValueError):
+                                p.replay(rows)
+                        else:
+                            case = p.replay(rows)["cases"]["first"]
+                            self.assertEqual(case["confirmed"], {"company": source})
+
     def test_multiple_claims_and_no_magic_knowledge(self):
         rows = events("A02 harm one p1 dissent sol lutt", "A05 death lutt - ledger",
                       "A08 evidence one seal", "A11 report one workers evidence",
