@@ -132,7 +132,10 @@ class Pair:
 
 def turn_options(db):
     """Private GM preview. Replay each candidate against the same immutable journal prefix."""
-    rows = journal(db)
+    return options_for(journal(db))
+
+
+def options_for(rows):
     game = engagement.replay(rows)["game"]
     view = journey.inspect(game)
     turns = {}

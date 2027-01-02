@@ -79,6 +79,8 @@
 !/gm-only/opening/pairing.py
 !/gm-only/opening/pairing.md
 !/gm-only/opening/test_pairing.py
+!/gm-only/opening/intent.py
+!/gm-only/opening/test_intent.py
 !/gm-only/opening/test_physics_bank.py
 !/gm-only/opening/test_engagement.py
 !/gm-only/opening/positions.json
