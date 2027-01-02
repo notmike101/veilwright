@@ -2,6 +2,7 @@
 import io
 import json
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import unittest
@@ -70,3 +71,32 @@ class Manifest(unittest.TestCase):
         self.assertIsNone(select())
         (self.out/"manifest.json").write_text("{}")
         self.assertIsNone(select())
+
+    def test_revocation_during_read(self):
+        read = lab.read_take
+        for grant in ("approved_voices", "approved_takes"):
+            with self.subTest(grant=grant):
+                grants = dict(approved_voices={self.row["reference_id"]},
+                              approved_takes={lab.sha(lab.canonical(self.row))})
+
+                def revoke(*args):
+                    result = read(*args)
+                    grants[grant].clear()
+                    return result
+
+                with patch.object(lab, "read_take", side_effect=revoke) as reader:
+                    self.assertIsNone(lab.shared_take(self.out, self.pin, "sample",
+                                                      current=lambda: True, **grants))
+                    reader.assert_called_once()
+
+    def test_failed_visibility_and_malformed_audio(self):
+        grants = dict(approved_voices={self.row["reference_id"]},
+                      approved_takes={lab.sha(lab.canonical(self.row))})
+
+        def unavailable():
+            raise TimeoutError
+
+        self.assertIsNone(lab.shared_take(self.out, self.pin, "sample", current=unavailable, **grants))
+        with patch.object(lab, "read_take", side_effect=struct.error("short header")) as reader:
+            self.assertIsNone(lab.shared_take(self.out, self.pin, "sample", current=lambda: True, **grants))
+            reader.assert_called_once()

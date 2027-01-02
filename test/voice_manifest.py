@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import wave
@@ -84,23 +85,25 @@ def materialize(ming, zonos):
 
 def shared_take(out, pin, cue, *, current, approved_voices, approved_takes):
     """Return reviewed fixed WAV bytes only. A stream capture is never a playback asset."""
-    if current() is not True:
-        return None
     try:
+        if current() is not True:
+            return None
         raw = (out/"manifest.json").read_bytes()
         if sha(raw) != pin:
             return None
         row, = [r for r in json.loads(raw)["cues"] if r["cue"] == cue]
         voice = row["reference_id"]
-        if (voice not in approved_voices or sha(canonical(row)) not in approved_takes
+        take = sha(canonical(row))
+        if (voice not in approved_voices or take not in approved_takes
                 or sha(canonical(row["identity"])) != voice):
             return None
         key = row["baked"]["sha256"]
         data, actual = read_take(out/f"{key}.wav", key, row["window_ms"])
-        if actual["frames"] != row["baked"]["frames"] or current() is not True:
+        if (actual["frames"] != row["baked"]["frames"] or current() is not True
+                or voice not in approved_voices or take not in approved_takes):
             return None
         return data
-    except (KeyError, OSError, TypeError, ValueError, wave.Error, EOFError):
+    except (KeyError, OSError, TypeError, ValueError, wave.Error, EOFError, struct.error):
         return None
 
 
