@@ -11,7 +11,7 @@ import re, json
 import banks, visits, bindings, day_one, cook, perform, mesh, contact, reaches, staging
 
 ROOT = banks.HERE.parents[1]/'.local'
-ENVIRONMENT_REVISION='8f558b56b392fb403fb67024a5d310d7b934c64f'
+ENVIRONMENT_REVISION='88133ed3f6a3eda57459c89c1f540ef222cc5acc'
 PIN='a9a4286e7673ebf80580fbf9612c6630db0d78c4d3823a29b5944b7a159fd495'
 
 def verify(ok,what):
