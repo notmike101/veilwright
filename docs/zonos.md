@@ -15,20 +15,22 @@ Only use independently reviewed inputs. The MIT-licensed ZONOS3 and ggml source 
 & $python -B -u test/zonos.py $references
 ```
 
-The [serial adapter](../zonos_pipe.py) requires a trusted preloaded pipe, one exact ref ID, an approved line, a fresh stop event, a current shared-audience predicate and an immediate synchronous sink. Stale identity stops the stream. Discard an interrupted worker. Keep the sink exclusive to that audience and flush queued playback on cancellation. The diagnostic uses an in-memory sink and a five-minute watchdog. It never calls a client. This test does not register any campaign speaker or change the default Kokoro path. A live caller still needs event receipts, a stricter line deadline, a resampler for 24 kHz sinks and explicit voice approval.
+The [serial adapter](../zonos_pipe.py) requires a trusted preloaded pipe, one exact ref ID, an approved line, a fresh stop event, a current shared-audience predicate and an immediate synchronous sink. Stale identity stops the stream. Discard an interrupted worker. Keep the sink exclusive to that audience and flush queued playback on cancellation. The diagnostic uses an in-memory sink and one 300-second watchdog covering worker preload and all requests together. A watchdog kill raises a distinct timeout even when a pipe read fails. Run `python -B test/zonos.py --check` in the lab environment to test both failure paths and timing arithmetic without synthesis. It never calls a client. This test does not register any campaign speaker or change the default Kokoro path. A live caller still needs event receipts, a stricter line deadline, a resampler for 24 kHz sinks and explicit voice approval.
 
 ## Windows CPU measurements
 
-Three threads for generation, two for speaker and decoder work. Preload from process start through three embeddings and model initialization took 11.104 s after file validation. The cold line first crossed 1% peak at 11.897 s and completed at 14.384 s. Warm results use the same three English lines in each reference voice. Nine samples make nearest-rank p95 the maximum.
+The repeat run used three backbone threads with SPK_THREADS, ZAC_THREADS and OMP_NUM_THREADS each set to two. Preload through three embeddings and model initialization took 11.112 s after input validation. The cold line first crossed 1% peak at 11.903 s and completed at 14.418 s. Warm results use the same three English lines in each reference voice. Nine samples make nearest-rank p95 the maximum.
 
 | Warm metric | Median | p95 |
 | --- | ---: | ---: |
-| First PCM chunk | 293 ms | 321 ms |
-| First signal above 1% | 481 ms | 773 ms |
-| Complete WAV | 2.696 s | 3.357 s |
-| Real-time factor | 0.836 | 0.874 |
+| First PCM chunk | 307 ms | 326 ms |
+| First signal above 1% | 483 ms | 821 ms |
+| Complete WAV | 2.785 s | 3.321 s |
+| Generation-only real-time factor | 0.829 | 0.907 |
 
-The child peaked at 1,447,936,000 bytes working set. Two sequential calls using one simulated arrival clock completed at 3.322 and 5.705 s. No concurrent requests were submitted. After the first chunk the cancel acknowledgment took 1.2 ms, followed by a fresh successful request. This excludes time waiting for a chunk, client transport and playback. A second independent build reproduced all 13 completed WAVs byte for byte. TinyASR recorded two edits in 84 words, both from one plural split into two tokens. No clipping detected. All nine clips scored closest to the intended reference via Ming's CAMPPlus extractor, cosine 0.727–0.878 and minimum margin 0.060. This is an identity screen only. Pocket's stock preset streamed faster but cannot validate the same references. Listening, production casting, concurrency with a game and actual device cancellation remain open.
+First chunk, signal and WAV completion (`dt`) count from arrival, including preload for the cold call. Generation spans request submission through the final pipe receipt, including synchronous chunk handling. Dividing that interval by audio duration excludes queue delay, preload and WAV writing.
+
+The child peaked at 1,447,231,488 bytes working set. Two serial calls shared a simulated arrival time and completed at 3.290 and 5.621 s. The second waited 3.290 s before submission and spent 2.328 s generating (RTF 0.852). No concurrent requests were submitted. After the first chunk the cancel acknowledgment took 1.3 ms, followed by a fresh successful request. This excludes time waiting for a chunk, client transport and playback. All 13 completed WAVs matched the previous trial byte for byte, so the previous recognition and identity checks apply to the same audio. TinyASR recorded two edits in 84 words, both from one plural split into two tokens. No clipping detected. All nine clips scored closest to the intended reference via Ming's CAMPPlus extractor, cosine 0.727–0.878 and minimum margin 0.060. This is an identity screen only. Pocket's stock preset streamed faster but cannot validate the same references. Listening, production casting, concurrency with a game and actual device cancellation remain open.
 
 ## Paired audition material
 

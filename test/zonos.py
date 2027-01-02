@@ -1,4 +1,5 @@
 """Windows CPU-only ZONOS3 diagnostic. No sockets, sound device or client events."""
+from contextlib import contextmanager
 from time import perf_counter as clock
 import json
 import os
@@ -42,9 +43,55 @@ def inputs(directory):
         yield struct.pack("<i", len(y)) + y.tobytes()
 
 
+@contextmanager
+def trial_watchdog(proc):
+    expired = threading.Event()
+
+    def expire():
+        if proc.poll() is None:
+            expired.set()
+            proc.kill()
+
+    timer = threading.Timer(300, expire)
+    timer.start()
+    try:
+        yield
+    finally:
+        timer.cancel()
+        timer.join()
+        if proc.poll() is None:
+            proc.kill()
+        if expired.is_set():
+            raise TimeoutError("ZONOS whole-trial watchdog expired after 300 s")
+
+
+def timing(arrival, submitted, finished, frames):
+    generation = finished - submitted
+    return dict(queue_s=submitted-arrival, generation_s=generation,
+                generation_rtf=generation*44100/frames)
+
+
 def check_pipe():
     from io import BytesIO
-    from unittest.mock import Mock
+    from unittest.mock import Mock, patch
+
+    assert timing(1, 4, 6, 88200) == dict(queue_s=3, generation_s=2, generation_rtf=1)
+    for timeout in (False, True):
+        proc = Mock()
+        proc.poll.return_value = None if timeout else 8
+        with patch.object(threading, "Timer") as timer:
+            try:
+                with trial_watchdog(proc):
+                    seconds, fire = timer.call_args.args
+                    assert seconds == 300
+                    if timeout:
+                        fire()
+                    proc.poll.return_value = 8
+                    raise RuntimeError("Worker closed before receipt")
+            except (TimeoutError, RuntimeError) as exc:
+                assert isinstance(exc, TimeoutError if timeout else RuntimeError)
+            timer.return_value.join.assert_called_once()
+            assert proc.kill.call_count == int(timeout)
 
     frame = struct.pack("<if", 1, .25)
     chunks = []
@@ -75,13 +122,14 @@ def trial(directory):
     out = Path(tempfile.mkdtemp(dir=ROOT, prefix="zonos-"))
     print(out)
     start = clock()
-    env = dict(os.environ, SPK_THREADS="2", ZAC_THREADS="2", OMP_NUM_THREADS="2")
+    threads = dict(SPK_THREADS=2, ZAC_THREADS=2, OMP_NUM_THREADS=2)
+    env = dict(os.environ, **{k: str(v) for k, v in threads.items()})
+    print(json.dumps(dict(threads=dict(backbone=3, **threads),
+                          pair="serial, simulated simultaneous arrival")))
     with (out/"worker.log").open("wb") as log, subprocess.Popen(
             [ROOT/"zonos-build/build/Release/vw_stream.exe"], cwd=ROOT/"gguf", env=env, stderr=log,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
-        watchdog = threading.Timer(300, proc.kill)
-        watchdog.start()
-        try:
+        with trial_watchdog(proc):
             child = psutil.Process(proc.pid)
             proc.stdin.write(b"".join(voices))
             proc.stdin.flush()
@@ -90,7 +138,6 @@ def trial(directory):
             print(json.dumps(dict(preload=clock()-start)))
 
             def run(name, role, index, arrival=None):
-                t = arrival or clock()
                 chunks = []
                 report = dict(id=name)
                 stop = threading.Event()
@@ -106,7 +153,10 @@ def trial(directory):
                     else:
                         chunks.append(pcm)
 
+                submitted = clock()
+                t = submitted if arrival is None else arrival
                 result = stream_shared(proc, f"ref{role}", LINES[index], stop, lambda: True, receive)
+                finished = clock()
                 if name == "cancel" and result == "stale" and not chunks:
                     print(json.dumps(dict(cancel=clock()-report["stop"])))
                     return
@@ -115,7 +165,8 @@ def trial(directory):
                 y = np.concatenate(chunks)
                 sf.write(out/(name+".wav"), y, 44100)
                 dt = clock()-t
-                print(json.dumps(dict(report, dt=dt, rtf=dt*44100/len(y), chunks=len(chunks),
+                metrics = timing(submitted if name == "cold" else t, submitted, finished, len(y))
+                print(json.dumps(dict(report, dt=dt, **metrics, chunks=len(chunks),
                                       peak=child.memory_info().peak_wset, clip=int((abs(y)>=1).sum()))))
 
             run("cold", 0, 0, start)
@@ -130,10 +181,6 @@ def trial(directory):
             proc.stdin.close()
             if proc.wait(timeout=5):
                 raise RuntimeError("Worker failed")
-        finally:
-            watchdog.cancel()
-            if proc.poll() is None:
-                proc.kill()
 
 
 if __name__ == "__main__":
