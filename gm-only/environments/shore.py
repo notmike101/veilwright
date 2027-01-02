@@ -225,32 +225,100 @@ def arch(m,x,y,z,r):
     m.box('moss',x,y,z+r+1.25,2*r+1.8,2.28,.12)
 
 
-def rock(m,x,y,z,r,h,rng,mat):
-    ring = [(r*rng.uniform(.95,1.04)*cos(i*tau/7),r*.85*sin(i*tau/7)) for i in range(7)]
-    m.join(mat,*[[(x+u*k+dx,y+v*k,z+height) for u,v in ring]
-                 for k,dx,height in ((1,0,0),(.68,.12*r,h))])
+def outcrop(m,x,y,z,r,h,rng,mats,aspect=.78):
+    """Sloping strata and broken crowns, triangulated before UV projection."""
+    angle = rng.uniform(0,tau)
+    lean = rng.uniform(-.24,.24)
+    rim = []
+    for i in range(9):
+        a = angle + (i+rng.uniform(-.22,.22))*tau/9
+        length = r*rng.uniform(.79,1.14)
+        u,v = cos(a)*length, sin(a)*length*aspect
+        k = rng.uniform(.39,.78)
+        rim.append(((x+u,y+v,z),(x+u*k+lean*r,y+v*k,z+h*rng.uniform(.56,.94))))
+    top = (x+lean*r,y,z+h)
+    for i,(a,b) in enumerate(rim):
+        c,d = rim[i-1]
+        m.face(mats[0],(c,a,b))
+        m.face(mats[0],(c,b,d))
+        m.face(mats[1],(d,b,top))
+
+
+def tree(m,x,y,z,height,rng,conifer):
+    dx = rng.uniform(-.16,.16)*height
+    if conifer:
+        spar(m,(x,y,z),(x+dx,y,z+.91*height),.028*height)
+        for j in range(4):
+            k = .21+.157*j
+            r = (.33-.054*j)*height
+            tip = (x+dx*(k+.37),y,z+(k+.37)*height)
+            ring = [(x+dx*k+r*cos(i*tau/11+j),y+r*sin(i*tau/11+j),
+                     z+(k+rng.uniform(-.085,.06))*height) for i in range(11)]
+            for i,p in enumerate(ring):
+                m.face('leaf' if j<3 else 'moss',(ring[i-1],p,tip))
+        return
+    fork = (x+dx,y,z+.44*height)
+    spar(m,(x,y,z),fork,.046*height)
+    for j in range(4):
+        a = j*2.4
+        b = (fork[0]+height*.23*cos(a),y+height*.24*sin(a),z+height*(.57+.085*j))
+        spar(m,fork,b,.019*height)
+        outcrop(m,*b,.32*height,.29*height,rng,('leaf','moss' if j<3 else 'reed'))
 
 
 def bank(m,x,y,r,h,rng):
-    rock(m,x,y,-1.79,r,h,rng,rng.choice(('slate','ash','stone')))
-    rock(m,x+.12*r,y,-1.82+h,.72*r,.18*r,rng,'gravel')
-    for i in range(3):
-        u=x+r*rng.uniform(-.43,.5)
-        v=y+r*rng.uniform(-.4,.35)
-        rock(m,u,v,h-1.76,r*.26,r*.22,rng,rng.choice(('leaf','moss')))
-    if r>2 and rng.random()<.41:
-        a=h-1.77
-        s=rng.uniform(2.4,5.2)
-        spar(m,(x,y,a),(x+.38,y,a+s),.11)
-        for i in range(5):
-            u,v=x+1.07*cos(i*2.4),y+1.12*sin(i*2.4)
-            b=a+s+i*.38
-            spar(m,(x+.21,y,a+s*.56),(u,v,b),.055)
-            rock(m,u,v,b-.12,1.6,1.17,rng,'leaf' if i<4 else 'moss')
+    outcrop(m,x,y,-2,r*1.18,h+.3,rng,('slate','ash'))
+    outcrop(m,x,y,-2,r*.93,h+.46,rng,('gravel','moss'))
+    if h>2:
+        tree(m,x,y,h-2.22,rng.uniform(3.4,7.7)*(.57 if y<0 else 1),rng,rng.random()<.63)
+
+
+def shallows(m,x,y,r,rng):
+    """A shoal with a broken line of foam, small emergent rocks and reed fans."""
+    outcrop(m,x,y,-1.94,r,.76,rng,('ash','gravel'))
+    for i in range(6):
+        a = i*2.4
+        u,v = x+r*.58*cos(a),y+r*.45*sin(a)
+        outcrop(m,u,v,-1.78,r*rng.uniform(.14,.36),rng.uniform(.46,1.06),rng,
+                ('slate',rng.choice(('moss','stone','ash'))))
+        for j in range(rng.randrange(5,12)):
+            b = a+j*2.4
+            q,w = u+.21*cos(b),v+.21*sin(b)
+            m.face(rng.choice(('moss','leaf','reed')),[(q-.048,w,-1.46),(q+.048,w,-1.46),
+                   (q+.29*cos(b),w+.26*sin(b),rng.uniform(-.67,.36))])
+    for j in range(20):
+        a = rng.uniform(0,tau)
+        u,v = x+r*cos(a),y+r*.76*sin(a)
+        m.face('teal' if j%4 else 'stone',[(u,v,-1.423),(u+.39,v+.05,-1.423),(u+.13,v+.062,-1.423)])
+
+
+def inlay(m,x,y,h,exit_mark):
+    # Shared silhouette and rim, contrasting with either timber or masonry.
+    def disk(material,r,level,sides):
+        m.face(material,[(x+r*cos(i*tau/sides),y+r*sin(i*tau/sides),h+level)
+                         for i in range(sides)])
+    disk('ink',.72 if exit_mark else .45,.012,12)
+    disk('brass',.65 if exit_mark else .4,.017,12)
+    disk('rust' if exit_mark else 'iron',.59 if exit_mark else .33,.022,12)
+    if exit_mark:
+        for dx in (-.18,.16):
+            for sign in (-1,1):
+                m.box('linen',x+dx,y+sign*.16,h+.032,.45,.084,.012,-sign*.91)
+    else:
+        for i in range(4):
+            a=i*pi/2
+            m.face('linen',[(x+.075*cos(a)+.071*sin(a),y+.075*sin(a)-.071*cos(a),h+.028),
+                           (x+.29*cos(a),y+.29*sin(a),h+.028),
+                           (x+.075*cos(a)-.071*sin(a),y+.075*sin(a)+.071*cos(a),h+.028)])
+        disk('brass',.1,.031,8)
 
 
 def waterside(m,wood,rng):
     if wood:
+        for x,y,r in ((-14.5,-6,3.8),(-14,-15,3.2),(-9,-18.55,2.6),(7,-18.6,2.35),(14.22,-13,3.21)):
+            shallows(m,x,y,r,rng)
+        for x,y,h in ((-17,-7,4.8),(-16,-10.3,3.4),(-15.65,-14,2.4),(18,-11,3.9),(16.28,-12,2.4)):
+            bank(m,x,y,3.9,h,rng)
         # Floats on a submerged haul net leave the full rectangle visibly open.
         for j in range(7):
             y = -7.72+j*.57
@@ -337,22 +405,44 @@ def waterside(m,wood,rng):
             for k in range(rng.randint(3,9)):
                 m.face('leaf' if k%2 else 'moss',[(x-.18,7.67,8.93-k*.26),
                         (x+.06,7.54,8.4-k*.26),(x+.19,7.67,8.93-k*.26)])
-        for j in range(12):
-            x=-8.8+j*1.43
-            y=-15.72+rng.uniform(-.38,.24)
-            rock(m,x,y,-1.72,1.92,rng.uniform(.5,1.11),rng,'slate')
-            if j%4!=1:
-                rock(m,x,y,-1.18,1.37,rng.uniform(.21,.59),rng,'gravel')
-                for _ in range(14):
-                    u,v=x+rng.uniform(-.67,.67),y+rng.uniform(-.38,.58)
-                    m.face(rng.choice(('reed','leaf','moss')),[(u-.06,v,-1.12),(u+.06,v,-1.12),
-                            (u+rng.uniform(-.31,.28),v+.11,rng.uniform(-.49,.32))])
-        for x,y in ((-11,-10),(-10,-13),(9,-13),(10,-11),(12,-9),(12,-6),(13,-3)):
-            r=rng.uniform(1.37,1.96)
-            rock(m,x,y,-1.82,r,rng.uniform(.64,1.23),rng,'slate')
-            rock(m,x+.38,y+.61,-1.74,.92,rng.uniform(.57,1.01),rng,'ash')
-    for i in range(12):
-        bank(m,-31+i*5.5,19+rng.random()*3,5.28,rng.uniform(3,7),rng)
+        for x,y,r in ((-12.5,-10,3.1),(-11,-15.5,3.4),(-6.4,-16.6,2.8),(-3,-15.9,1.8),
+                      (5,-16.8,2.9),(9.55,-15.5,2.6),(12,-10,3.1),(13,-6,2.55),(13,-2,2.8)):
+            shallows(m,x,y,r,rng)
+        for x,y,r,h in ((-12.7,-11,3.6,3.7),(-11.65,-14,2.1,2.2),(14,-6,4,3.5),(13,-9,3.2,2.6)):
+            bank(m,x,y,r,h,rng)
+    # Shallow shoals follow the frontage in overlapping, uneven lobes.
+    for j in range(24):
+        x=-12+j
+        y=(-16 if wood else -14)-.8-1.1*sin(j*.42)**2
+        if wood and -5<x<4:
+            continue
+        outcrop(m,x,y,-1.76,rng.uniform(1.3,2.7),rng.uniform(.38,.73),rng,('slate','ash'))
+        for i in range(6):
+            a=x+rng.uniform(-.65,.65)
+            b=y-.88+rng.uniform(-.64,.26)
+            m.face('reed' if i%3 else 'moss',[(a-.05,b,-1.45),(a+.05,b,-1.45),
+                   (a+.19,b+.15,rng.uniform(-.73,.08))])
+    # A folded ridge with long saddles, behind the low wooded bank.
+    last = None
+    for j in range(42):
+        x = -41+2*j
+        h = 10+4*sin(.25*x)+2*cos(.53*x)+rng.uniform(-1.6,1.6)
+        column = [(x,18+rng.random(),-2), (x,20+rng.random(),h*.37),
+                  (x,23+rng.random(),h*.59),(x,26+rng.random(),h)]
+        if last:
+            for k,mat in enumerate(('leaf','ash','slate')):
+                m.face(mat,(last[k],column[k],last[k+1]))
+                m.face(mat if j%4 else 'stone',(last[k+1],column[k],column[k+1]))
+        last=column
+    for i in range(17):
+        x=-32+i*3.9
+        h=rng.uniform(2.7,5.9)
+        y=16+rng.uniform(-.8,1.3)
+        outcrop(m,x,y,-1.95,4.05,h,rng,('ash','moss'))
+        for j in range(2):
+            tree(m,x+.96*j,y-.85*j,h-3.16,rng.uniform(2.4,6.1),rng,True)
+    for i in range(6):
+        bank(m,28,18-6*i,5.5,rng.uniform(3.8,8.4),rng)
     for i in range(230):
         x=rng.uniform(-21,21)
         y=rng.uniform(-21,14)

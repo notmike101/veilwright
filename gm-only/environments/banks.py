@@ -193,16 +193,14 @@ def build(row, items, material, drop, grid, art=None):
                 props.beam('oak' if material=='plank' else 'lime',top(*a),top(*b),.06)
                 for u,v in (a,b):
                     props.tube('timber',(u,v,-1.55),top(u,v),.09,7)
-        if k=='X':
+        if pilot and (k=='X' or k.isdigit()):
+            shore.inlay(props,x,y,h,k=='X')
+        elif k=='X':
             props.box('teal',x,y,h+.009,1.64,1.58,.018)
             for dx in (-.36,.05,.46):
                 for dy in (-.21,.21):
                     props.box('linen',x+dx,y+dy,h+.028,.55,.095,.018,-.94 if dy>0 else .94)
-        if k.isdigit():
-            if pilot:
-                props.box('ink',x,y,h+.003,.99,.99,.006)
-                props.box('teal',x,y,h+.008,.74,.72,.005)
-                props.box('brass',x,y,h+.014,.26,.26,.008,.7854)
+        elif k.isdigit():
             # Subtle inlaid brass brackets. Real lever meshes are not redistributed.
             for dx in (-.42,.42):
                 props.box('brass',x+dx,y,h+.012,.07,.88,.024)
