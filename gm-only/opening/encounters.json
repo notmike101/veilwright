@@ -1,0 +1,167 @@
+{
+  "A02": {
+    "actor": "vey",
+    "role": "Vey Clasp",
+    "skill": "arrest",
+    "counter": "Wedge the drum and cut the copper tag off the slack coil.",
+    "threat": "The drum hauls a trapped ankle toward the reel.",
+    "peaceful": "Hire both carriers to save the paint and return both tags.",
+    "fallback": "Free the ankle and settle who takes the sound lengths.",
+    "cost": "One braced stroke spent on the sack. Cool and inspect before reuse.",
+    "objective": "Free the rope hand and break the matched delivery chain."
+  },
+  "A05": {
+    "actor": "lutt",
+    "role": "Lutt Straw",
+    "skill": "imprint",
+    "counter": "Press a palm into the wax before it leaves the yard.",
+    "threat": "A barrow blocks the gate as the clerk reaches for the board.",
+    "peaceful": "Have both lenders compare the pledges without opening the tally.",
+    "fallback": "Sort the lids and take any surviving objection to the buyer.",
+    "cost": "One soft wax pad. A handprint ruins the copy.",
+    "objective": "Protect the board and bring the disputed pledge to both lenders."
+  },
+  "A06": {
+    "actor": "ferrier",
+    "role": "Wedding ferrier",
+    "skill": "ear",
+    "counter": "Slip the ribbon over a post to keep the hook off the coat.",
+    "threat": "A hooked pole drags the return lid toward a crowded stair.",
+    "peaceful": "Hire the watcher to escort the shoes and change carriers in sight.",
+    "fallback": "Clear a lane for the wedding guests and wait at the shelf.",
+    "cost": "A watered sail fork needs open air. Spilled water misleads it.",
+    "objective": "Break the watch on the shelf and keep the stair clear."
+  },
+  "A08": {
+    "actor": "ness",
+    "role": "Ness",
+    "skill": "distract",
+    "counter": "Show the marked blade at the fork to draw the runner back.",
+    "threat": "The runner rounds the blind turn while a pole blocks pursuit.",
+    "peaceful": "Trade witnessed iron for a return fee without household names.",
+    "fallback": "Divide the usable blades and arrange a loan of the setting iron.",
+    "cost": "Unload the frame before drawing its wedge. A test pane only reads strain.",
+    "objective": "Stop the search at the turn and keep a working saw for each pair."
+  },
+  "A11": {
+    "actor": "vey",
+    "role": "Vey Clasp",
+    "skill": "arrest",
+    "counter": "Turn the nail through the offer while a partner clears the ladder.",
+    "threat": "A second nail goes toward the board above a climbing passenger.",
+    "peaceful": "Prove the blind spot and appoint two watches on independent terms.",
+    "fallback": "Ask the hands to inspect the board and cover the ladder.",
+    "cost": "One reset pair needs the rail seated and bears one blow only.",
+    "objective": "Save the passenger and expose the disputed watch pledge."
+  },
+  "B03": {
+    "actor": "dealer",
+    "role": "Scenery dealer",
+    "skill": "snare",
+    "counter": "Turn the flat edgewise and free the cuff before the cart rolls.",
+    "threat": "A net closes the side door as the drawer drops toward the rail.",
+    "peaceful": "Offer freight work without guarded passengers and cancel the guarantee.",
+    "fallback": "Inspect the drawer mark with permission or trace the cart at market.",
+    "cost": "One net can cover the shafts or catch a visitor.",
+    "objective": "Keep the drawer accessible and get the pledge to a lender."
+  },
+  "B05": {
+    "actor": "courier",
+    "role": "Timber courier",
+    "skill": "brace",
+    "counter": "Support the short arm before pinning the strap with a heel.",
+    "threat": "The courier hooks the rescue pole away from the hanging keeper.",
+    "peaceful": "Secure a grower's guarantee for use of the shoulder as shoring.",
+    "fallback": "Free the keeper and test a return signal across the bend.",
+    "cost": "One forked pole cannot shore the rescue and leave with the courier.",
+    "objective": "Save the keeper and prevent delivery of the cut shoulder."
+  },
+  "B07": {
+    "actor": "vey",
+    "role": "Vey Clasp",
+    "skill": "trip",
+    "counter": "Ease the coupling at slack before the hook line pulls tight.",
+    "threat": "A shin-high line cuts off the return route to the tool chest.",
+    "peaceful": "Win a crew and supplier refusal with an honest division of salvage.",
+    "fallback": "Open a spare joint and ask the paid hands who will work it.",
+    "cost": "A taut coupling locks. Easing it needs access to both ends.",
+    "objective": "Secure the kit and put the competing pledge before the crew."
+  },
+  "B09": {
+    "actor": "runner",
+    "role": "Tracking runner",
+    "skill": "screen",
+    "counter": "Jam the sliding ring with a lid cord and lower the blanket.",
+    "threat": "The drying rail rises above the knees as the cloth comes off.",
+    "peaceful": "Settle the cargo report now and arrange separate exits by consent.",
+    "fallback": "Return the blankets by agreement and check the wet floor.",
+    "cost": "A wet bundle needs help to lift. The rail leaves ankles visible.",
+    "objective": "Keep the exit screened and cut off the paid follow."
+  },
+  "B11": {
+    "actor": "vey",
+    "role": "Vey Clasp",
+    "skill": "grind",
+    "counter": "Pull the cord to stop the wheel and summon the beam workers.",
+    "threat": "Sparks fly off the wheel as a hook turns toward the raised guard.",
+    "peaceful": "Have the fitter withdraw his mark and hear the repair claim separately.",
+    "fallback": "Compare the tooth spacing and settle the disputed filing fee.",
+    "cost": "A hot heel needs a glove. A single pane cannot arrest a stroke.",
+    "objective": "Deny the heel a fitting and keep the tally under cover."
+  },
+  "C01": {
+    "actor": "baggage",
+    "role": "Baggage porter",
+    "skill": "bed",
+    "counter": "Lift the yoke clear and hold the chipped pot still by its knot.",
+    "threat": "A baggage sling swings the fare pot toward the bench.",
+    "peaceful": "Check parcels in the owners' order and witness the second fare returned.",
+    "fallback": "Help the sleeper choose a room and clear the plank.",
+    "cost": "Both faces need one intact tray. The dish freezes as the sleeper warms.",
+    "objective": "Protect the sleeper and stop the baggage being followed."
+  },
+  "C03": {
+    "actor": "vey",
+    "role": "Vey Clasp",
+    "skill": "arrest",
+    "counter": "Pin the hook behind a spar and draw the heel before loading.",
+    "threat": "The basket slides toward the incline as the socket comes under guard.",
+    "peaceful": "Put wages in trusted hands and request an unloaded test stroke.",
+    "fallback": "Secure the wage slips and ask the crew who holds the bar.",
+    "cost": "One dry stroke spends the charge past the next decision.",
+    "objective": "Keep the catch clear and deny purchase on the rail."
+  },
+  "C04": {
+    "actor": "vey",
+    "role": "Vey Clasp",
+    "skill": "arrest",
+    "counter": "Jam the unloaded fork or send the order by a separate caller.",
+    "threat": "A hooked sleeve catches at the rail as the signal window closes.",
+    "peaceful": "Demonstrate a protected head count and share the power to halt.",
+    "fallback": "Verify the actual signal and commit a safe course or assign relief.",
+    "cost": "One charged pair on a fitted shoulder holds one hand stroke for a breath.",
+    "objective": "Protect the operator and get the chosen order through in time."
+  },
+  "C06": {
+    "actor": "seller",
+    "role": "Fuel seller",
+    "skill": "ear",
+    "counter": "Raise the fork of wood to shield the hands working the loop.",
+    "threat": "The brush swings out and the willow pulls at the rescue stair.",
+    "peaceful": "Trade sweepings for a sorting crew and return the finder's fee.",
+    "fallback": "Unloop the hurdles and secure the rescue line or dry pen.",
+    "cost": "A hooded sail fork reads one gap at a time and fails in driving rain.",
+    "objective": "Release the snag and stop the sale of delivery addresses."
+  },
+  "C10": {
+    "actor": "vey",
+    "role": "Vey Clasp",
+    "skill": "hoist",
+    "counter": "Pin the bundle in the pulley and keep people clear of the weight.",
+    "threat": "A rising bench pins the stair while the basket line runs.",
+    "peaceful": "Separate the claims and secure a first payment without exclusive hiring.",
+    "fallback": "Hear each surviving claim and agree who can hold the remaining papers.",
+    "cost": "One basket line carries the weight. Cutting it needs a catcher.",
+    "objective": "Keep the claims in neutral hands and contest the workshop pledge."
+  }
+}
