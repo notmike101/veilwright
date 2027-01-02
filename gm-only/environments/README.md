@@ -115,3 +115,45 @@ The scene role identifies the person or group at the centre of the conflict. The
 The assets/foley folder contains three procedural takes for each of six physical actions. Use the presenter sounds list as options, not an automatic loop. Use wood for a catch or landing, cloth for a sleeve or fold, water for a splash, clay for a rim strike, paper for a turn and gravel for a step. Choose one take only when the action occurs. Leave speech clear and suppress repeated playback on return. The export writes 24 kHz mono 16-bit PCM from deterministic impulses, filtered noise and decays. It verifies every file against the generated samples. No sampled recordings, model voices or music are embedded.
 
 **Startup boundary.** Keep editor startup separate from level import. The synthetic fixture uses a made-up identity and requires external proof of isolation. It accepts only the original log, errors, crime, gold and network files under the editor's DE folder as additional log targets. Preserve exact originals and metadata before launch. Verify a single new process, pinned executable, interactive session, Steam parent and visible browser. Close normally before attempting any build. Require no remaining writers, stable post-images, no unrelated changes and full restoration before completing the guard. A process block cannot prove silence from a different service. Never infer isolation from the absence of a lobby or assume that a missing log proves an event did not happen.
+
+## Detached resource build
+
+This is a private inspection workflow for the 52-location handoff. It writes loose fragments under a fresh `.local/detached-*` directory. The receipt always says `release: false`. Do not install or package the output. Every physical reference is pending a real physics resource, and no editor-owned level header, light capture, navigation grid, minimap or compiled story is emitted.
+
+### Local inputs
+
+Use Python 3.12 and a clean PowerShell 7.3+ session with no preloaded LSLib. Keep the [pinned ExportTool release and clean extraction](../../docs/probe.md) together under the supplied tools root. The builder checks the archive digest and every extracted tool file before loading LSLib in-process. No game installation discovery or live profile access is needed.
+
+Generate the [environment handoff](handoff.py) first. Retain its printed basename and SHA-256. Use a separate private directory immediately under `.local` for licensed fixtures. Supply only trusted inputs you have rights to use. A local digest identifies bytes and does not grant redistribution rights. Never commit or upload that directory, receipts, decodes, captures or generated fragments.
+
+| Local fixture filename | Required contents |
+|---|---|
+| `module.lsx`, `project.lsx` | Matching DE Mods and Projects metadata from a disposable GM-only add-on, schema 3.6.6.0, initial module version 268435456, one GameMaster dependency version 271587865. Use a simple alphanumeric project name. |
+| `material.lsf`, `BM.lsf`, `NM.lsf`, `PM.lsf` | A single Base PBR material resource and the three matching enabled texture bank entries. Base color uses sRGB. |
+| `visual.lsf`, `root.lsf` | One static, single-object VisualBank entry and its item root schema with empty physics, no WalkOn override. |
+| `lever.lsf`, `female.lsf`, `male.lsf` | One fixed lever placement seed without inventory, display or pickup overrides and two matching scene-local stand-in schemas. Use ordinary template references and no user characters. |
+| `start0.lsf` through `start3.lsf` | Four distinct GM start triggers with slots 0–3 in any file order. |
+| `VW_<code>_<role>.GR2` | 156 original LSLib intermediates, one per handoff visual DAE, using the same stem. Roles are Floor, Dressing and Setpiece. Use the [visual conversion procedure](../opening/convert.md) with the handoff visual directory as input. Supply the initial 32-bit topology, before index narrowing. |
+
+After reviewing the private inputs, create a manifest once inside the fixture directory. This example refuses an existing manifest. Keep the printed pin separately. Do not recalculate a pin to silence a mismatch.
+
+```powershell
+$inputs = (Resolve-Path .local/licensed-inputs).Path
+python -B -c "from pathlib import Path; import hashlib,json,sys; p=Path(sys.argv[1]); h=lambda f:hashlib.sha256(f.read_bytes()).hexdigest(); b=json.dumps({f.name:h(f) for f in p.iterdir() if f.is_file()},sort_keys=True).encode(); (p/'files.json').open('xb').write(b); print(hashlib.sha256(b).hexdigest())" $inputs
+```
+
+From the checkout root, supply the recorded pins and paths.
+
+```powershell
+./gm-only/environments/detached.ps1 -Python $python -ToolsRoot $toolsRoot -Handoff $handoffName -Inventory $handoffPin -Fixtures licensed-inputs -Pin $fixturePin
+```
+
+### Readback and acceptance
+
+The builder matches the canonical control keys, uses one shared texture atlas and preserves the world-space placement exactly once. The reader checks the raw 16-bit GR2 corner stream before viewer-space mirroring, including winding, UV cells, normal tolerance and dimensions. Each emitted LSF is reopened and decoded. The audit checks the expected owner path, root, template, slot and transform. It compares every binding against the split goal. Story source remains in the input handoff.
+
+`contacts/<code>/*.vwx` contains two indexed intermediate surfaces per location. The format uses little-endian float32 cooker-space points and uint32 triangles. The reader reverses the Z convention and compares the entire ordered topology with the matching OBJ. Preserve these contact assignments until a licensed isolated destination can convert and register them. A VWX file cannot be substituted for a Bullet or PhysX resource.
+
+Compare `inspection.json` across fresh runs with identical input pins. The signature covers the decoded resources, mesh corner streams, final GR2 and DDS hashes, and contact files. Raw LSF serialization can differ. A missing receipt or any exception means reject that output directory. The audit relies on trusted local inputs and the uninterrupted writer session. It does not authenticate third-party directories.
+
+CI runs the synthetic tests in `test_detached.py` and `test_indexed.py` through the existing opening test discovery. They use no game files. For native acceptance use a separately licensed isolated Windows destination to verify the template dependencies, bind actual physics, create genuine levels and layers, regenerate and save native outputs, compile all rules and reopen the project. Then perform player-side tests separately.

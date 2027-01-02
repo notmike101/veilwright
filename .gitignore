@@ -53,6 +53,7 @@
 !/gm-only/environments/
 /gm-only/environments/*
 !/gm-only/environments/*.py
+!/gm-only/environments/detached.ps1
 !/gm-only/environments/banks.txt
 !/gm-only/environments/extends.txt
 !/gm-only/environments/README.md
@@ -95,6 +96,8 @@
 !/gm-only/opening/evening_controls.py
 !/gm-only/opening/test_day_one.py
 !/gm-only/opening/test_banks.py
+!/gm-only/opening/test_indexed.py
+!/gm-only/opening/test_detached.py
 !/gm-only/opening/day-one.md
 !/gm-only/opening/day_two.py
 !/gm-only/opening/morning_controls.py
