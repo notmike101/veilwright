@@ -66,3 +66,16 @@ Setup took 3,495.82 ms. Both serial intentions and validation finished inside th
 There were zero correct actions, wrong valid actions, explicit abstentions, missed actions from abstention, missing replies, late rounds or proposals. All 16 responses were invalid, including the six cases that needed abstention. Rejection prevented any unauthorized action. It gives no evidence that the model understood intent.
 
 A separate diagnostic repeat inspected the highest-scoring token before decoding. All 16 score arrays were finite. Token 476 (space followed by a double quote) won 15 times and token 2 (end of message) once. Every allowed letter can be encoded as one token. No further token was sampled and no lower-ranked choice was substituted. Both runs verified identical journal rows and unchanged SQLite write counts, followed by normal worker exit with code zero. No player material or actual game input was used.
+
+## Direct warm selector diagnosis
+
+**Keep automatic selection disabled.** Two diagnostic passes used the already resident Qwen4-35B-A3B UD Q4_K_XL alias. Each used the same 16 synthetic intentions plus eight negation and explicit-pass probes. There were no journal calls. Latency includes serial HTTP round trips and validation on a warm connection, excluding connection setup. No CLI was involved.
+
+| Format | Base correct | Extra correct | Invalid / 24 | Call median / p95 | Pair median / max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| JSON label map, 2-token cap | 7/16 | 3/8 | 8 | 433 / 487 ms | 868 / 987 ms |
+| Explicit unquoted letters, 8-token cap | 13/16 | 5/8 | 0 | 425 / 437 ms | 849 / 946 ms |
+
+Both passes kept the 1.5-second pair limit. The first produced no actionable pair. The second produced 14 correct actions, four correct abstentions and six wrong actions. Three of eight candidate pairs contained an error. Two plain negations together became two passes. Another seat abstaining can hide a wrong label, so score every seat independently. The revised instructions and output cap changed together. The repeated extra probes are diagnostic, not independent validation.
+
+Both passes requested [non-thinking sampling](https://huggingface.co/Qwen/Qwen4-35B-A3B) with temperature 0.7, top-p 0.8, top-k 20, min-p 0, presence penalty 1.5, repeat penalty 1.0, `enable_thinking=false`, nonstreaming output and grammar `root ::= [ABCD]`. The template supported the switch. The client required one exact letter and normal stop. Server enforcement of every setting was not independently established. No private endpoint or player data belongs in this report.
