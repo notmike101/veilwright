@@ -24,6 +24,18 @@ def polygons(data):
             yield [vertices[int(i)-1] for i in values]
 
 
+class TileNormals(unittest.TestCase):
+    def test_gradient_clamps_each_axis(self):
+        import patina
+        heights = [1000*y+x for y in range(128) for x in range(128)]
+        for x in (0, 1, 63, 126, 127):
+            for y in (0, 1, 63, 126, 127):
+                with self.subTest(x=x, y=y):
+                    dx = -1 if x in (0, 127) else -2
+                    dy = 1000 if y in (0, 127) else 2000
+                    self.assertEqual(patina.gradient(heights, 128*y+x), (dx, dy))
+
+
 class Banks(unittest.TestCase):
     layouts = staticmethod(banks.layouts)
     plan = staticmethod(day_one.build)

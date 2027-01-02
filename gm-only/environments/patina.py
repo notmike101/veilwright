@@ -9,6 +9,16 @@ SWATCH = dict(oak='96643d', pine='a57950', timber='594237', bark='64503e',
 FIRST = 23
 
 
+def gradient(heights, i):
+    """Clamp taps to this texel at tile edges, preserving the other coordinate."""
+    y, x = divmod(i, 128)
+    left = i - 1 if x else i
+    right = i + 1 if x < 127 else i
+    up = i - 128 if y else i
+    down = i + 128 if y < 127 else i
+    return heights[left] - heights[right], heights[down] - heights[up]
+
+
 def fill(images):
     from PIL import Image
     rng = Random(8381)
@@ -52,8 +62,9 @@ def fill(images):
             physical.append((byte(rough-51*height+26*stain), 207 if metal else 0, byte(128+62*height)))
         for i in range(128**2):
             strength = .31 if not water else .48
-            dx = (heights[max(0,i-1)]-heights[min(16383,i+1)])*strength
-            dy = (heights[min(16383,i+128)]-heights[max(0,i-128)])*strength
+            dx, dy = gradient(heights, i)
+            dx *= strength
+            dy *= strength
             scale = 127/sqrt(1+dx*dx+dy*dy)
             normal.append((byte(128+dx*scale),byte(128+dy*scale),byte(128+scale)))
         for plane,values in [('Color',color),('Normal',normal),('RMH',physical)]:
