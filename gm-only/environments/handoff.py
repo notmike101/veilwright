@@ -12,7 +12,7 @@ import banks, visits, bindings, day_one, cook, perform, mesh, contact, reaches, 
 
 ROOT = banks.HERE.parents[1]/'.local'
 ENVIRONMENT_REVISION='2735d57882cf10b08fca43f1ca3db16722069293'
-PIN='2b589aec42970be821c8fac787236dff648f56d90bee6a9f994fe4a1e3c642df'
+PIN='f56ef5039141c901b1c9498440da989401558af916008d5e43f0263f3e9f3f0e'
 
 def verify(ok,what):
     if not ok: raise ValueError(what)

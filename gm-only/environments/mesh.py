@@ -4,6 +4,7 @@ from math import isfinite, sin
 from pathlib import Path
 from random import Random
 import sys
+import patina, shore
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
@@ -49,6 +50,9 @@ def atlas(bank_mtl_path, dest):
         images['Color'].paste(tile,(a,b))
         images['RMH'].paste((93,213,128) if metal else (188,0,128),(a,b,a+128,b+128))
         images['Normal'].paste((128,128,255),(a,b,a+128,b+128))
+    if len(colors) != patina.FIRST or len(colors)+len(patina.SWATCH)>40:
+        raise ValueError("Unexpected shore atlas layout")
+    patina.fill(images)
     hashes = {}
     for name,image in images.items():
         path = dest/(name+'.png')
@@ -58,11 +62,13 @@ def atlas(bank_mtl_path, dest):
             if loaded.tobytes()!=image.tobytes():
                 raise ValueError('Texture readback')
         hashes[path.name] = sha256(path.read_bytes()).hexdigest()
-    return dict(swatches=list(colors), grid=[5,8], origin='lower-left', sha256=hashes)
+    return dict(swatches=list(colors)+['shore/'+name for name in patina.SWATCH], grid=[5,8], origin='lower-left', sha256=hashes)
 
 
 def visual(path, target, colors):
     positions, corners, indices, counts = [], {}, [], {}
+    pilot = path.parent.name in shore.PILOTS
+    tiles = colors + list(patina.SWATCH)
     mat = None
     for line in physical(path).read_text(encoding='ascii').splitlines():
         kind,*values = line.split()
@@ -75,7 +81,7 @@ def visual(path, target, colors):
             positions.append((x,z,-y))
         elif kind=='usemtl':
             mat, = values
-            tile = colors.index(mat)
+            tile = tiles.index(mat, patina.FIRST if pilot and mat in patina.SWATCH else 0)
         elif kind=='f' and mat and len(values)>=3:
             ids = list(map(int,values))
             if min(ids)<1 or max(ids)>len(positions) or len(set(ids))!=len(ids):
@@ -91,9 +97,16 @@ def visual(path, target, colors):
                 u,v = (axis+1)%3,(axis+2)%3
                 if n[axis]<0:
                     u,v = v,u
+                # Quarter-turn timber grain along the long side without reflecting the chart.
+                timber = pilot and mat in ('oak','pine','timber','bark')
+                rotate = timber and bounds[v][1] > bounds[u][1]
                 for p in (a,b,c):
-                    s = (tile%5+.08+.84*(p[u]-bounds[u][0])/bounds[u][1])/5
-                    t = (tile//5+.08+.84*(p[v]-bounds[v][0])/bounds[v][1])/8
+                    du = .84*(p[u]-bounds[u][0])/bounds[u][1]
+                    dv = .84*(p[v]-bounds[v][0])/bounds[v][1]
+                    if rotate:
+                        du,dv = dv,.84-du
+                    s = (tile%5+.08+du)/5
+                    t = (tile//5+.08+dv)/8
                     key = (*p,*n,s,t)
                     indices.append(corners.setdefault(key,len(corners)))
                 b = c
@@ -109,7 +122,10 @@ def visual(path, target, colors):
         raise ValueError('Corner count')
     readback = {}
     for u,v in attrs['TEXCOORD']:
-        key = colors[int(u*5)+5*int(v*8)]
+        tile = int(u*5)+5*int(v*8)
+        key = tiles[tile]
+        if (tile >= patina.FIRST) != (pilot and key in patina.SWATCH):
+            raise ValueError('Wrong atlas variant')
         readback[key] = readback.get(key,0)+1
     if readback!={k:v*3 for k,v in counts.items()}:
         raise ValueError('UV material mismatch')
