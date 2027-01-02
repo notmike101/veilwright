@@ -1,5 +1,20 @@
 """Opt-in serial, shared-only ZONOS3 pipe. The sink receives mono float32 at 44.1 kHz."""
+from contextlib import contextmanager
+import hashlib
+import io
+import json
+import os
+import re
 import struct
+import subprocess
+import threading
+import wave
+
+WEIGHTS = {
+    "backbone-ptq": "66fceb6d73a8c30bde80249e4112bb308380ab7f3384fa11c8e4048115e4ceec",
+    "spk-encoder": "9539f340b70be246005403b9c254732e180e85e0b3c57fb1973f0d6bc6c59bdc",
+    "zac-keep2": "834e5b70b88294afc3c702a478487e0664dcc6b574c16fc6167d72444aabeafd",
+}
 
 
 def status(process):
@@ -54,3 +69,181 @@ def stream_shared(process, voice, text, stop, current, emit):
         raise
     finally:
         stop.set()
+
+
+def _verify(path, expected):
+    with path.open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != expected:
+            raise ValueError("Worker or model digest mismatch")
+
+
+def _references(folder, pin):
+    """Bind each embedding to the exact reviewed manifest identity and WAV bytes."""
+    import numpy as np
+
+    raw = (folder/"manifest.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != pin:
+        raise ValueError("Manifest changed")
+    rows = json.loads(raw)["cues"]
+    slots, voices, seen = {}, [], set()
+    if len(rows) != 3:
+        raise ValueError("Expected three references")
+    for index, row in enumerate(rows):
+        identity = row["identity"]
+        slot = f"ref{index}"
+        canonical = json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()
+        key = hashlib.sha256(canonical).hexdigest()
+        ref = identity["reference"]
+        digest = ref["sha256"]
+        if (identity["slot"] != slot or identity["origin"] != "synthetic design"
+                or key != row["reference_id"] or digest in seen
+                or not re.fullmatch("[0-9a-f]{64}", digest)):
+            raise ValueError("Invalid reference identity")
+        seen.add(digest)
+        with (folder/(digest+".wav")).open("rb") as f:
+            data = f.read(1000000)
+        if len(data) == 1000000 or hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError("Reference changed")
+        with wave.open(io.BytesIO(data)) as wav:
+            n = wav.getnframes()
+            if ((wav.getnchannels(), wav.getsampwidth(), wav.getframerate()) != (1, 2, 44100)
+                    or n != ref["frames"] or not 44100 <= n <= 441000):
+                raise ValueError("Invalid reference format")
+            pcm = wav.readframes(n)
+            if len(pcm) != 2*n:
+                raise ValueError("Truncated reference")
+        slots[key] = slot
+        voices.append(struct.pack("<i", n) + (np.frombuffer(pcm, "<i2").astype("<f4") / 32768.0).tobytes())
+    return slots, b"".join(voices)
+
+
+class WarmSession:
+    """One trusted director and one shared, nonblocking PCM sink per delivery."""
+
+    def __init__(self, casting, approved_voices):
+        self._casting = dict(casting)
+        self._approved = approved_voices
+        self._lock = threading.Lock()
+        self._proc = None
+        self._binding = None
+        self._closed = threading.Event()
+
+    @property
+    def ready(self):
+        proc = self._proc
+        return not self.closed and proc is not None and proc.poll() is None and bool(self._slots)
+
+    @property
+    def closed(self):
+        return self._closed.is_set()
+
+    def close(self):
+        self._closed.set()
+        proc = self._proc
+        if proc is not None and proc.poll() is None:
+            proc.kill()
+        # A sink can request shutdown inside deliver. The lock owner reaps on exit.
+        if self._lock.acquire(blocking=False):
+            try:
+                self._reap()
+            finally:
+                self._lock.release()
+
+    def _reap(self):
+        self._closed.set()
+        proc = self._proc
+        if proc is not None:
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait(timeout=2)
+            proc.stdin.close()
+            proc.stdout.close()
+            self._proc = None
+
+    @contextmanager
+    def _deadline(self, seconds):
+        def expire():
+            self._closed.set()
+            self._proc.kill()
+
+        timer = threading.Timer(seconds, expire)
+        timer.start()
+        try:
+            yield
+        finally:
+            timer.cancel()
+            timer.join()
+            if self.closed:
+                self._reap()
+
+    def start(self, root, worker_sha, folder, pin):
+        """Preflight local files, then bound worker preload independently from cues."""
+        with self._lock:
+            binding = (root, worker_sha, folder, pin)
+            if self.closed or self._proc is not None:
+                return self.ready and self._binding == binding
+            self._slots = {}
+            try:
+                slots, data = _references(folder, pin)
+                exe = root/"zonos-build/build/Release/vw_stream.exe"
+                _verify(exe, worker_sha)
+                for name, digest in WEIGHTS.items():
+                    _verify(root/"gguf"/(name+".gguf"), digest)
+                if self.closed:
+                    return False
+                self._proc = subprocess.Popen(
+                    [exe], cwd=root/"gguf", stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL, env=dict(os.environ, SPK_THREADS="2",
+                                                       ZAC_THREADS="2", OMP_NUM_THREADS="2"))
+                with self._deadline(30):
+                    self._proc.stdin.write(data)
+                    self._proc.stdin.flush()
+                    if status(self._proc) != 0:
+                        raise RuntimeError("Preload failed")
+                    self._binding = binding
+                    self._slots = slots
+                if self.ready:
+                    return True
+            except (OSError, RuntimeError, ValueError, TypeError, KeyError, ImportError, EOFError, wave.Error):
+                pass
+            self._reap()
+            return False
+
+    def deliver(self, role, text, *, current, emit, stop):
+        """No waiting queue, substitution or retry. A caller can cancel via stop."""
+        if not self._lock.acquire(blocking=False):
+            return "busy"
+        sent = False
+        try:
+            if not self.ready:
+                if self._proc is not None:
+                    self._reap()
+                return "subtitle"
+            key = self._casting.get(role)
+            if not isinstance(key, str) or key not in self._approved or key not in self._slots or emit is None:
+                return "subtitle"
+
+            def owned():
+                return not self.closed and current() is True and key in self._approved
+
+            def forward(chunk):
+                nonlocal sent
+                if stop.is_set() or not owned():
+                    stop.set()
+                    return
+                sent = True
+                emit(chunk)
+
+            try:
+                with self._deadline(4):
+                    result = stream_shared(self._proc, self._slots[key], text, stop, owned, forward)
+                if self.closed or result != "complete":
+                    return "interrupted" if sent else "subtitle"
+                return "stream"
+            except Exception:
+                self._closed.set()
+                return "interrupted" if sent else "subtitle"
+        finally:
+            self._lock.release()
+            if self.closed:
+                self.close()

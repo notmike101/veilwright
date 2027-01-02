@@ -14,13 +14,7 @@ import numpy as np
 import psutil
 import soundfile as sf
 from voice_lab import ROOT, LINES, REF, digest
-from zonos_pipe import status, stream_shared
-
-WEIGHTS = {
-    "backbone-ptq": "66fceb6d73a8c30bde80249e4112bb308380ab7f3384fa11c8e4048115e4ceec",
-    "spk-encoder": "9539f340b70be246005403b9c254732e180e85e0b3c57fb1973f0d6bc6c59bdc",
-    "zac-keep2": "834e5b70b88294afc3c702a478487e0664dcc6b574c16fc6167d72444aabeafd",
-}
+from zonos_pipe import WEIGHTS, status, stream_shared
 
 
 def inputs(directory):

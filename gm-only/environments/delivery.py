@@ -44,7 +44,7 @@ def voice_key(role, line):
 
 
 def deliver(db, synth, scene, number, *, generation, sequence, visible, subtitle, emit,
-            approved=None, baked=None):
+            approved=None, baked=None, session=None, stream_sink=None, stop=None):
     """Trusted serial GM caller supplies current shared observation and owned sinks.
 
     Generation is a durable per-visit nonce. Sequence comes from the observed event.
@@ -72,6 +72,12 @@ def deliver(db, synth, scene, number, *, generation, sequence, visible, subtitle
     subtitle(line['text'])
     if not current():
         return 'stale'
+    if session is not None:
+        # A stream owns the whole audible cue, including failure after a partial line.
+        if stream_sink is None or stop is None:
+            return 'subtitle'
+        return session.deliver(perform.voice_role(scene), line['text'], current=current,
+                               emit=stream_sink, stop=stop)
     if approved is not None and key in approved:
         if (not isinstance(baked, bytes) or not 0 < len(baked) <= 24000*2*30
                 or len(baked)%2 or sha256(baked).hexdigest() != approved[key]):

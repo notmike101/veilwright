@@ -201,6 +201,7 @@
 !/gm-only/opening/cook.py
 !/gm-only/opening/export.cpp
 !/gm-only/opening/test_cook.py
+!/gm-only/opening/test_warm.py
 !/gm-only/opening/test_speech.py
 !/gm-only/opening/test_voice_manifest.py
 !/gm-only/opening/cards.py
