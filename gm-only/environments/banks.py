@@ -9,6 +9,7 @@ from tempfile import mkdtemp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'opening'))
 import day_one
+import shore
 import dawn, noon, dusk
 from carve import Mesh, PALETTE, dressing, paving
 
@@ -140,15 +141,21 @@ def build(row, items, material, drop, grid, art=None):
         art.build(scene,setpiece)
     else:
         (dawn,noon,dusk)[index//4].build(scene,setpiece)
+    pilot = scene in shore.PILOTS
+    wood = material == "plank"
+    if pilot:
+        (shore.crane if wood else shore.ruin)(setpiece)
     if not all(-5<=x<=5 and 0<=y<=4 and 0<=z<=6 for x,y,z in setpiece.points):
         raise ValueError('Architecture outside reserved footprint')
     lamps, solids = [], []
     for p,k in cells.items():
         x,y = pos(p)
         h = grade(y)
-        if k not in '~B#':
+        if pilot and k not in '~B#':
+            shore.paving(floor,wood,x,y,grade,rng)
+        elif k not in '~B#':
             paving(floor,art.surface(material,p) if art else material,x,y,grade,rng)
-        if k not in '~B':
+        if not pilot and k not in '~B':
             for i,j in DIRECTIONS:
                 if cells.get((p[0]+i,p[1]-j),'~')=='~':
                     edge = [(x+i+j*t,y+j-i*t) for t in (-1,1)]
@@ -161,7 +168,9 @@ def build(row, items, material, drop, grid, art=None):
                 if p[1] in slopes:
                     props.box('ash',x,y,h,1.9,1.94,drop+.04)
                     h += drop/2+.02
-                if not art or not art.prop(props,k,x,y,h,rng):
+                if pilot:
+                    shore.clutter(props,k,x,y,h,rng)
+                elif not art or not art.prop(props,k,x,y,h,rng):
                     dressing(props,k,x,y,h,rng)
                 solids.append([k,13+x,round(2+h,4),4-y])
             if k=='t':
@@ -176,6 +185,9 @@ def build(row, items, material, drop, grid, art=None):
             if cells.get((p[0]+i,p[1]-j),'~')=='~':
                 # A pale coping at the water boundary. Both endpoints follow grade.
                 a,b = [(x+i+j*t,y+j-i*t) for t in (-1,1)]
+                if pilot:
+                    shore.edge(props,a,b,grade,wood,rng)
+                    continue
                 def top(u,v):
                     return u,v,grade(v)+.035
                 props.beam('oak' if material=='plank' else 'lime',top(*a),top(*b),.06)
@@ -187,6 +199,10 @@ def build(row, items, material, drop, grid, art=None):
                 for dy in (-.21,.21):
                     props.box('linen',x+dx,y+dy,h+.028,.55,.095,.018,-.94 if dy>0 else .94)
         if k.isdigit():
+            if pilot:
+                props.box('ink',x,y,h+.003,.99,.99,.006)
+                props.box('teal',x,y,h+.008,.74,.72,.005)
+                props.box('brass',x,y,h+.014,.26,.26,.008,.7854)
             # Subtle inlaid brass brackets. Real lever meshes are not redistributed.
             for dx in (-.42,.42):
                 props.box('brass',x+dx,y,h+.012,.07,.88,.024)
@@ -199,7 +215,9 @@ def build(row, items, material, drop, grid, art=None):
     floor.box(foundation,0,2,-.84,10,4,1.68)
     for dx in range(-4,5,2):
         props.box('oak' if material=='plank' else 'ash',dx,.09,-.48,1.97,.24,.95)
-    if art:
+    if pilot:
+        shore.waterside(props,wood,rng)
+    elif art:
         art.horizon(props,rng)
     else:
         shoreline(props,rng,index)

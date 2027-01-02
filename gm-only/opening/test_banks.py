@@ -24,6 +24,39 @@ def polygons(data):
             yield [vertices[int(i)-1] for i in values]
 
 
+class FaceCharts(unittest.TestCase):
+    def test_twisted_fan_keeps_shared_uv_and_separate_normals(self):
+        from tempfile import TemporaryDirectory
+        import mesh
+        root = Path(__file__).resolve().parents[2]/".local"
+        root.mkdir(exist_ok=True)
+        with TemporaryDirectory(dir=root) as tmp:
+            for code,material in (("A01","stone"), ("B06","oak")):
+                folder = Path(tmp)/code
+                folder.mkdir()
+                obj,dae = folder/"test.obj", folder/"test.dae"
+                obj.write_text("v 0 0 0\nv 1 0 0\nv 1 -0.4 0.5\nv 0 -1 0\n"
+                               f"usemtl {material}\nf 1 2 3 4\n", encoding="ascii")
+                mesh.visual(obj,dae,list(banks.PALETTE))
+                streams = mesh.streams(ET.parse(dae),"test")
+                for i,j in ((0,3),(2,4)):
+                    self.assertEqual(streams["VERTEX"][i], streams["VERTEX"][j])
+                    self.assertNotEqual(streams["NORMAL"][i], streams["NORMAL"][j])
+                    self.assertEqual(streams["TEXCOORD"][i], streams["TEXCOORD"][j])
+
+
+class TileNormals(unittest.TestCase):
+    def test_gradient_clamps_each_axis(self):
+        import patina
+        heights = [1000*y+x for y in range(128) for x in range(128)]
+        for x in (0, 1, 63, 126, 127):
+            for y in (0, 1, 63, 126, 127):
+                with self.subTest(x=x, y=y):
+                    dx = -1 if x in (0, 127) else -2
+                    dy = 1000 if y in (0, 127) else 2000
+                    self.assertEqual(patina.gradient(heights, 128*y+x), (dx, dy))
+
+
 class Banks(unittest.TestCase):
     layouts = staticmethod(banks.layouts)
     plan = staticmethod(day_one.build)
@@ -149,7 +182,61 @@ class Reaches(Banks):
     layouts = staticmethod(reaches.layouts)
     plan = staticmethod(visits.build)
     count, controls, payloads = 52, 369, 682
-    digest = '2b589aec42970be821c8fac787236dff648f56d90bee6a9f994fe4a1e3c642df'
+    digest = 'f56ef5039141c901b1c9498440da989401558af916008d5e43f0263f3e9f3f0e'
+
+    def test_shore_atlas(self):
+        from tempfile import TemporaryDirectory
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow required for atlas readback")
+        import handoff as h
+        h.ROOT.mkdir(exist_ok=True)
+        with TemporaryDirectory(dir=h.ROOT) as tmp:
+            path = Path(tmp)
+            material = path/"bank.mtl"
+            material.write_bytes(self.files["bank.mtl"])
+            textures = h.sub(path/"textures")
+            atlas = h.mesh.atlas(material, textures)
+            self.assertEqual(len(set(atlas["swatches"])), 40)
+            for plane in ("Color","Normal","RMH"):
+                with Image.open(textures/(plane+".png")) as im:
+                    for i in range(23,40):
+                        x,y = i%5*128,(7-i//5)*128
+                        tile = im.crop((x,y,x+128,y+128))
+                        low,high = tile.getextrema()[0]
+                        self.assertGreater(high-low, 8, (plane,i))
+                        if plane == "Normal":
+                            self.assertGreater(tile.getextrema()[2][0], 127)
+
+    def test_shore_footprints(self):
+        # Pin the pre-art map (including interactions), walk and barriers independently.
+        for code, prior in {
+            "B06": (
+                "1b86f6ae0c02ad5c68563373bef257f0965c838a346087e8d07d9fff5302a60b",
+                "576e4f58ab6a1b2831289b3e4adf274af8e87372a03d36b8d329b7191281eae4",
+                "2d440c50f5a3dec0e4a22ec7ed22fbe0ddb71dd16cf59868dbafa3b914a39a21"),
+            "C01": (
+                "45133e33b43294bf62f5d47e1f475316457b7e3b60b56d7ce219422edd0cf178",
+                "720e7aebfab2865b3bec2f4f06d2a94e8c4fa0503c376e9e085182004b7f12a5",
+                "1473bf04731e2ada96487e5bd4f41750fe0d5b4979f45669aae3467f631663a4")
+        }.items():
+            for name, digest in zip(("map.json", "walk.obj", "barriers.obj"), prior, strict=True):
+                self.assertEqual(sha256(self.files[code+"/"+name]).hexdigest(), digest)
+            row = json.loads(self.files[code+"/map.json"])
+            points = list(row["actors"].values())
+            for p in row["placements"]:
+                points.extend([p["at"], *p["approaches"]])
+            # Conservative broad phase at marked points. Ignore surface inlays below 6 cm.
+            for part in ("dressing","setpiece"):
+                for face in polygons(self.files[f"{code}/{part}.obj"]):
+                    xs,ys,zs = zip(*face)
+                    lo,hi = min(zs),max(zs)
+                    left,right = min(xs)-.32,max(xs)+.32
+                    back,front = min(ys)-.32,max(ys)+.32
+                    for x,h,z in points:
+                        if left < x-13 < right and back < 4-z < front:
+                            self.assertTrue(hi <= h-2+.06 or lo >= h, (code,part,x,h,z,face))
 
     def test_return_to_host(self):
         scenes = {m['scene']:m for m in self.maps}

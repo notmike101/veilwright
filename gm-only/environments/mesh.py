@@ -4,6 +4,7 @@ from math import isfinite, sin
 from pathlib import Path
 from random import Random
 import sys
+import patina, shore
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
@@ -49,6 +50,9 @@ def atlas(bank_mtl_path, dest):
         images['Color'].paste(tile,(a,b))
         images['RMH'].paste((93,213,128) if metal else (188,0,128),(a,b,a+128,b+128))
         images['Normal'].paste((128,128,255),(a,b,a+128,b+128))
+    if len(colors) != patina.FIRST or len(colors)+len(patina.SWATCH)>40:
+        raise ValueError("Unexpected shore atlas layout")
+    patina.fill(images)
     hashes = {}
     for name,image in images.items():
         path = dest/(name+'.png')
@@ -58,11 +62,14 @@ def atlas(bank_mtl_path, dest):
             if loaded.tobytes()!=image.tobytes():
                 raise ValueError('Texture readback')
         hashes[path.name] = sha256(path.read_bytes()).hexdigest()
-    return dict(swatches=list(colors), grid=[5,8], origin='lower-left', sha256=hashes)
+    return dict(swatches=list(colors)+['shore/'+name for name in patina.SWATCH], grid=[5,8], origin='lower-left', sha256=hashes)
 
 
 def visual(path, target, colors):
     positions, corners, indices, counts = [], {}, [], {}
+    fans = []
+    pilot = path.parent.name in shore.PILOTS
+    tiles = colors + list(patina.SWATCH)
     mat = None
     for line in physical(path).read_text(encoding='ascii').splitlines():
         kind,*values = line.split()
@@ -75,28 +82,44 @@ def visual(path, target, colors):
             positions.append((x,z,-y))
         elif kind=='usemtl':
             mat, = values
-            tile = colors.index(mat)
+            tile = tiles.index(mat, patina.FIRST if pilot and mat in patina.SWATCH else 0)
         elif kind=='f' and mat and len(values)>=3:
             ids = list(map(int,values))
             if min(ids)<1 or max(ids)>len(positions) or len(set(ids))!=len(ids):
                 raise ValueError(line)
             face = [positions[j-1] for j in ids]
             counts[mat] = counts.get(mat,0)+len(face)-2
-            # Generated convex rings and quads. Use the face projection for coherent seams.
+            # Choose a single chart for the fan. The unnormalized crosses weight
+            # the projection by area, while shading still uses each triangle's normal.
+            edges = [tuple(x-y for x,y in zip(p,face[0])) for p in face[1:]]
+            normals = [cross(b,c) for b,c in zip(edges,edges[1:])]
+            area = tuple(map(sum,zip(*normals)))
+            axes = sorted(range(3),key=lambda d:abs(area[d]),reverse=True)
+            for axis in axes:
+                if all(n[axis]*area[axis]>0 for n in normals):
+                    break
+            else:
+                raise ValueError('No consistently oriented face projection')
+            u,v = (axis+1)%3,(axis+2)%3
+            if area[axis]<0:
+                u,v = v,u
             bounds = [(min(a),max(a)-min(a)) for a in zip(*face)]
-            a,b = face[:2]
-            for c in face[2:]:
-                n = unit(cross(tuple(i-j for i,j in zip(b,a)),tuple(i-j for i,j in zip(c,a))))
-                axis = max(range(3),key=lambda d:abs(n[d]))
-                u,v = (axis+1)%3,(axis+2)%3
-                if n[axis]<0:
-                    u,v = v,u
-                for p in (a,b,c):
-                    s = (tile%5+.08+.84*(p[u]-bounds[u][0])/bounds[u][1])/5
-                    t = (tile//5+.08+.84*(p[v]-bounds[v][0])/bounds[v][1])/8
-                    key = (*p,*n,s,t)
+            timber = pilot and mat in ('oak','pine','timber','bark')
+            rotate = timber and bounds[v][1] > bounds[u][1]
+            chart = []
+            for p in face:
+                du = .84*(p[u]-bounds[u][0])/bounds[u][1]
+                dv = .84*(p[v]-bounds[v][0])/bounds[v][1]
+                if rotate:
+                    du,dv = dv,.84-du
+                chart.append(((tile%5+.08+du)/5, (tile//5+.08+dv)/8))
+            if len(normals)>1:
+                fans.append((len(indices),len(normals)))
+            for j,normal in enumerate(normals,1):
+                n = unit(normal)
+                for k in (0,j,j+1):
+                    key = (*face[k],*n,*chart[k])
                     indices.append(corners.setdefault(key,len(corners)))
-                b = c
         else:
             raise ValueError(line)
     if len(corners)>65535:
@@ -107,9 +130,17 @@ def visual(path, target, colors):
     attrs = streams(ET.parse(target),target.stem,prepare=True)
     if len(attrs['VERTEX'])!=len(indices):
         raise ValueError('Corner count')
+    uv = attrs['TEXCOORD']
+    for start,size in fans:
+        for i in range(start+3,start+3*size,3):
+            if uv[i]!=uv[start] or uv[i+1]!=uv[i-1]:
+                raise ValueError('Split UV inside face')
     readback = {}
     for u,v in attrs['TEXCOORD']:
-        key = colors[int(u*5)+5*int(v*8)]
+        tile = int(u*5)+5*int(v*8)
+        key = tiles[tile]
+        if (tile >= patina.FIRST) != (pilot and key in patina.SWATCH):
+            raise ValueError('Wrong atlas variant')
         readback[key] = readback.get(key,0)+1
     if readback!={k:v*3 for k,v in counts.items()}:
         raise ValueError('UV material mismatch')
