@@ -64,6 +64,12 @@
 !/gm-only/design/audit.py
 !/gm-only/opening/
 /gm-only/opening/*
+!/gm-only/opening/encounters.json
+!/gm-only/opening/engagement.py
+!/gm-only/opening/test_engagement.py
+!/gm-only/opening/positions.json
+!/gm-only/opening/opposition.py
+!/gm-only/opening/opposition.ps1
 !/gm-only/opening/pressure.py
 !/gm-only/opening/test_pressure.py
 !/gm-only/opening/fx/
