@@ -92,6 +92,7 @@ def replay(events):
             elif action == "confirm":
                 faction, independent = fields
                 require(faction in case["reports"] and faction not in case["confirmed"])
+                require(independent not in case["responsible"])
                 require(independent not in ("-", case["witness"], case.get("proof"), "evidence", *FACTIONS))
                 case["confirmed"][faction] = independent
             elif action in ("repair", "reward"):
