@@ -1,4 +1,5 @@
 """Synthetic host pairing only. Never accept mailbox files or client-supplied facts."""
+from itertools import product
 from dataclasses import dataclass
 from hashlib import sha256
 import hmac
@@ -127,3 +128,42 @@ class Pair:
         self.accepted = mac
         self.cancel()
         return "recorded"
+
+
+def turn_options(db):
+    """Private GM preview. Replay each candidate against the same immutable journal prefix."""
+    rows = journal(db)
+    game = engagement.replay(rows)["game"]
+    view = journey.inspect(game)
+    turns = {}
+    result = dict(scene=view.get("scene"), seq=len(rows), turns=turns)
+    if not game["beat"]:
+        return result
+    menus = {code: offer["actions"] for code, offer in view["invitations"].items()}
+    if not game.get("detour"):
+        menus[game["beat"]] = view["actions"]
+    for beat, menu in menus.items():
+        for left, right in product(*(menu[seat] for seat in SEATS)):
+            event = [len(rows)+1, view["scene"], "turn", beat, left, right]
+            try:
+                engagement.replay(rows + [event])
+            except ValueError:
+                continue
+            turns.setdefault(beat, []).append([left, right])
+    return result
+
+
+if __name__ == "__main__":
+    import argparse
+    from contextlib import closing
+    import sqlite3
+
+    parser = argparse.ArgumentParser(description="Preview valid paired turns for the referee only.")
+    parser.add_argument("--trial", required=True)
+    args = parser.parse_args()
+    try:
+        uri = journey.path_for(args.trial).as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            print(json.dumps(turn_options(db)))
+    except (ValueError, sqlite3.Error, OSError):
+        parser.error("Check the existing paired journal and edition.")

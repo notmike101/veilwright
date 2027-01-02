@@ -19,3 +19,11 @@ python -B -m unittest discover -s gm-only/opening -p test_pairing.py
 python -B test/observe.py
 python -B test/mailbox.py
 ```
+
+## Recover an interrupted exchange
+
+Use `python -B gm-only/opening/pairing.py --trial NAME` with an existing paired rehearsal journal. This private referee command opens SQLite read-only. It returns the current scene, the last recorded sequence and a map from beat to valid pairs in seat order. Keep the entire preview off player channels. It can reveal available actions at another seat.
+
+For each pair drawn from the current exchange and open invitations, the preview runs the real engagement replay on an in-memory candidate. It excludes incompatible joint choices and actions blocked by current terms. During a detour it shows only that exchange. Empty options require a stop or referee ruling. Never select a pair automatically. After either player changes intent or the journal advances, refresh the preview. Submit the agreed turn through the existing referee path with the next sequence. Normal replay still validates every write.
+
+The regression uses a synthetic attested request followed by separate referee facts. A delayed report changes options for both seats. After restart an illegal turn leaves the journal unchanged. An accepted settlement restores one group's terms while the original charge and another group's restrictions survive. No client can supply the settlement through the request channel.

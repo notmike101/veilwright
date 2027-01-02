@@ -1,11 +1,16 @@
 """No editor, network, player data or game files. Mock game observations only."""
 from contextlib import closing
 import json
+from pathlib import Path
+import secrets
+import subprocess
+import sys
 import sqlite3
 import unittest
 from unittest.mock import patch
 
 import engagement
+import pairing
 from pairing import Binding, Pair, journal, roster, GOAL
 from test_engagement import course
 from opposition import sources, GOAL as FILE
@@ -163,3 +168,77 @@ class Pairing(unittest.TestCase):
         self.assertEqual(len(rows), 5)
         self.assertEqual(rows[-1], [5, self.pair.code, "request", "p1", first.control])
         self.assertEqual(sum(1 for row in rows if row[1] == self.pair.code and row[2] == "request"), 1)
+
+    def test_preview_during_refusal_offers_only_the_detour(self):
+        original = journal(self.db)
+        view = pairing.turn_options(self.db)
+        self.assertIn(["soil", "pass"], view["turns"]["X01"])
+        self.assertIn("approach", view["turns"])
+        self.assertEqual(journal(self.db), original)
+        engagement.resume(self.db, [5, view["scene"], "turn", "X01", "soil", "pass"])
+        pending = pairing.turn_options(self.db)
+        self.assertEqual(set(pending["turns"]), {"X01"})
+        self.assertIn(["pass", "pass"], pending["turns"]["X01"])
+        engagement.resume(self.db, [6, pending["scene"], "turn", "X01", "pass", "pass"])
+        self.assertEqual(set(pairing.turn_options(self.db)["turns"]), {"approach"})
+
+    def test_attested_request_to_delayed_restriction_and_recovery(self):
+        name = "terms-" + secrets.token_hex(7)
+        path = engagement.journey.path_for(name)
+        self.assertFalse(path.exists())
+        self.addCleanup(path.unlink, missing_ok=True)
+        cmd = [sys.executable, "-B", str(Path(pairing.__file__)), "--trial", name]
+
+        evidence = proof(self.pair, self.ticket)
+        self.assertEqual(self.pair.commit(self.db, SAVE, SEATS, evidence), "recorded")
+        self.assertFalse(engagement.resume(self.db)[0]["ledger"]["cases"])
+        # A control request grants no authority to supply facts. The referee rules separately.
+        def append(db, *row):
+            event = [len(journal(db))+1, *row]
+            state, status = engagement.resume(db, event)
+            self.assertEqual(status, "recorded")
+            return state
+
+        append(self.db, "A02", "harm", "trial", "p1", "dissent", "sol", "lutt")
+        append(self.db, "A02", "report", "trial", "company", "lutt")
+        append(self.db, "A02", "confirm", "trial", "company", "tally")
+        append(self.db, "A02", "reward", "trial", "company")
+        for row in list(course())[4:]:
+            if row[2] == "r_price":
+                break
+            append(self.db, *row)
+
+        before = pairing.turn_options(self.db)
+        self.assertIn(["pass", "loan"], before["turns"]["r_price"])
+        state = append(self.db, "B07", "report", "trial", "landing", "company")
+        with closing(sqlite3.connect(path)) as db:
+            self.db.backup(db)
+
+        view = json.loads(subprocess.check_output(cmd))
+        self.assertEqual(set(view), {"scene", "seq", "turns"})
+        self.assertEqual(view["seq"], state["seq"])
+        self.assertEqual(set(view["turns"]), {"r_price"})
+        options = view["turns"]["r_price"]
+        self.assertTrue(all("loan" not in pair for pair in options))
+        self.assertIn(["gift", "repair"], options)
+        self.assertNotIn(["share", "challenge"], options)
+        with closing(sqlite3.connect(path)) as db:
+            with self.assertRaises(ValueError):
+                append(db, "B07", "turn", "r_price", "pass", "loan")
+            self.assertEqual(engagement.resume(db), (state, "loaded"))
+            append(db, "B07", "turn", "r_price", "challenge", "pass")
+            dispute = pairing.turn_options(db)["turns"]["r_chest"]
+            self.assertTrue(dispute and all("loan" not in pair for pair in dispute))
+            # A separately accepted settlement reopens only the affected faction.
+            settled = append(db, "B07", "repair", "trial", "landing")
+            self.assertEqual(engagement.resume(db, journal(db)[-1]), (settled, "duplicate"))
+
+        restored = json.loads(subprocess.check_output(cmd))
+        self.assertIn(["pass", "loan"], restored["turns"]["r_chest"])
+        with closing(sqlite3.connect(path)) as db:
+            after = append(db, "B07", "turn", "r_chest", "pass", "loan")
+            self.assertTrue(after["game"]["relay"]["kit"])
+            self.assertEqual(engagement.terms(after["ledger"], "company")["trade"], "cash")
+            self.assertEqual(after["ledger"]["individual"], state["ledger"]["individual"])
+            self.assertTrue(state["ledger"]["individual"]["p1"]["rewards"])
+            self.assertFalse(state["ledger"]["individual"]["p2"]["rewards"])
