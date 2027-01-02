@@ -42,6 +42,7 @@
 !/test/zonos_build.py
 !/test/mailbox.py
 !/test/observe.py
+!/test/linked.py
 !/test/rejoin.py
 !/test/batch.py
 !/test/batch.json
