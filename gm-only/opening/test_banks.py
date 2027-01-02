@@ -207,7 +207,7 @@ class Reaches(Banks):
     layouts = staticmethod(reaches.layouts)
     plan = staticmethod(visits.build)
     count, controls, payloads = 52, 369, 682
-    digest = '9d4f1d3018496b7b27d406d42a043089a0ba039d943159514f664386a3d8f33c'
+    digest = 'a9a4286e7673ebf80580fbf9612c6630db0d78c4d3823a29b5944b7a159fd495'
 
     def test_shore_atlas(self):
         from tempfile import TemporaryDirectory
@@ -259,11 +259,19 @@ class Reaches(Banks):
             for tri in walk[::2]:
                 xyz = tuple((u+v)/2 for u,v in zip(tri[0],tri[2]))
                 centres[xyz[:2]] = xyz
+            expected = {(2*i-12,3-2*j) for j,line in enumerate(row["deck"])
+                        for i,mark in enumerate(line) if mark not in banks.BLOCKED}
+            self.assertEqual(set(centres), expected)
+            self.assertEqual(len(walk), 2*len(expected))
             for (x,y),a in centres.items():
                 for q in ((x+2,y),(x,y+2)):
                     if q in centres:
                         paths.append(corridor(a,centres[q]))
             self.assertEqual(len(paths)-len(points), {"B06":138,"C01":108}[code])
+            for item in row["placements"]:
+                for x,h,z in item["approaches"]:
+                    cell = (2*(x//2)-12,3-2*(z//2))
+                    paths.append(corridor(centres[cell],(x-13,4-z,h-2)))
             for part in ("dressing","setpiece"):
                 for face in polygons(self.files[code+"/"+part+".obj"]):
                     self.assertIsNone(obstruction(face,paths), (code,part,face))

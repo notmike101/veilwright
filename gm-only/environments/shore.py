@@ -160,6 +160,17 @@ def crane(m):
     case(m,2.25,1.76,1.67,1.32,.88,.91)
     for i in (-.53,.53):
         m.box('rope',2.25+i,1.76,2.14,.058,.98,1)
+    # The ratchet is deliberately offset from the spokes. Worn brass catches the rim.
+    for j in range(16):
+        a = (j+.5)*tau/16
+        x,z = -3.24+1.26*cos(a),2.6+1.26*sin(a)
+        m.box('pine' if j%3 else 'oak',x,1.31,z,.13,.46,.14)
+        m.beam('iron',(x,.98,z),(-3.24+1.48*cos(a),1.05,2.6+1.48*sin(a)),.053)
+        m.tube('brass',(x,.92,z),(x,1.08,z),.068,7)
+    for j in range(8):
+        y = 1.63+j*.08
+        m.tube('rope',(-3.24,y,2.6),(-3.24,y+.075,2.6),.35,12)
+    rope(m,(-3.24,2.22,2.82),(-3.24,1.93,5.14),.13,.043)
     # Overlapping canvas panels on the starboard load.
     for i in range(9):
         x=2.27+i*.23
@@ -168,6 +179,19 @@ def crane(m):
 
 
 def ruin(m):
+    # Eroded landing edge with roots trailing down the older stair cheeks.
+    for x in (-4.55,-.35):
+        for i in range(10):
+            y=.26+.37*i
+            h=.24+.224*i
+            m.box('ash' if i%2 else 'slate',x,y,h+.076,.45,.364,.17)
+            m.box('gravel',x,y,h+.18,.46,.36,.049)
+            if i%3:
+                for j in range(6):
+                    a=j*tau/6+i
+                    u,v=x+.09*cos(a),y+.068*sin(a)
+                    m.face('leaf' if j%2 else 'moss',[(u-.046,v,h+.19),(u+.046,v,h+.19),
+                           (x+.31*cos(a),y+.21*sin(a),h+.4+.16*sin(i+j))])
     # A carved landing and balustrade climbing past the old tide pillars.
     for x in (-4.54,-.36):
         for i in (0,3,6,9):
@@ -313,6 +337,97 @@ def inlay(m,x,y,h,exit_mark):
         disk('brass',.1,.031,8)
 
 
+def willow(m,x,y,z,h,rng):
+    """Leaning, parted crowns with hanging fronds rooted in the bank."""
+    knee = (x+.37,y,z+h*.31)
+    spar(m,(x,y,z-.68),knee,.26)
+    for i in range(5):
+        a = 2.4*i
+        u,v = x+.8+1.4*cos(a),y+1.3*sin(a)
+        high = z+h*(.8+.16*sin(1.6*i))
+        spar(m,knee,(u,v,high),.097)
+        outcrop(m,u,v,high-.21,1.91,1.23,rng,('leaf','moss'))
+        for j in range(11):
+            t = a+(j-5)*.19
+            p,q = cos(t),sin(t)
+            l = h*rng.uniform(.24,.65)
+            def strand(d,w):
+                r = 1.06+.79*sin(2.44*d)
+                return [(u+p*r-q*k,v+q*r+p*k,high+.34-l*d) for k in (-w,w)]
+            start = strand(0,.21)
+            bend = strand(.37,.14)
+            tip = strand(1,.014)
+            mat = rng.choice(('leaf','leaf','moss','reed'))
+            for upper,lower in ((start,bend),(bend,tip)):
+                m.face(mat,(upper[0],lower[0],lower[1]))
+                m.face(mat,(upper[0],lower[1],upper[1]))
+
+
+def ripples(m,x,y,r,rng):
+    """Broken, tapering highlights on the current around piles and shore rocks."""
+    for i in range(3):
+        a = rng.uniform(-pi,pi)
+        d = r+i*.19
+        z = -1.432+i*.002
+        for j in range(7):
+            t = a+j*.31
+            w = (.02+.028*sin(pi*j/7))*(1 if i==0 else .6)
+            mat = 'stone' if i==0 and j in (2,3) else 'teal'
+            m.face(mat,[(x+q*cos(b),y+.74*q*sin(b),z)
+                        for q,b in ((d,t),(d+w,t),(d+w,t+.29),(d,t+.29))])
+
+
+def margin(m,wood,rng):
+    if wood:
+        # An uneven raft of lashed spars kept below deck grade.
+        for j in range(13):
+            x=-3.2+j*.37
+            top=-16.21-rng.uniform(0,.56)
+            end=top-rng.uniform(3.45,5.69)
+            z=-1.39+.036*sin(j*2.3)
+            m.tube('bark' if j%3 else 'timber',(x,end,z),(x,top,z),.18,7)
+            m.tube('pine',(x,end-.02,z),(x,end,z),.14,7)
+        for y in (-17.18,-19.21):
+            m.box('timber',-.98,y,-1.16,4.93,.18,.13)
+            for j in range(6):
+                x=-3.02+j*.74
+                m.box('rope',x,y,-1.18,.062,.29,.27)
+        for x in (-2.81,.88):
+            rope(m,(x,-17.18,-1.02),(round((x+1)/2)*2-1,-16.14,.19),.16,.04)
+        for x in range(-11,12,4):
+            ripples(m,x,-16.14,.29,rng)
+        willow(m,-17.35,-7.7,.41,3.21,rng)
+        # Signals strung across the *outside* of the landing.
+        for y in (-13,-6):
+            spar(m,(-11.38,y,-1.54),(-11.38,y,3.1),.073)
+        rope(m,(-11.38,-13,3),(-11.38,-6,3),.67)
+        for j in range(15):
+            y=-12.7+.46*j
+            h=3-.67*(1-((y+9.5)/3.5)**2)
+            m.face(('rust','linen','red')[j%3],[(-11.38,y-.2,h),(-11.38,y+.2,h),
+                   (-11.69,y+.07,h-rng.uniform(.47,.86))])
+    else:
+        willow(m,-13.4,-10.74,-.24,4.42,rng)
+        willow(m,15.18,-6.31,-.53,3.81,rng)
+        # Strata of weathered masonry taper into reed beds on the eastern side.
+        for j in range(12):
+            x,y=9.59+.27*cos(j),-13.42+j*.57
+            h=.14+.29*sin(j*.61)
+            m.box('slate',x,y,-1.03,1.05,.7,1.12,.09*sin(j))
+            m.box('ash' if j%3 else 'moss',x,y,h-.63,.94,.57,.43,.14*sin(j))
+        for x,y in ((11,-13),(-8,-17),(4,-16),(12,-8),(14,-3),(-4,-15.7)):
+            ripples(m,x,y,1.04,rng)
+            for j in range(18):
+                u=x+rng.uniform(-1.21,1.18)
+                v=y+rng.uniform(-1.17,1.54)
+                r=rng.uniform(.095,.32)
+                z=-1.42+j*.0004
+                m.face('leaf' if j%2 else 'moss',[(u+r*cos(t),v+r*sin(t),z)
+                       for t in (j+i*tau/7 for i in range(7))])
+                if j%5==0:
+                    m.tube('linen',(u,v,z),(u,v,z+.09),.073,5)
+
+
 def waterside(m,wood,rng):
     if wood:
         for x,y,r in ((-14.5,-6,3.8),(-14,-15,3.2),(-9,-18.55,2.6),(7,-18.6,2.35),(14.22,-13,3.21)):
@@ -448,3 +563,4 @@ def waterside(m,wood,rng):
         y=rng.uniform(-21,14)
         m.face('teal' if i%11 else 'slate',[(x,y,-1.435),(x+rng.uniform(.28,2.17),y,-1.435),
                                              (x+.08,y+.052,-1.435)])
+    margin(m,wood,rng)
