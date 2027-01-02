@@ -58,6 +58,44 @@ def checkpoint(rows, save, branch, bindings):
                           [s.guid for s in bindings], rows])).hexdigest()
 
 
+@dataclass(frozen=True, repr=False)
+class Observed:
+    """Trusted host fixture only. Never deserialize speech or client data into this type."""
+    actor: Binding
+    pin: str
+    beat: str
+    action: str
+
+
+def record_pair(db, save, branch, seats, seq, observations):
+    """Commit one jointly observed turn. Text, absent seats and model guesses cannot vote."""
+    require(type(observations) is dict and observations.keys() <= set(SEATS))
+    if any(type(observations.get(s)) is not Observed for s in SEATS):
+        return "clarify"
+    require(type(seq) is int and seq > 0 and not db.in_transaction)
+    left, right = (observations[s] for s in SEATS)
+    require(all(type(value) is str for value in (left.pin, right.pin, left.beat, right.beat)))
+    require(left.beat == right.beat)
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        bindings = roster(seats)
+        require(roster({s: observations[s].actor for s in SEATS}) == bindings)
+        rows = journal(db)
+        require(seq <= len(rows)+1)
+        prior = rows[:seq-1]
+        require(left.pin == right.pin == checkpoint(prior, save, branch, bindings))
+        view = options_for(prior)
+        moves = [left.action, right.action]
+        require(all(type(a) is str for a in moves) and moves in view["turns"].get(left.beat, ()))
+        event = [seq, view["scene"], "turn", left.beat, *moves]
+        if seq <= len(rows):
+            require(rows[seq-1] == event)
+            engagement.replay(rows)
+            return "duplicate"
+        db.execute("INSERT INTO engagement VALUES (?,?,?)", (seq, json.dumps(event), engagement.version()))
+        return "recorded"
+
+
 class Pair:
     """One mock request against one frozen checkpoint. Rejoin requires its trusted pin."""
 

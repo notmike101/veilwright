@@ -242,3 +242,83 @@ class Pairing(unittest.TestCase):
             self.assertEqual(after["ledger"]["individual"], state["ledger"]["individual"])
             self.assertTrue(state["ledger"]["individual"]["p1"]["rewards"])
             self.assertFalse(state["ledger"]["individual"]["p2"]["rewards"])
+
+    def test_speech_requires_fresh_observed_pair_then_survives_restart(self):
+        phrases = ("Duck under the barrier right now",
+                   "Pass this turn, I will wait for next round",
+                   "If the barrier were lower, maybe I would duck, but not now",
+                   "Do not climb anything yet, and definitely no ducking",
+                   "I suppose I could pass, unless you think waiting is bad",
+                   "Duck, but also climb up at same time")
+        before = journal(self.db)
+        pin = self.pair.pin
+        second = pairing.Observed(SEATS["p2"], pin, "approach", "pass")
+        for phrase in (*phrases, "duck", "pass", None):
+            self.assertEqual(pairing.record_pair(self.db, SAVE, BRANCH, SEATS, 5,
+                                                 {"p1":phrase, "p2":second}), "clarify")
+        self.assertEqual(journal(self.db), before)
+        # Separate trusted fixture observations after clarification. No text matching.
+        first = pairing.Observed(SEATS["p1"], pin, "approach", "duck")
+        actions = {"p2":second, "p1":first}
+        name = "observed-" + secrets.token_hex(6)
+        path = engagement.journey.path_for(name)
+        self.assertFalse(path.exists())
+        self.addCleanup(path.unlink, missing_ok=True)
+        with closing(sqlite3.connect(path)) as db:
+            self.db.backup(db)
+            self.assertEqual(pairing.record_pair(db, SAVE, BRANCH, SEATS, 5, actions), "recorded")
+        with closing(sqlite3.connect(path)) as db:
+            self.assertEqual(pairing.record_pair(db, SAVE, BRANCH, SEATS, 5, actions), "duplicate")
+            self.assertEqual(journal(db), before + [[5, "A02", "turn", "approach", "duck", "pass"]])
+            state = engagement.resume(db)[0]
+            game = state["game"]
+            self.assertEqual(game["beat"], "snag")
+            self.assertIn("snag", game["seen"]["p1"])
+            self.assertNotIn("snag", game["seen"]["p2"])
+            self.assertFalse(state["ledger"]["cases"])
+            self.assertEqual(engagement.journey.inspect(game)["actions"]["p2"], ["wait"])
+            self.assertIn("brake", engagement.journey.inspect(game)["actions"]["p1"])
+            new_pin = pairing.checkpoint(journal(db), SAVE, BRANCH, roster(SEATS))
+            follow = dict(p1=pairing.Observed(SEATS["p1"], new_pin, "snag", "brake"),
+                          p2=pairing.Observed(SEATS["p2"], new_pin, "snag", "wait"))
+            self.assertEqual(pairing.record_pair(db, SAVE, BRANCH, SEATS, 6, follow), "recorded")
+        with closing(sqlite3.connect(path)) as db:
+            self.assertEqual(pairing.record_pair(db, SAVE, BRANCH, SEATS, 5, actions), "duplicate")
+            after = engagement.resume(db)[0]
+            self.assertEqual(after["seq"], 6)
+            self.assertEqual(after["game"]["hand"], "free")
+            self.assertEqual(after["game"]["masks"], "stand_down")
+
+    def test_observed_write_failure_rolls_back_both_actions(self):
+        before = journal(self.db)
+        pair = {s:pairing.Observed(SEATS[s], self.pair.pin, "approach", "duck") for s in SEATS}
+        self.db.execute("CREATE TEMP TRIGGER fail AFTER INSERT ON engagement "
+                        "BEGIN SELECT RAISE(FAIL, 'injected write failure'); END")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "injected write failure"):
+            pairing.record_pair(self.db, SAVE, BRANCH, SEATS, 5, pair)
+        self.assertFalse(self.db.in_transaction)
+        self.assertEqual(journal(self.db), before)
+        self.db.execute("DROP TRIGGER temp.fail")
+        self.assertEqual(pairing.record_pair(self.db, SAVE, BRANCH, SEATS, 5, pair), "recorded")
+
+    def test_observed_pair_rejects_stale_conflicting_and_injected_input(self):
+        original = journal(self.db)
+        pin = self.pair.pin
+        def observe(seat, action, stamp=pin):
+            return pairing.Observed(SEATS[seat], stamp, "approach", action)
+
+        left, right = observe("p1", "duck"), observe("p2", "pass")
+        for bad in (left, observe("p2", "harm"), observe("p2", "pass", "0"*64),
+                    pairing.Observed(SEATS["p2"], pin, "snag", "pass")):
+            with self.assertRaises(ValueError):
+                pairing.record_pair(self.db, SAVE, BRANCH, SEATS, 5, dict(p1=left, p2=bad))
+        pair = dict(p1=left, p2=right)
+        changed = dict(SEATS, p1=Binding(SEATS["p1"].guid, 99, 5))
+        for save, seats, seq in ((SAVE, changed, 5), (b"other", SEATS, 5), (SAVE, SEATS, 6)):
+            with self.assertRaises(ValueError):
+                pairing.record_pair(self.db, save, BRANCH, seats, seq, pair)
+        self.assertEqual(journal(self.db), original)
+        self.assertEqual(pairing.record_pair(self.db, SAVE, BRANCH, SEATS, 5, pair), "recorded")
+        with self.assertRaises(ValueError):
+            pairing.record_pair(self.db, SAVE, BRANCH, SEATS, 5, dict(pair, p1=observe("p1", "climb")))
+        self.assertEqual(len(journal(self.db)), 5)
