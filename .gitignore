@@ -64,6 +64,8 @@
 !/gm-only/design/audit.py
 !/gm-only/opening/
 /gm-only/opening/*
+!/gm-only/opening/pressure.py
+!/gm-only/opening/test_pressure.py
 !/gm-only/opening/fx/
 /gm-only/opening/fx/*
 !/gm-only/opening/views/

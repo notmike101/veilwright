@@ -33,6 +33,10 @@ An ordinary hostile yields after one decisive setback such as a disarm, a public
 
 **No shared health pool for the town.** A broken arm among the hands costs a specific shift, a replacement and possibly a claim for labour. A lost rope changes a particular crossing. A person's consent cannot be accumulated like damage. A player can lose the lane and win the argument or keep both hands clean and watch a friend lose work.
 
+### Before anyone draws
+
+Point out the [other way through each confrontation](clasp.md). A visit to a works is never consent to a fight. Tell the players who can be hurt by a shove and who can see it. If one person goes on the attack, ask the other whether they make it possible, protect someone, object or are somewhere else. Silence, shock and being under threat are never consent. Offer a cut before an irreversible harm. Use [the shared consequences](clasp.md#what-the-pair-owe) even when one person dissented. Keep the other person's own responsibility separate.
+
 ### If both players fall
 
 Before danger, identify somebody with a reason to save a defeated rival. Examples include a landing keeper with a duty, a contractor who needs a witness to a count or workers who need an able hand tomorrow. If none can reach them, offer a clean withdrawal before the dangerous action or establish the last agreed restart point. Defeat gives an opponent one concrete objective and costs the pair one asset or opportunity. Move to the nearest safe place they could reach. Keep any accomplished evacuation, knowledge or bargain. If both opt for a lethal ending, settle the town in their absence. Do not resume with strangers explaining how the pair really survived.
@@ -71,6 +75,7 @@ both positions / gear / wounds / current initiative / declared but unresolved ac
 nine result slots so far / actual people on each site / active crew orders / sent and received signals
 living, absent, injured / shelter and consent / what each bank knows / who has each object
 debts with payers and dates / irreversible changes / promises made to each player
+Vey and three advantages / witnesses and delivered reports / open party restrictions / individual cases / replacement work
 last presented public event / last confirmed save reference / next independent move and warning
 ```
 

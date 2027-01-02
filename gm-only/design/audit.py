@@ -83,3 +83,16 @@ for day, route in enumerate(data["shortcuts"], 1):
     print(f"Day {day} planned {mix.total()}, shortcut {480-saved} + {added}, separate options {spare}")
     print(dict(sorted(mix.items())))
 print(f"{len(quests)} quests, {len(scenes)} scenes, {3*len(scenes)} beats. Design checks only.")
+
+# A replacement spends the same scene clock on either course.
+windows = data["pressure"]
+parts = re.split(r"^### ([ABC]\d\d) ", pages["clasp.md"], flags=re.M)
+assert parts[1::2] == sorted(windows) == list(windows)
+for sid, body in zip(parts[1::2], parts[2::2]):
+    minutes, front, anchor, possible = windows[sid]
+    total = sum(scenes[sid]["minutes"].values())
+    assert re.search(rf"^\*\*{minutes} of {total}(?: minutes)? · {front}\.\*\*", body, re.M), sid
+    assert all(f"**{label}.**" in body for label in ("Fight", "Peace", "After")), sid
+for prefix in "ABC":
+    assert sum(w[0] for sid, w in windows.items() if sid.startswith(prefix)) == 160
+print("15 paired alternatives inside the base clocks. Estimated tactical ceiling 480 minutes across the core.")
