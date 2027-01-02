@@ -67,6 +67,7 @@ def atlas(bank_mtl_path, dest):
 
 def visual(path, target, colors):
     positions, corners, indices, counts = [], {}, [], {}
+    fans = []
     pilot = path.parent.name in shore.PILOTS
     tiles = colors + list(patina.SWATCH)
     mat = None
@@ -88,28 +89,37 @@ def visual(path, target, colors):
                 raise ValueError(line)
             face = [positions[j-1] for j in ids]
             counts[mat] = counts.get(mat,0)+len(face)-2
-            # Generated convex rings and quads. Use the face projection for coherent seams.
+            # Choose a single chart for the fan. The unnormalized crosses weight
+            # the projection by area, while shading still uses each triangle's normal.
+            edges = [tuple(x-y for x,y in zip(p,face[0])) for p in face[1:]]
+            normals = [cross(b,c) for b,c in zip(edges,edges[1:])]
+            area = tuple(map(sum,zip(*normals)))
+            axes = sorted(range(3),key=lambda d:abs(area[d]),reverse=True)
+            for axis in axes:
+                if all(n[axis]*area[axis]>0 for n in normals):
+                    break
+            else:
+                raise ValueError('No consistently oriented face projection')
+            u,v = (axis+1)%3,(axis+2)%3
+            if area[axis]<0:
+                u,v = v,u
             bounds = [(min(a),max(a)-min(a)) for a in zip(*face)]
-            a,b = face[:2]
-            for c in face[2:]:
-                n = unit(cross(tuple(i-j for i,j in zip(b,a)),tuple(i-j for i,j in zip(c,a))))
-                axis = max(range(3),key=lambda d:abs(n[d]))
-                u,v = (axis+1)%3,(axis+2)%3
-                if n[axis]<0:
-                    u,v = v,u
-                # Quarter-turn timber grain along the long side without reflecting the chart.
-                timber = pilot and mat in ('oak','pine','timber','bark')
-                rotate = timber and bounds[v][1] > bounds[u][1]
-                for p in (a,b,c):
-                    du = .84*(p[u]-bounds[u][0])/bounds[u][1]
-                    dv = .84*(p[v]-bounds[v][0])/bounds[v][1]
-                    if rotate:
-                        du,dv = dv,.84-du
-                    s = (tile%5+.08+du)/5
-                    t = (tile//5+.08+dv)/8
-                    key = (*p,*n,s,t)
+            timber = pilot and mat in ('oak','pine','timber','bark')
+            rotate = timber and bounds[v][1] > bounds[u][1]
+            chart = []
+            for p in face:
+                du = .84*(p[u]-bounds[u][0])/bounds[u][1]
+                dv = .84*(p[v]-bounds[v][0])/bounds[v][1]
+                if rotate:
+                    du,dv = dv,.84-du
+                chart.append(((tile%5+.08+du)/5, (tile//5+.08+dv)/8))
+            if len(normals)>1:
+                fans.append((len(indices),len(normals)))
+            for j,normal in enumerate(normals,1):
+                n = unit(normal)
+                for k in (0,j,j+1):
+                    key = (*face[k],*n,*chart[k])
                     indices.append(corners.setdefault(key,len(corners)))
-                b = c
         else:
             raise ValueError(line)
     if len(corners)>65535:
@@ -120,6 +130,11 @@ def visual(path, target, colors):
     attrs = streams(ET.parse(target),target.stem,prepare=True)
     if len(attrs['VERTEX'])!=len(indices):
         raise ValueError('Corner count')
+    uv = attrs['TEXCOORD']
+    for start,size in fans:
+        for i in range(start+3,start+3*size,3):
+            if uv[i]!=uv[start] or uv[i+1]!=uv[i-1]:
+                raise ValueError('Split UV inside face')
     readback = {}
     for u,v in attrs['TEXCOORD']:
         tile = int(u*5)+5*int(v*8)

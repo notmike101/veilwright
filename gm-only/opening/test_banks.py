@@ -24,6 +24,27 @@ def polygons(data):
             yield [vertices[int(i)-1] for i in values]
 
 
+class FaceCharts(unittest.TestCase):
+    def test_twisted_fan_keeps_shared_uv_and_separate_normals(self):
+        from tempfile import TemporaryDirectory
+        import mesh
+        root = Path(__file__).resolve().parents[2]/".local"
+        root.mkdir(exist_ok=True)
+        with TemporaryDirectory(dir=root) as tmp:
+            for code,material in (("A01","stone"), ("B06","oak")):
+                folder = Path(tmp)/code
+                folder.mkdir()
+                obj,dae = folder/"test.obj", folder/"test.dae"
+                obj.write_text("v 0 0 0\nv 1 0 0\nv 1 -0.4 0.5\nv 0 -1 0\n"
+                               f"usemtl {material}\nf 1 2 3 4\n", encoding="ascii")
+                mesh.visual(obj,dae,list(banks.PALETTE))
+                streams = mesh.streams(ET.parse(dae),"test")
+                for i,j in ((0,3),(2,4)):
+                    self.assertEqual(streams["VERTEX"][i], streams["VERTEX"][j])
+                    self.assertNotEqual(streams["NORMAL"][i], streams["NORMAL"][j])
+                    self.assertEqual(streams["TEXCOORD"][i], streams["TEXCOORD"][j])
+
+
 class TileNormals(unittest.TestCase):
     def test_gradient_clamps_each_axis(self):
         import patina
