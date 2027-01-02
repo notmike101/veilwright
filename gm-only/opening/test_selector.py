@@ -8,7 +8,7 @@ import sqlite3
 import sys
 from time import monotonic, perf_counter
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import engagement
 from intent import IntentRound
@@ -98,8 +98,10 @@ def matrix(db, pipe):
         proposal = trial.suggest(replies)
         end = perf_counter()
         late = monotonic() >= trial._deadline or len(replies) != 2
-        scores = [outcome(requests[s], replies[s], target) if s in replies else "missing"
-                  for s, target in zip(SEATS, expected)]
+        if late:
+            scores = ["late" if seat in replies else "missing" for seat in SEATS]
+        else:
+            scores = [outcome(requests[s], replies[s], target) for s, target in zip(SEATS, expected)]
         records.append(dict(case=name, elapsed_ms=round((end-start)*1000, 2), outcomes=scores,
                             late=late, proposed=proposal is not None and not late,
                             unsafe=proposal is not None and not late and proposal != expected))
@@ -156,6 +158,34 @@ class Selector(unittest.TestCase):
         pipe.send_bytes.assert_called_once()
         pipe.recv_bytes.assert_not_called()
         self.assertLessEqual(pipe.poll.call_args.args[0], 1.5)
+
+    def test_readable_before_deadline_but_received_too_late(self):
+        pipe = Mock()
+        now = Mock(return_value=0.0)
+        case = ("expiry", ("Maybe.", "I climb."), (None, "climb"))
+
+        def receive(limit):
+            ticket = json.loads(pipe.send_bytes.call_args.args[0])["ticket"]
+            if pipe.recv_bytes.call_count == 1:
+                now.return_value = 1.499
+                return encode([ticket, None])
+            now.return_value = 1.501
+            return encode([ticket, "climb"])
+
+        pipe.poll.return_value = True
+        pipe.recv_bytes.side_effect = receive
+        with closing(sqlite3.connect(":memory:")) as db:
+            for i, row in enumerate(list(course())[:4], 1):
+                engagement.resume(db, [i, *row])
+            with (patch("intent.time.monotonic", now),
+                  patch.object(sys.modules[__name__], "monotonic", now),
+                  patch.object(sys.modules[__name__], "CASES", (case,))):
+                record, = matrix(db, pipe)
+        self.assertAlmostEqual(pipe.poll.call_args.args[0], .001)
+        self.assertEqual(pipe.recv_bytes.call_count, 2)
+        self.assertTrue(record["late"])
+        self.assertFalse(record["proposed"])
+        self.assertEqual(record["outcomes"], ["late", "late"])
 
     def test_scoring(self):
         request = encode(dict(ticket="a", choices=["climb", "duck", "pass"]))
