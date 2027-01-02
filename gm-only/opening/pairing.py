@@ -1,0 +1,129 @@
+"""Synthetic host pairing only. Never accept mailbox files or client-supplied facts."""
+from dataclasses import dataclass
+from hashlib import sha256
+import hmac
+import json
+import re
+import secrets
+import time
+from uuid import UUID
+
+import engagement
+import goals
+import journey
+from pressure import SEATS, require
+
+# Pin the exact expanded split-level raw goal, independently of the diagnostic add-on.
+GOAL = "5b8a15287b61849967ff5901a5d0612f4179b881f645fa88e9e9de8df0df936a"
+
+
+@dataclass(frozen=True, repr=False)
+class Binding:
+    guid: str
+    user: int
+    owner: int
+
+
+def roster(seats):
+    require(type(seats) is dict and seats.keys() == set(SEATS))
+    pair = tuple(seats[s] for s in SEATS)
+    for seat in pair:
+        require(type(seat) is Binding and type(seat.guid) is str and str(UUID(seat.guid)) == seat.guid)
+        require(UUID(seat.guid).int and all(type(x) is int and x >= 0 for x in (seat.user, seat.owner)))
+    require(all(len({getattr(s, k) for s in pair}) == 2 for k in ("guid", "user", "owner")))
+    return pair
+
+
+def encode(data):
+    return json.dumps(data, separators=(",", ":"), allow_nan=False).encode("ascii")
+
+
+def journal(db):
+    tables = db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+    require(tables == [("engagement",)])
+    edition = engagement.version()
+    rows = []
+    for seq, raw, stamp in db.execute("SELECT seq,entry,edition FROM engagement ORDER BY seq"):
+        require(seq == len(rows)+1 and stamp == edition)
+        rows.append(json.loads(raw))
+    require(rows)
+    return rows
+
+
+def checkpoint(rows, save, branch, bindings):
+    """Private pin. New connections may change transport IDs, never character order."""
+    require(type(save) is bytes and save and type(branch) is str and re.fullmatch("[0-9a-f]{32}", branch))
+    return sha256(encode(["mock-v1", GOAL, engagement.version(), branch, sha256(save).hexdigest(),
+                          [s.guid for s in bindings], rows])).hexdigest()
+
+
+class Pair:
+    """One mock request against one frozen checkpoint. Rejoin requires its trusted pin."""
+
+    def __init__(self, db, save, branch, seats, *, expected=None):
+        self.bindings = roster(seats)
+        rows = journal(db)
+        self.pin = checkpoint(rows, save, branch, self.bindings)
+        if expected is not None:
+            require(self.pin == expected)
+        self.branch = branch
+        self.number = len(rows)+1
+        state = engagement.replay(rows)
+        self.code = journey.inspect(state["game"]).get("scene")
+        require(self.code in engagement.WINDOWS and self.code not in state["ledger"]["resolutions"])
+        self.control = goals.item_id(engagement.marker(self.code))
+        self.key = secrets.token_bytes(32)
+        self.ticket = self.accepted = self.pending = None
+        self.deadline = 0
+
+    def cancel(self):
+        self.ticket = self.pending = None
+        self.deadline = 0
+
+    def arm(self, db, save, seats):
+        require(self.ticket is None and self.accepted is None)
+        require(roster(seats) == self.bindings and checkpoint(journal(db), save, self.branch, self.bindings) == self.pin)
+        self.ticket = secrets.token_hex(16)
+        self.deadline = time.monotonic() + 1.5
+        return self.ticket
+
+    def attest(self, header, sender, owner, item, flag):
+        """Trusted host simulation only, after Observe.take. Never expose this as a listener."""
+        require(self.ticket and self.pending is None and time.monotonic() < self.deadline)
+        require(type(header) is str and len(header) <= 96)
+        match = re.fullmatch(r"([0-9a-f-]{36}) (0|[1-9][0-9]*) ([1-9][0-9]{0,8}) ([a-f0-9]{32})", header)
+        require(match and match[4] == self.ticket and type(sender) is int and type(owner) is int)
+        require(sender == int(match[2]) and Binding(match[1], sender, owner) in self.bindings)
+        require(item == self.control and flag == goals.PREFIX+"Pressure_"+self.code)
+        payload = encode([self.pin, header, sender, owner, item, flag])
+        self.pending = payload, hmac.digest(self.key, payload, "sha256")
+        return self.pending
+
+    def commit(self, db, save, seats, evidence):
+        """Consume a locally attested transition atomically. No acknowledgement identifies the seat."""
+        require(type(evidence) is tuple and len(evidence) == 2 and not db.in_transaction)
+        payload, mac = evidence
+        require(type(payload) is bytes and len(payload) <= 512 and type(mac) is bytes)
+        require(hmac.compare_digest(hmac.digest(self.key, payload, "sha256"), mac))
+        if roster(seats) != self.bindings:
+            self.cancel()
+            raise ValueError("Changed ownership")
+        pin, header, sender, owner, item, flag = json.loads(payload)
+        identity = Binding(header.split()[0], sender, owner)
+        seat = SEATS[self.bindings.index(identity)]
+        event = [self.number, self.code, "request", seat, self.control]
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            rows = journal(db)
+            require(checkpoint(rows[:self.number-1], save, self.branch, self.bindings) == self.pin == pin)
+            if self.accepted is not None:
+                require(self.accepted == mac and len(rows) >= self.number and rows[self.number-1] == event)
+                return "duplicate"
+            require(len(rows) == self.number-1 and self.pending == evidence)
+            engagement.replay(rows+[event])
+            require(time.monotonic() < self.deadline)
+            db.execute("INSERT INTO engagement VALUES (?,?,?)",
+                       (self.number, json.dumps(event), engagement.version()))
+        self.accepted = mac
+        self.cancel()
+        return "recorded"

@@ -1,0 +1,21 @@
+# One neutral request from an observed host transition
+
+GM engineering notes. **Mock only.** No loader, native callback registration for item use, listening service, key file, profile or live mailbox is supplied. Do not append these sources to the diagnostic add-on. The diagnostic uses the same offer channel for a different purpose.
+
+The existing [VW1 diagnostic](../../docs/bridge.md) handles generic containers. Neither the word `owner` nor the final bit in that frame identifies an adventurer or a campaign item. No combination of request, reply, dispatch, stage and client files can authorize a campaign turn. A request requires all of the following in a trusted simulation.
+
+1. Prepare two distinct synthetic character GUIDs with current transport user and reserved owner from an independent host roster. Verify the exact module, build, save, branch and journal before arming. [Pair](pairing.py) pins the raw goal, engagement edition, branch nonce, save bytes, ordered character GUIDs and canonical event history. The caller creates the first pairing from trusted fixtures. For a rejoin supply the previously retained pin as `expected`. Never mint a fresh trusted pairing from a reconnecting client's claims. A later save and journal require a fresh trusted checkpoint. The test accepts arbitrary synthetic bytes and cannot inspect a real game save.
+2. The mock supplies the exact active scene's lever ID and actor-specific flag from [the source builder](opposition.py). Its trusted bracket calls [before and after](Observe.lua) on the same actor and item. Require an unlocked world item, a controlled non-GM player, the matching owner and a fresh flag edge. Neither a standing flag nor an item click alone is sufficient. A live bracket would need measured hook ordering, native UUID normalization, level ownership, an authenticated host channel and independent save evidence. Until those exist, no native input is accepted.
+3. Use [Delivery.lua](../../story/Delivery.lua) to reserve a sequence and send only the existing directed offer header. The real client script in a mock Lua state validates host sender, character, owner and sequence. A matching ready response from the transport sender plus a final host ownership check can yield one observation. No cue, decision, UI success or private text follows. Invalidate outstanding work on timeout, disconnection, ownership transfer or loading. The single-use mock is initialized before simulated GM start. It is not a persistent listener for later uses.
+4. Only the trusted in-process test adapter may call `attest`. Its ephemeral HMAC covers the checkpoint, header, sender, owner, control and flag. The key never crosses the process boundary. This authenticates continuity from the mock observer to the journal writer. It cannot establish the origin of game traffic or defend against a malicious caller inside the trusted interpreter. Never expose the signing call as an endpoint.
+5. `commit` rechecks the observed roster and paired save, locks the existing SQLite journal, validates the prefix and runs the [same replay](engagement.py) before inserting a single neutral request. It stores no transport identifiers, private message, ticket or signing key in that event. Only the exact in-memory acknowledgement can be retried as a duplicate. On process loss discard the challenge, reload a verified pair and reconcile the existing request before attempting anything else. A fresh ticket cannot grant a second request for that scene and seat.
+
+The party consequences remain separately adjudicated. A ready receipt says nothing about an injury, attack, vote, disclosure, payment, display or receipt by the other adventurer. For the actual two-fork acceptance conditions see [the GM integration delta](../design/integration-delta.md).
+
+Run from the checkout with Python 3.12. The two Lua rehearsals additionally require the existing local Lupa 2.6 environment. They use synthetic clients and temporary storage.
+
+```powershell
+python -B -m unittest discover -s gm-only/opening -p test_pairing.py
+python -B test/observe.py
+python -B test/mailbox.py
+```
