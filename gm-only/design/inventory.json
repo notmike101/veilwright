@@ -38,6 +38,23 @@
     "hesh": "Hesh Flint",
     "merrit": "Merrit"
   },
+  "pressure": {
+    "A02": [35, "trail", "drum", true],
+    "A05": [30, "credit", "a05_orders", false],
+    "A06": [25, "trail", "a06_decoy", false],
+    "A08": [35, "trail", "a08_terms", false],
+    "A11": [35, "credit", "a11_hoop", true],
+    "B03": [35, "credit", "b03_sling", false],
+    "B05": [25, "clamp", "b05_pole", false],
+    "B07": [35, "credit", "b07_wages", true],
+    "B09": [30, "trail", "b09_alarm", false],
+    "B11": [35, "clamp", "b11_teeth", true],
+    "C01": [25, "trail", "c01_fare", false],
+    "C03": [35, "clamp", "c03_wedge", true],
+    "C04": [35, "clamp", "c04_brace", true],
+    "C06": [35, "trail", "c06_pen", false],
+    "C10": [30, "credit", "c10_sign", true]
+  },
   "shortcuts": [
     {
       "day": 1,

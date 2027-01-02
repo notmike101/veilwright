@@ -36,6 +36,8 @@ A single shoe drops out of the scenery as the cloth folds. If nobody raised it, 
 ## A02 | The price of a good long rope
 `field 10 / combat 20 / social 15`
 
+[Vey's move · A02](clasp.md#a02--a-quarter-inch-of-slack) replaces the contested beats here. Keep the outcome of the work.
+
 **Behind High Wing.** Decide who gets the missing lengths and whether the person who took them can go home. A dresser has seen a barefoot rope hand dragging a coil towards the bluff. The hand cut the idle blue river's tail first, then took a loaded length by mistake. A company that hired them twice last winter still owes for one night. They were asked for soft rope to moor sleeping places without a noisy chain.
 
 **1. Take the upper or lower route.** From the torn bank climb to the paint shelf or push through its hanging screens to the low reel. Each reaches the fork at the bluff. The shelf gives a clear throw and a view of the cut lines. The reel has a treadle that can stop a turning drum. Wet bare prints run across the shelf. The coil went straight down to the reel. Two costumers in padded river masks come up from the apron with short poles. One wants the thief held until somebody pays. The other is watching the drum. The rope hand's loose end has caught in it.
@@ -91,6 +93,8 @@ Record `shoe=shared` for a deliberate hearing or examination opened to other peo
 ## A05 | Seven and a cake
 `social 15 / field 15 / puzzle 10`
 
+[Vey's move · A05](clasp.md#a05--flour-in-the-crease) replaces the contested beats here. Keep the outcome of the work.
+
 **Grinding yard and first house, west of the crossing on the north bank.** Find the person who knows where a stranger can go without surrendering a name. The delivery cleat, a request for a bunk or the wardrobe company's overdue breakfast can put the pair on this errand. For visitors heading straight to the Palm, let a willing occupant send them back here for supplies.
 
 **1. Make change.** Tenni Pail has flour up one arm and a pair of spectacles balanced on the other. Invite a player to buy two ferry passages with a silver scale. She offers seven locally punched wakes and a cake, or eight wakes for an hour at the pedal beam. A pot pays one passage. Unmarked coastal copper can be used to keep score at the poetry contest. Someone willing to carry the flour orders to the first house can get the use of a pot from the kitchen. A player who accepts the hour really gives that time. Follow the other visitor if they go on ahead. Never play out an hour of grinding.
@@ -103,6 +107,8 @@ A clerk for an upriver resin owner offers a week of meals for both visitors if t
 
 ## A06 | How to ask for a boat
 `field 10 / stealth 15 / social 10`
+
+[Vey's move · A06](clasp.md#a06--no-room-for-a-third-shadow) replaces the contested beats here. Keep the outcome of the work.
 
 **Ferry steps and stone bluff.** Establish a private way to approach the sheds. At low water the ferry is carrying a wedding party south. A man in a red apron begs the boat to wait while someone runs for his other shoe. Two midwives in blue laugh so hard they have to sit down. An upriver clerk, if still following the errand, is watching who laughs.
 
@@ -135,6 +141,8 @@ They and seven other adults quit rather than open resin scars that had barely ha
 
 ## A08 | Eight hooks at the door
 `social 15 / combat 20 / field 10`
+
+[Vey's move · A08](clasp.md#a08--the-bending-tooth) replaces the contested beats here. Keep the outcome of the work.
 
 **Gravel tongue and bluff stair.** Decide who gets to know where the sawyers are. A claim for company tools has caught up with the afternoon. Use the actual information that travelled. If a clerk followed anybody, two hired recovery hands come down the bluff stair. Without a lead they remain at the top asking everyone who passes to turn out a bag. If the party has made the sheds safe and empty, the hands are after the tools along the last route they saw. If bought off or sent away earlier, play the argument about custody with the tool owners instead.
 
@@ -180,6 +188,8 @@ One player stands at the inn window looking north while the other holds the two 
 
 ## A11 | The board that says clear
 `field 10 / combat 20 / social 15`
+
+[Vey's move · A11](clasp.md#a11--put-a-nail-through-it) replaces the contested beats here. Keep the outcome of the work.
 
 **North ferry steps to High Wing.** Keep control of tonight's inspection. A runner has brought a wooden clearance board for the paid raft hands to collect. On one side the marks of two sleeping sheds have been scratched out. On the other a sweep noses into the Palm. This is the record of an earlier inspection. Kett Lime has brought the advance party's pay bag and a heavy mallet for fastening the board where he expects the night crew to see it.
 

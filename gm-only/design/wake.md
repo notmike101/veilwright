@@ -4,6 +4,8 @@
 
 Use the dates as a reference for people acting without the party. Each entry has a reason. Remove the reason and change the action. Never advance the calendar because a real player needs a break. Never restore a convenient person or a valuable tool just because an example needs one.
 
+Alongside this calendar apply [Vey’s independent moves](clasp.md#a-wonder-you-can-turn-against-its-owner) if her work was left alone. Before the final tableau play [the morning after her bid](clasp.md#the-morning-after) and one visible consequence for anyone the party harmed. Never make her the author of an accident whose cause the players already saw.
+
 ## If the visitors never come
 
 ### Summer 41

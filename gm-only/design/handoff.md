@@ -12,6 +12,16 @@ The goal is three sessions of **480 minutes each of active shared play**. A sess
 | 42 | 105 | 115 | 105 | 75 | 50 | 30 | 480 | 230 |
 | 43 | 135 | 115 | 105 | 40 | 75 | 10 | 480 | 290 |
 
+**Current opposed route.** The table above indexes the original scene mix. The [fifteen contested passages](clasp.md) redistribute existing time. At each listed place keep the balance for unopposed investigation, physical commitments and settlement. Choose one contested treatment. Never add the combat column above a second time.
+
+| Day | Scene and minutes inside its printed total | Contested | Other active play |
+| --- | --- | ---: | ---: |
+| 41 | A02 35, A05 30, A06 25, A08 35, A11 35 | 160 | 320 |
+| 42 | B03 35, B05 25, B07 35, B09 30, B11 35 | 160 | 320 |
+| 43 | C01 25, C03 35, C04 35, C06 35, C10 30 | 160 | 320 |
+
+A conflict-heavy route budgets up to **480 minutes of tactical encounters** across the three days, including choosing positions and securing objectives under attack. At 25 minutes allow five to take bearings, three shared decisions of roughly five each and five to secure the result. At 30 or 35 allow the additional contested intervention or extraction and negotiation of surrender. A full peaceful route spends those same intervals testing the hazard, representing both sides and obtaining or refusing a workable settlement. Offer two proposals, try one under actual load or scrutiny, take a counteroffer and arrange performance. The 320 other minutes on each day retain the ordinary character, investigation and field work. The old eight combat allocations are all inside the fifteen passages. Quick solutions, fewer enemies and early resolutions can save much of this time. Measure them. Use the original shortcut arithmetic below only with the original allocations.
+
 Each of the first two days has three main groups of 160 minutes. The final day devotes 165 to closure and commitment, 165 to impact and accounting, 150 to care, claims and the telling. The **750 minutes in the last column** describe available writing. The two banks can be inaccessible to one another. They are not a single extended route.
 
 ### Assumptions to challenge
@@ -49,6 +59,8 @@ Record each cut once per history. The code words below index facts. They do not 
 | C04 | Effective order and actual mechanical action, including interference | An order alone moves no wood. A failed pickup still consumes its opportunity |
 | C08 | People alive, injured, deliberately away, dead or unlocated. Record actual damage separately | A person can come back later. A chosen private departure with confirmation does not trigger a hunt |
 | C12 | Number of independent tellings, audience, consent at time of use and what already escaped | One agreed story told by five people is still one. Future withdrawal cannot unsay it |
+
+At every scene also keep [the opposition and harm record](integration-delta.md). The nine cuts cannot stand in for who lost a hand, whose letter arrived, which account is still barred or whether a rival will come back. Use [the consequences at the table](clasp.md#what-the-pair-owe) to make the first resumed action reflect the last real decision.
 
 The state owner is the referee. The engine may eventually own observable facts such as a character position and a flag. Keep model suggestions advisory. No generative model decides who lives, trusts whom, owes a debt or gets paid. Routine play requires no Codex call. If speech or inference is unavailable, read a short authored public line or use a silent, visible prop choice. Never improvise a private line into a shared notification.
 

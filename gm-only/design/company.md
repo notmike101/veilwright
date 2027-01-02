@@ -2,6 +2,12 @@
 
 **GM only.** Choose one living relationship for each adventurer. Pick somebody who cannot give them what they want yet. Start the conversation with a job that needs two hands. When the job is done let them leave. Nobody has to purchase a piece of backstory with a good roll.
 
+## Vey Clasp · the hand that closes
+
+Seat her where the light falls on **other** hands. She can read dissent in the way a worker passes back a tool. Her two thumbs are bare. She counts aloud starting at the little finger and goes white if someone interrupts before eight. When somebody asks how often she gets to the end, let her answer in a lighter voice than anyone expects. “Less often since you came.”
+
+Use [her workshop, debt and the people who do her bidding](clasp.md). On the second morning offer a visitor a brass cap fitted to their own finger, with a little raised nail to feel through a glove. No obligation. At the last meeting, if that visitor was kind, Vey asks them to tell the story of the button to somebody she has harmed. Let the visitor decide whether to do it and let the listener walk away. Without her, Lutt may still want the search signal remembered. He cannot sign away another person's claim.
+
 ## Iri Sling · the one the river kept
 
 Twenty-three. She is up two hours before the crew because it takes that long to undo what people have tied for luck. At a table she moves every cup the width of a thumb in from the edge. Actors imitate the gesture. She thinks it is a sign that they love her.

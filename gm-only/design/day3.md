@@ -17,6 +17,8 @@ The rise gives three visible opportunities. First there is time to walk east. Th
 ## C01 | The last fare
 `social 10 / field 15 / rescue 10`
 
+[Vey's move · C01](clasp.md#c01--take-them-by-the-feet) replaces the contested beats here. Keep the outcome of the work.
+
 **At the north ferry steps, or the matching stairs beneath the inn. Get the landing empty and decide where each visitor will be when the town loses its crossing.**
 
 1. **Take the fare.** A pot turns slowly on the lowest step. Somebody has paid for the crossing by setting it there upside down. Under it, still dry, is a pair of slippers. Their owner is asleep on a bench on the boat, feet drawn up inside a good coat. The ferrier is trying to wake them without letting on to the fare collector that somebody spent the night aboard.
@@ -51,6 +53,8 @@ The rise gives three visible opportunities. First there is time to walk east. Th
 ## C03 | The wages in the basket
 `social 10 / combat 20 / field 15`
 
+[Vey's move · C03](clasp.md#c03--a-copper-under-the-tongue) replaces the contested beats here. Keep the outcome of the work.
+
 **On the Old Rope Walk, north of the inlet. Settle who controls the shoe before the foreman makes the choice for everyone.**
 
 1. **Look under the bread.** Kett Lime puts a shallow basket on the catch housing. There is breakfast in it for the rafting hands. Under the cakes are little folded strips showing what each family expects on delivery.
@@ -67,6 +71,8 @@ The rise gives three visible opportunities. First there is time to walk east. Th
 
 ## C04 | What goes into the river
 `puzzle 15 / field 20 / social 15`
+
+[Vey's move · C04](clasp.md#c04--tap-back) replaces the contested beats here. Keep the outcome of the work.
 
 **At the actual work stations. Commit a course before the three sections come under load.**
 
@@ -103,6 +109,8 @@ These scenes start at the near end of the same run. The ordinary three-kilometre
 
 ## C06 | The winter wood
 `stealth 10 / combat 20 / rescue 15`
+
+[Vey's move · C06](clasp.md#c06--a-fire-for-the-witness) replaces the contested beats here. Keep the outcome of the work.
 
 **Where the lower beach climbs to the north grinding yard. Keep a floating barrier from turning the wash into a trap.**
 
@@ -175,6 +183,8 @@ The boards are wet enough to print a sole on dry paper. Look at the two banks be
 
 ## C10 | A thumb on each end of the bill
 `social 20 / puzzle 10 / field 10`
+
+[Vey's move · C10](clasp.md#c10--a-nail-without-a-window) replaces the contested beats here. Keep the outcome of the work.
 
 **At the first house or a willing room at the old brick pier. Establish who can promise payment and what has to wait for a hearing.**
 

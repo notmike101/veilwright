@@ -43,6 +43,8 @@ A person in these pages speaks only if alive, willing, present and informed. A m
 ## B03 | The men who bought the scenery
 `stealth 10 / combat 25 / rescue 10`
 
+[Vey's move · B03](clasp.md#b03--a-house-without-its-fourth-wall) replaces the contested beats here. Keep the outcome of the work.
+
 *Store below the west end of High Wing. Keep the old haulage account available without putting its living workers on public display.*
 
 1. **Find the painted room.** A scenery dealer has bought the discarded benefit sets for the value of their tin. Two porters are lowering a false counting house into a yard cart. A wardrobe keeper knows which drawer held the old pay book. If alone, look at the back. One drawer projects through the canvas so a clerk could pay the company during the interval. Inside, the binding thread catches on the frame. A visitor behind the flat can free it unnoticed while the other buys time getting the account of the sale read aloud. Offer a fair substitute piece of tin or permission to take a redacted impression. The dealer wants the cart through the market before the rain.
@@ -75,6 +77,8 @@ A person in these pages speaks only if alive, willing, present and informed. A m
 ## B05 | How far a handkerchief goes
 `field 15 / rescue 10 / puzzle 10`
 
+[Vey's move · B05](clasp.md#b05--three-flags-in-a-windless-wood) replaces the contested beats here. Keep the outcome of the work.
+
 *Late morning. Follow the north towpath east for three kilometres to the moorings, or work the route backwards from Soot. Establish a way to change an order in bad weather.*
 
 1. **Set a person on a bend.** The first thunder comes through the ground. A girl counting between flash and noise stops when a twig walks across her bowl. Give the visitors a strip of cloth and a question from the ferryman. If someone in town gets a terrible idea, how late can they still do anything about it?
@@ -104,6 +108,8 @@ A person in these pages speaks only if alive, willing, present and informed. A m
 
 ## B07 | Nobody buys a third of a raft
 `social 10 / combat 25 / field 10`
+
+[Vey's move · B07](clasp.md#b07--the-long-end-of-a-promise) replaces the contested beats here. Keep the outcome of the work.
 
 *The rope table at the upstream camp, or the company's tool cupboard at High Wing. Get people and tools into position without making the paid hands carry the entire loss.*
 
@@ -137,6 +143,8 @@ A person in these pages speaks only if alive, willing, present and informed. A m
 ## B09 | The man who got paid to stay awake
 `field 10 / social 20 / stealth 10`
 
+[Vey's move · B09](clasp.md#b09--the-wash-at-shoulder-height) replaces the contested beats here. Keep the outcome of the work.
+
 *Late afternoon, inside the Palm. Establish contact on terms the people in the sheds will accept. If both sheds are empty, find out what the workers want done with the things they left.*
 
 1. **Read the bank.** The two floating sheds lie end to end, the upstream one east, the downstream one toward the bluff. At the beginning of the trouble four adult sawyers occupied each. Place Jori Wick upstream unless already located. Check actual departures first. A short raking light shows a line of little circular prints down the gravel below the stage. Someone carrying a stack of pots has set it down to change hands at every bend. One end of the tracks stops where a watcher squats high on an empty wash tub.
@@ -164,6 +172,8 @@ A person in these pages speaks only if alive, willing, present and informed. A m
 
 ## B11 | What the hook at the end means
 `social 10 / combat 25 / stealth 10`
+
+[Vey's move · B11](clasp.md#b11--what-the-brass-remembers) replaces the contested beats here. Keep the outcome of the work.
 
 *First house yard and the grinding lane to its west. Prevent a creditor taking the departure tally by force, or put a specific debt before willing listeners.*
 
