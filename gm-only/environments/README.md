@@ -157,3 +157,16 @@ The builder matches the canonical control keys, uses one shared texture atlas an
 Compare `inspection.json` across fresh runs with identical input pins. The signature covers the decoded resources, mesh corner streams, final GR2 and DDS hashes, and contact files. Raw LSF serialization can differ. A missing receipt or any exception means reject that output directory. The audit relies on trusted local inputs and the uninterrupted writer session. It does not authenticate third-party directories.
 
 CI runs the synthetic tests in `test_detached.py` and `test_indexed.py` through the existing opening test discovery. They use no game files. For native acceptance use a separately licensed isolated Windows destination to verify the template dependencies, bind actual physics, create genuine levels and layers, regenerate and save native outputs, compile all rules and reopen the project. Then perform player-side tests separately.
+
+## Quarantined PhysicsBank records
+
+The optional [bank writer](physics_bank.ps1) takes an already verified detached build directory, the independently recorded SHA-256 of its inspection.json, and a private directory containing the two exact historical bank inputs VW_Walk.lsx and VW_Barriers.lsx. These operator-supplied files and the pinned tool extraction stay local. The [Python reader](physics_bank.py) checks the historical digests and transforms the input attributes. No fixture is embedded here. If those inputs are unavailable, run the synthetic tests only.
+
+```powershell
+./gm-only/environments/physics_bank.ps1 -Python $python -Base $detachedPath -Pin $inspectionDigest -Fixtures $historicalBankDirectory -ToolsRoot $toolsRoot
+python -B -m unittest discover -s gm-only/opening -p test_physics_bank.py
+```
+
+Use trusted physical absolute input paths and an uninterrupted fresh PowerShell 7.3+ process. The writer uses the same verified LSLib extraction as the detached builder and creates a new private output. It checks each raw root against its seal, reads its paired decoded PhysicsTemplate and WalkOn, and requires exactly one matching contact and physics ID per role per scene. Every LSF bank record is decoded for comparison of ID, name, template, source path and localization. The proposed source stem is unique across the 52 locations. The output is flat and deliberately unsuitable for deployment.
+
+The missing list remains **104**. A bank record references a future Bullet file. It supplies neither the referenced mesh nor its cooked engine data. Keep the private receipt and binaries out of a module. To clear a slot, require verified exporter provenance, isolated conversion of that exact original geometry and independent comparison of cooked points, oriented triangles, unit transforms and placement. Use the [prior geometry checks](../opening/cook.py) on matching shells. Never rename a VWX packet to satisfy a reference or substitute an old cook.

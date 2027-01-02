@@ -35,6 +35,7 @@
 !/test/dialogue.py
 !/test/voices.py
 !/test/mailbox.py
+!/test/observe.py
 !/test/rejoin.py
 !/test/batch.py
 !/test/batch.json
@@ -54,6 +55,8 @@
 /gm-only/environments/*
 !/gm-only/environments/*.py
 !/gm-only/environments/detached.ps1
+!/gm-only/environments/physics_bank.ps1
+!/gm-only/environments/physics_bank.ps1
 !/gm-only/environments/banks.txt
 !/gm-only/environments/extends.txt
 !/gm-only/environments/README.md
@@ -66,6 +69,11 @@
 /gm-only/opening/*
 !/gm-only/opening/encounters.json
 !/gm-only/opening/engagement.py
+!/gm-only/opening/Observe.lua
+!/gm-only/opening/pairing.py
+!/gm-only/opening/pairing.md
+!/gm-only/opening/test_pairing.py
+!/gm-only/opening/test_physics_bank.py
 !/gm-only/opening/test_engagement.py
 !/gm-only/opening/positions.json
 !/gm-only/opening/opposition.py
