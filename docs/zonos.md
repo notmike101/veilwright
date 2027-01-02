@@ -49,3 +49,30 @@ Keep this optional screen private. Prepare two folders from one verified manifes
 After separate playback authorization, allow each listener five minutes in a quiet setting, at comfortable volume, with one replay per clip and freedom to stop. The held set totals about 37 seconds per pass. Listen to A–C first. For each numbered clip, write the words heard before picking A, B, C or unsure. Rate match confidence and naturalness separately from 1 (poor) to 5 (strong). Flag clipping, hiss, missing endings, changes of accent or apparent speaker. Lock both sheets before revealing the key.
 
 Compare both transcripts with the intended text, including plurals, and inspect the weakest identity match. Hold a pair for any unsure or wrong match, disagreement on identity, rating below 4, intelligibility error or distracting artifact. Repeated wording can cue a match. Require another unseen sentence in both modes and an explicit casting decision before production. Record individual reference and fixed-take decisions against their exact digests separately. Neither a passing screen nor automated metrics grant playback.
+
+## Opt-in warm delivery
+
+Use one `zonos_pipe.WarmSession(casting, approved_voices)` per trusted director. Casting maps exact role names to manifest reference IDs. Keep the live approval set under the director's control. Revoke in place and stop the current cue before replacing a cast. No grants ship here. Treat the local build and model directories as trusted and immutable for the session.
+
+Call `start(root, worker_sha, folder, pin)` during preparation with the absolute private build root, independently pinned worker digest, audition directory and trusted manifest digest. Local validation precedes a 30-second worker preload deadline. Require `ready` before use. Repeat start only with the identical binding. Changing the root, worker hash, folder or manifest pin permanently revokes the old session and returns False. Use a fresh session for a replacement after cleanup.
+
+Call `close()` in a finally block. The `closed` flag forbids further delivery. Only a True close result confirms no child remains. A busy owner or an unconfirmed two-second wait returns False. Keep the session and call close again after the active operation exits. If `cleanup_pending` persists, stop and reconcile the owned child before launching another. A failed wait closes the pipes and retains the process handle for verification.
+
+Use the existing GM delivery function with `session`, a separate nonblocking `stream_sink` for 44.1 kHz mono float samples and a fresh `threading.Event` as `stop`. Only use a trusted shared cue. The visibility callback must track both observers, speaker presence and visit ownership. Subtitles and replay reservations precede audio. Busy cues keep their subtitle with no waiting queue. Stop is cooperative at chunk boundaries. The four-second deadline kills a stalled child and cannot interrupt a blocked caller callback. The sink owns flushing on cancellation. Streaming has exclusive ownership even when interrupted. No resampling, device or native client is connected.
+
+A silent dry run substituted three neutral fixture roles and isolated in-memory test grants at the cue boundary. Preload including local validation took 11.75 seconds on the merged-base repeat. Completed calls delivered first PCM in 277–311 ms. Four complete renders reproduced the held WAV hashes using the same encoder. One additional request stopped after one chunk and the following render completed on that worker. No production casting changed.
+
+### Terminal delivery results
+
+The director checks observation and selects a public line before reserving the visit and sequence. Invalid input (`invalid`) and invisible or unknown cues (`suppressed`) reserve nothing. An existing reservation yields `duplicate` or `conflict`. All later outcomes consume the receipt, even when the subtitle or first chunk never arrives. Only a new observed event can supply a new sequence. Never retry by inventing a sequence.
+
+| Result | Meaning after reservation |
+| --- | --- |
+| `stale` | Observation changed before or immediately after the subtitle. |
+| `subtitle` | No stream sent. Includes partial wiring, a stopped event, an unavailable worker or missing approval. |
+| `busy` | Another caller owns the worker. No queue or automatic retry. |
+| `adapter-error` | The adapter raised or returned an unknown or inconsistent status before any sink call. |
+| `interrupted` | The adapter reported interruption or output may already have reached the sink. Flush pending playback. |
+| `stream` | The synchronous sink accepted chunks and the adapter reported completion. Device playback remains unverified. |
+
+Supplying any streaming argument selects this path exclusively. Use a fresh stop event per call. The adapter owns per-chunk observation and grant checks. The director closes the event on return, discards error details and never substitutes baked or legacy speech. Keep the adapter and sink trusted and synchronous.
